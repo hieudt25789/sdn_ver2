@@ -1,0 +1,1049 @@
+
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import (
+    CONFIG_DISPATCHER,
+    MAIN_DISPATCHER,
+    set_ev_cls
+)
+from ryu.ofproto import ofproto_v1_3
+from ryu.lib import hub
+import socket
+import subprocess
+import time
+from ryu.lib.packet import (
+    packet,
+    ethernet,
+    arp,
+    ipv4,
+    tcp,
+    ether_types
+)
+
+from algorithms.pact_lb import select_backend_with_details
+
+
+class LoadBalancer(app_manager.RyuApp):
+
+    OFP_VERSIONS = [ofproto_v1_3.OFP_VERSION]
+
+    # ==================================================
+    # 1. VIRTUAL IP CONFIGURATION
+    # ==================================================
+
+    VIP = '10.0.0.100'
+    VIP_MAC = '02:00:00:00:00:64'
+    SERVICE_PORT = 80
+
+    # ==================================================
+    # 2. WEB SERVER CONFIGURATION
+    # ==================================================
+
+    SERVERS = [
+        {
+            'name': 'Server 1',
+            'ip': '10.0.0.3',
+            'mac': '00:00:00:00:00:03',
+            'port': 3
+        },
+        {
+            'name': 'Server 2',
+            'ip': '10.0.0.4',
+            'mac': '00:00:00:00:00:04',
+            'port': 4
+        },
+        {
+            'name': 'Server 3',
+            'ip': '10.0.0.5',
+            'mac': '00:00:00:00:00:05',
+            'port': 5
+        }
+    ]
+
+    # ==================================================
+    # 3. CLIENT CONFIGURATION
+    # ==================================================
+
+    CLIENTS = {
+        '10.0.0.1': {
+            'name': 'Client 1',
+            'mac': '00:00:00:00:00:01',
+            'port': 1
+        },
+        '10.0.0.2': {
+            'name': 'Client 2',
+            'mac': '00:00:00:00:00:02',
+            'port': 2
+        }
+    }
+
+    # Idle timeout used to estimate inactive connections
+    FLOW_IDLE_TIMEOUT = 15
+
+    # Health check configuration
+    HEALTH_CHECK_INTERVAL = 5
+    HEALTH_CHECK_TIMEOUT = 1
+    HEALTH_CHECK_FAIL_THRESHOLD = 2
+    HEALTH_CHECK_SUCCESS_THRESHOLD = 2
+
+    # ==================================================
+    # 4. INITIALIZATION
+    # ==================================================
+
+    def __init__(self, *args, **kwargs):
+        super(LoadBalancer, self).__init__(*args, **kwargs)
+
+        # Number of active connections per server
+        self.active_connections = {
+            server['ip']: 0
+            for server in self.SERVERS
+        }
+
+        # Connection tracking table
+        self.connection_table = {}
+
+        # Map cookie to connection key
+        self.cookie_to_connection = {}
+
+        # Unique cookie counter
+        self.next_cookie = 1
+
+        # Round Robin tie-breaking index
+        self.rr_index = 0
+
+        # PACT selector configuration
+        self.pact_tie_cursor = 0
+        self.pact_weights = {
+            server['ip']: 1.0 for server in self.SERVERS
+        }
+
+        # Backend health state
+        self.server_health = {
+            server['ip']: {
+                'healthy': False,
+                'consecutive_failures': 0,
+                'consecutive_successes': 0
+            }
+            for server in self.SERVERS
+        }
+
+        # Basic MAC learning
+        self.mac_to_port = {}
+
+        # ==============================================
+        # PERFORMANCE METRICS
+        # ==============================================
+        self.metrics = {
+            'packet_in_count': 0,
+            'vip_packet_in_count': 0,
+            'flow_mod_count': 0,
+            'new_connection_count': 0,
+            'flow_install_count': 0,
+            'flow_install_total_ms': 0.0,
+            'flow_install_max_ms': 0.0,
+            'decision_times_ms': [],
+        }
+
+        self.logger.info('SDN Load Balancer initialized')
+        self.logger.info('VIP: %s', self.VIP)
+        self.logger.info(
+            '[LEAST CONNECTIONS] Initial counters: %s',
+            self.active_connections
+        )
+
+        # Start periodic backend health checks
+        self.health_thread = hub.spawn(self.health_check_loop)
+
+        # Start periodic performance metrics reporting
+        self.metrics_thread = hub.spawn(self.metrics_report_loop)
+
+
+    def _log_ci_snapshot(self, event, client_ip=None,
+                         client_port=None, server_ip=None):
+        """Log non-negative connection counters for every backend."""
+        for ip in self.active_connections:
+            self.active_connections[ip] = max(
+                0, int(self.active_connections[ip])
+            )
+
+        self.logger.info(
+            "[CI] ts=%.6f event=%s client=%s:%s server=%s counts=%s",
+            time.time(), event, client_ip, client_port,
+            server_ip, dict(self.active_connections)
+        )
+
+    def _log_server_state_change(self, ip, old_state, new_state,
+                                 reason=""):
+        """Log every observed backend state transition."""
+        if old_state == new_state:
+            return
+
+        self.logger.info(
+            "[SERVER STATE] ts=%.6f server=%s %s -> %s reason=%s",
+            time.time(), ip, old_state, new_state, reason
+        )
+
+    def log_selection_decision(self, details, client_ip=None,
+                               client_port=None):
+        """Log PACT/LC decision details; called by the selector integration."""
+        scores = details.get("scores", {})
+        states = details.get("states", {})
+        selected = details.get("selected")
+        method = details.get("method", "unknown")
+
+        self.logger.info(
+            "[LB DECISION] ts=%.6f method=%s client=%s:%s selected=%s",
+            time.time(), method, client_ip, client_port, selected
+        )
+
+        for server in self.SERVERS:
+            ip = server["ip"]
+            self.logger.info(
+                "[LB SERVER] ts=%.6f ip=%s state=%s score=%s Ci=%s",
+                time.time(), ip, states.get(ip, "unknown"),
+                scores.get(ip, "N/A"),
+                self.active_connections.get(ip, 0)
+            )
+
+        self._log_ci_snapshot(
+            "selection", client_ip, client_port, selected
+        )
+
+    # ==================================================
+    # 5. SERVER HEALTH CHECK
+    # ==================================================
+
+    def check_server_health(self, server):
+        """Check backend TCP service from Mininet H1 namespace."""
+        try:
+            pid_result = subprocess.run(
+                ['pgrep', '-f', 'mininet:h1'],
+                capture_output=True,
+                text=True,
+                timeout=1
+            )
+
+            if pid_result.returncode != 0:
+                return False
+
+            h1_pid = pid_result.stdout.strip().splitlines()[0]
+
+            probe = subprocess.run(
+                [
+                    'mnexec', '-a', h1_pid,
+                    '/usr/bin/python3', '-c',
+                    (
+                        'import socket, sys; '
+                        's = socket.create_connection('
+                        '(sys.argv[1], int(sys.argv[2])), timeout=1); '
+                        's.close()'
+                    ),
+                    server['ip'],
+                    str(self.SERVICE_PORT)
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=self.HEALTH_CHECK_TIMEOUT + 1
+            )
+
+            return probe.returncode == 0
+
+        except (OSError, subprocess.TimeoutExpired, IndexError):
+            return False
+
+    def health_check_loop(self):
+        """Periodically update backend health status."""
+        while True:
+            for server in self.SERVERS:
+                ip = server['ip']
+                state = self.server_health[ip]
+                is_healthy = self.check_server_health(server)
+
+                if is_healthy:
+                    state['consecutive_successes'] += 1
+                    state['consecutive_failures'] = 0
+
+                    if (
+                        not state['healthy']
+                        and state['consecutive_successes']
+                        >= self.HEALTH_CHECK_SUCCESS_THRESHOLD
+                    ):
+                        state['healthy'] = True
+                        state['consecutive_successes'] = 0
+                        self._log_server_state_change(
+                            ip, "UNHEALTHY", "HEALTHY",
+                            "legacy health check recovered"
+                        )
+                else:
+                    state['consecutive_failures'] += 1
+                    state['consecutive_successes'] = 0
+
+                    if (
+                        state['healthy']
+                        and state['consecutive_failures']
+                        >= self.HEALTH_CHECK_FAIL_THRESHOLD
+                    ):
+                        state['healthy'] = False
+                        state['consecutive_failures'] = 0
+                        self._log_server_state_change(
+                            ip, "HEALTHY", "UNHEALTHY",
+                            "legacy health check failed"
+                        )
+
+            hub.sleep(self.HEALTH_CHECK_INTERVAL)
+
+    # ==================================================
+    # 6. LEAST CONNECTIONS ALGORITHM
+    # ==================================================
+
+    def select_server(self):
+
+        healthy_servers = [
+            server for server in self.SERVERS
+            if self.server_health[server['ip']]['healthy']
+        ]
+
+        if not healthy_servers:
+            self.logger.error(
+                '[LEAST CONNECTIONS] No healthy backend available'
+            )
+            return None
+
+        min_connections = min(
+            self.active_connections[server['ip']]
+            for server in healthy_servers
+        )
+
+        candidates = [
+            server for server in healthy_servers
+            if self.active_connections[server['ip']]
+            == min_connections
+        ]
+
+        # Round Robin tie-breaking
+        server = candidates[
+            self.rr_index % len(candidates)
+        ]
+
+        self.rr_index += 1
+
+        self.logger.info(
+            '[LEAST CONNECTIONS] Selected %s (%s), active=%s',
+            server['name'],
+            server['ip'],
+            self.active_connections[server['ip']]
+        )
+
+        return server
+
+    def select_server_pact(self):
+        """Select a backend through PACT core with safe Weighted LC fallback."""
+        now = time.monotonic()
+
+        # Only pass the health state currently maintained by the controller.
+        # No timestamp is supplied until real performance probes are implemented.
+        pact_metrics = {
+            server['ip']: {
+                'state': (
+                    'healthy'
+                    if self.server_health[server['ip']]['healthy']
+                    else 'unhealthy'
+                )
+            }
+            for server in self.SERVERS
+        }
+
+        details = select_backend_with_details(
+            metrics=pact_metrics,
+            conn_count=self.active_connections,
+            weights=self.pact_weights,
+            now=now,
+            tie_cursor=self.pact_tie_cursor
+        )
+
+        self.pact_tie_cursor += 1
+
+        selected_ip = details.get('selected')
+        server = next(
+            (
+                item for item in self.SERVERS
+                if item['ip'] == selected_ip
+            ),
+            None
+        )
+
+        return server, details
+
+    # ==================================================
+    # 6. ADD OPENFLOW RULE
+    # ==================================================
+
+    def add_flow(
+        self,
+        datapath,
+        priority,
+        match,
+        actions,
+        idle_timeout=FLOW_IDLE_TIMEOUT,
+        cookie=0,
+        send_flow_removed=False
+    ):
+
+        ofproto = datapath.ofproto
+        parser = datapath.ofproto_parser
+
+        instructions = [
+            parser.OFPInstructionActions(
+                ofproto.OFPIT_APPLY_ACTIONS,
+                actions
+            )
+        ]
+
+        flags = 0
+
+        if send_flow_removed:
+            flags = ofproto.OFPFF_SEND_FLOW_REM
+
+        flow_mod = parser.OFPFlowMod(
+            datapath=datapath,
+            cookie=cookie,
+            priority=priority,
+            match=match,
+            instructions=instructions,
+            idle_timeout=idle_timeout,
+            flags=flags
+        )
+
+        datapath.send_msg(flow_mod)
+        self.metrics['flow_mod_count'] += 1
+
+    # ==================================================
+    # 7. CONNECTION TRACKING
+    # ==================================================
+
+    def register_connection(
+        self,
+        client_ip,
+        client_port,
+        server
+    ):
+
+        key = (client_ip, client_port)
+
+        if key in self.connection_table:
+            return self.connection_table[key]['cookie']
+
+        cookie = self.next_cookie
+        self.next_cookie += 1
+
+        self.connection_table[key] = {
+            'server_ip': server['ip'],
+            'server_name': server['name'],
+            'cookie': cookie,
+            'removed_count': 0,
+            'active': True
+        }
+
+        self.cookie_to_connection[cookie] = key
+
+        self.active_connections[server['ip']] += 1
+
+        self._log_ci_snapshot(
+            "register", client_ip, client_port, server["ip"]
+        )
+
+        return cookie
+
+    # ==================================================
+    # 8. CONNECTION RELEASE
+    # ==================================================
+
+    def release_connection(self, cookie):
+
+        key = self.cookie_to_connection.get(cookie)
+
+        if key is None:
+            return
+
+        connection = self.connection_table.get(key)
+
+        if connection is None:
+            return
+
+        connection['removed_count'] += 1
+
+        # Wait until both OpenFlow rules are removed.
+        if connection['removed_count'] >= 2:
+
+            if connection['active']:
+                server_ip = connection['server_ip']
+
+                self.active_connections[server_ip] = max(
+                    0,
+                    self.active_connections[server_ip] - 1
+                )
+
+                connection['active'] = False
+
+                self._log_ci_snapshot(
+                    "release", key[0], key[1], server_ip
+                )
+
+            self.connection_table.pop(key, None)
+            self.cookie_to_connection.pop(cookie, None)
+
+    # ==================================================
+    # 9. FLOW REMOVED HANDLER
+    # ==================================================
+
+    @set_ev_cls(
+        ofp_event.EventOFPFlowRemoved,
+        MAIN_DISPATCHER
+    )
+    def flow_removed_handler(self, ev):
+
+        msg = ev.msg
+
+        cookie = msg.cookie
+
+        self.logger.info(
+            '[FLOW REMOVED] cookie=%s reason=%s',
+            cookie,
+            msg.reason
+        )
+
+        self.release_connection(cookie)
+
+    # ==================================================
+    # 10. SEND ARP REPLY
+    # ==================================================
+
+    def send_arp_reply(
+        self,
+        datapath,
+        in_port,
+        src_ip,
+        src_mac,
+        dst_ip,
+        dst_mac
+    ):
+
+        pkt = packet.Packet()
+
+        pkt.add_protocol(
+            ethernet.ethernet(
+                dst=dst_mac,
+                src=src_mac,
+                ethertype=ether_types.ETH_TYPE_ARP
+            )
+        )
+
+        pkt.add_protocol(
+            arp.arp(
+                hwtype=1,
+                proto=ether_types.ETH_TYPE_IP,
+                hlen=6,
+                plen=4,
+                opcode=arp.ARP_REPLY,
+                src_mac=src_mac,
+                src_ip=src_ip,
+                dst_mac=dst_mac,
+                dst_ip=dst_ip
+            )
+        )
+
+        pkt.serialize()
+
+        parser = datapath.ofproto_parser
+
+        actions = [
+            parser.OFPActionOutput(in_port)
+        ]
+
+        out = parser.OFPPacketOut(
+            datapath=datapath,
+            buffer_id=datapath.ofproto.OFP_NO_BUFFER,
+            in_port=datapath.ofproto.OFPP_CONTROLLER,
+            actions=actions,
+            data=pkt.data
+        )
+
+        datapath.send_msg(out)
+
+        self.logger.info(
+            '[PROXY ARP] %s is at %s',
+            src_ip,
+            src_mac
+        )
+
+    # ==================================================
+    # 11. HANDLE ARP REQUESTS
+    # ==================================================
+
+    def handle_arp(self, datapath, in_port, arp_pkt):
+
+        if arp_pkt.opcode != arp.ARP_REQUEST:
+            return False
+
+        # Client asks for VIP MAC
+        if arp_pkt.dst_ip == self.VIP:
+
+            client = self.CLIENTS.get(arp_pkt.src_ip)
+
+            if client and in_port == client['port']:
+
+                self.send_arp_reply(
+                    datapath,
+                    in_port,
+                    self.VIP,
+                    self.VIP_MAC,
+                    arp_pkt.src_ip,
+                    arp_pkt.src_mac
+                )
+
+                return True
+
+        # Server asks for client MAC
+        server = next(
+            (
+                s for s in self.SERVERS
+                if s['ip'] == arp_pkt.src_ip
+                and s['port'] == in_port
+            ),
+            None
+        )
+
+        if server:
+
+            client = self.CLIENTS.get(arp_pkt.dst_ip)
+
+            if client:
+
+                self.send_arp_reply(
+                    datapath,
+                    in_port,
+                    arp_pkt.dst_ip,
+                    client['mac'],
+                    server['ip'],
+                    server['mac']
+                )
+
+                return True
+
+        return False
+
+    # ==================================================
+    # 12. INSTALL FORWARD AND REVERSE FLOWS
+    # ==================================================
+
+    def install_connection_flows(
+        self,
+        datapath,
+        client,
+        server,
+        client_ip,
+        client_port,
+        cookie
+    ):
+
+        parser = datapath.ofproto_parser
+
+        install_start = time.perf_counter()
+
+        # Forward: Client -> VIP -> Server
+
+        forward_match = parser.OFPMatch(
+            in_port=client['port'],
+            eth_type=ether_types.ETH_TYPE_IP,
+            ip_proto=6,
+            ipv4_src=client_ip,
+            ipv4_dst=self.VIP,
+            tcp_src=client_port,
+            tcp_dst=self.SERVICE_PORT
+        )
+
+        forward_actions = [
+            parser.OFPActionSetField(
+                eth_dst=server['mac']
+            ),
+            parser.OFPActionSetField(
+                ipv4_dst=server['ip']
+            ),
+            parser.OFPActionOutput(
+                server['port']
+            )
+        ]
+
+        self.add_flow(
+            datapath,
+            100,
+            forward_match,
+            forward_actions,
+            idle_timeout=self.FLOW_IDLE_TIMEOUT,
+            cookie=cookie,
+            send_flow_removed=True
+        )
+
+        # Reverse: Server -> VIP -> Client
+
+        reverse_match = parser.OFPMatch(
+            in_port=server['port'],
+            eth_type=ether_types.ETH_TYPE_IP,
+            ip_proto=6,
+            ipv4_src=server['ip'],
+            ipv4_dst=client_ip,
+            tcp_src=self.SERVICE_PORT,
+            tcp_dst=client_port
+        )
+
+        reverse_actions = [
+            parser.OFPActionSetField(
+                eth_src=self.VIP_MAC
+            ),
+            parser.OFPActionSetField(
+                ipv4_src=self.VIP
+            ),
+            parser.OFPActionOutput(
+                client['port']
+            )
+        ]
+
+        self.add_flow(
+            datapath,
+            100,
+            reverse_match,
+            reverse_actions,
+            idle_timeout=self.FLOW_IDLE_TIMEOUT,
+            cookie=cookie,
+            send_flow_removed=True
+        )
+
+        install_ms = (time.perf_counter() - install_start) * 1000
+
+        self.metrics['flow_install_count'] += 1
+        self.metrics['flow_install_total_ms'] += install_ms
+        self.metrics['flow_install_max_ms'] = max(
+            self.metrics['flow_install_max_ms'],
+            install_ms
+        )
+
+        return forward_actions
+
+    # ==================================================
+    # 13. HANDLE NEW TCP CONNECTION
+    # ==================================================
+
+    def handle_vip_tcp(
+        self,
+        msg,
+        in_port,
+        ip_pkt,
+        tcp_pkt
+    ):
+
+        datapath = msg.datapath
+        parser = datapath.ofproto_parser
+        ofproto = datapath.ofproto
+
+        client = self.CLIENTS.get(ip_pkt.src)
+
+        if client is None:
+            return
+
+        if in_port != client['port']:
+            return
+
+        # Only process a new TCP SYN (SYN=1, ACK=0)
+        is_new_syn = (
+            (tcp_pkt.bits & tcp.TCP_SYN)
+            and not (tcp_pkt.bits & tcp.TCP_ACK)
+        )
+
+        if not is_new_syn:
+            return
+
+        # Measure PACT backend selection decision time
+        decision_start = time.perf_counter()
+        server, decision_details = self.select_server_pact()
+        decision_elapsed_ms = (
+            time.perf_counter() - decision_start
+        ) * 1000.0
+
+        self.metrics['decision_times_ms'].append(
+            decision_elapsed_ms
+        )
+
+        self.log_selection_decision(
+            decision_details,
+            ip_pkt.src,
+            tcp_pkt.src_port
+        )
+
+        # No healthy backend: do not install forwarding flows
+        if server is None:
+            self.logger.warning(
+                '[LOAD BALANCER] Dropping new connection: no healthy backend'
+            )
+            return
+
+        # Register connection and increase counter
+        cookie = self.register_connection(
+            ip_pkt.src,
+            tcp_pkt.src_port,
+            server
+        )
+
+        self.metrics['new_connection_count'] += 1
+
+        # Install forward and reverse flows
+        forward_actions = self.install_connection_flows(
+            datapath,
+            client,
+            server,
+            ip_pkt.src,
+            tcp_pkt.src_port,
+            cookie
+        )
+
+        # Forward first SYN packet
+        packet_out = parser.OFPPacketOut(
+            datapath=datapath,
+            buffer_id=ofproto.OFP_NO_BUFFER,
+            in_port=in_port,
+            actions=forward_actions,
+            data=msg.data
+        )
+
+        datapath.send_msg(packet_out)
+
+        self.logger.info(
+            '[PACKET OUT] client=%s:%s server=%s:%s '
+            'in_port=%s out_port=%s',
+            ip_pkt.src,
+            tcp_pkt.src_port,
+            server['ip'],
+            self.SERVICE_PORT,
+            in_port,
+            server['port']
+        )
+
+        self.logger.info(
+            '[NEW CONNECTION] %s:%s -> %s:%s via %s',
+            ip_pkt.src,
+            tcp_pkt.src_port,
+            self.VIP,
+            self.SERVICE_PORT,
+            server['ip']
+        )
+
+    # ==================================================
+    # 14. BASIC L2 FORWARDING
+    # ==================================================
+
+    def handle_l2(self, msg, eth):
+
+        datapath = msg.datapath
+        parser = datapath.ofproto_parser
+        ofproto = datapath.ofproto
+
+        dpid = datapath.id
+        in_port = msg.match['in_port']
+
+        self.mac_to_port.setdefault(dpid, {})
+
+        self.mac_to_port[dpid][eth.src] = in_port
+
+        out_port = self.mac_to_port[dpid].get(eth.dst)
+
+        if out_port is None or out_port == in_port:
+            out_port = ofproto.OFPP_FLOOD
+
+        actions = [
+            parser.OFPActionOutput(out_port)
+        ]
+
+        packet_out = parser.OFPPacketOut(
+            datapath=datapath,
+            buffer_id=ofproto.OFP_NO_BUFFER,
+            in_port=in_port,
+            actions=actions,
+            data=msg.data
+        )
+
+        datapath.send_msg(packet_out)
+
+    # ==================================================
+    # 15. SWITCH FEATURES
+    # ==================================================
+
+    @set_ev_cls(
+        ofp_event.EventOFPSwitchFeatures,
+        CONFIG_DISPATCHER
+    )
+    def switch_features_handler(self, ev):
+
+        datapath = ev.msg.datapath
+        ofproto = datapath.ofproto
+        parser = datapath.ofproto_parser
+
+        # Delete old flows
+        datapath.send_msg(
+            parser.OFPFlowMod(
+                datapath=datapath,
+                command=ofproto.OFPFC_DELETE,
+                out_port=ofproto.OFPP_ANY,
+                out_group=ofproto.OFPG_ANY,
+                match=parser.OFPMatch()
+            )
+        )
+
+        # Table-miss rule
+        match = parser.OFPMatch()
+
+        actions = [
+            parser.OFPActionOutput(
+                ofproto.OFPP_CONTROLLER,
+                ofproto.OFPCML_NO_BUFFER
+            )
+        ]
+
+        self.add_flow(
+            datapath,
+            0,
+            match,
+            actions,
+            idle_timeout=0
+        )
+
+        self.logger.info(
+            '[SWITCH CONNECTED] DPID=%s',
+            datapath.id
+        )
+
+        self.logger.info(
+            '[LOAD BALANCER READY] VIP=%s',
+            self.VIP
+        )
+
+    # ==================================================
+    # 16. PACKET IN HANDLER
+    # ==================================================
+
+    @set_ev_cls(
+        ofp_event.EventOFPPacketIn,
+        MAIN_DISPATCHER
+    )
+    def packet_in_handler(self, ev):
+
+        self.metrics['packet_in_count'] += 1
+
+        msg = ev.msg
+        datapath = msg.datapath
+        in_port = msg.match['in_port']
+
+        pkt = packet.Packet(msg.data)
+
+        eth = pkt.get_protocol(ethernet.ethernet)
+
+        if eth is None:
+            return
+
+        # Ignore LLDP
+        if eth.ethertype == ether_types.ETH_TYPE_LLDP:
+            return
+
+        # Handle ARP
+        arp_pkt = pkt.get_protocol(arp.arp)
+
+        if arp_pkt:
+
+            handled = self.handle_arp(
+                datapath,
+                in_port,
+                arp_pkt
+            )
+
+            if handled:
+                return
+
+            self.handle_l2(msg, eth)
+            return
+
+        # Handle IPv4 TCP traffic to VIP
+        ip_pkt = pkt.get_protocol(ipv4.ipv4)
+
+        if ip_pkt and ip_pkt.dst == self.VIP:
+
+            self.metrics['vip_packet_in_count'] += 1
+
+            tcp_pkt = pkt.get_protocol(tcp.tcp)
+
+            if tcp_pkt and tcp_pkt.dst_port == self.SERVICE_PORT:
+
+                self.handle_vip_tcp(
+                    msg,
+                    in_port,
+                    ip_pkt,
+                    tcp_pkt
+                )
+
+                return
+
+        # Other traffic uses basic L2 forwarding
+        self.handle_l2(msg, eth)
+
+    # ==================================================
+    # 17. PERFORMANCE METRICS REPORT
+    # ==================================================
+
+    def metrics_report_loop(self):
+        """Log cumulative controller performance metrics every 10 seconds."""
+        while True:
+            hub.sleep(10)
+
+            metrics = self.metrics
+            install_count = metrics['flow_install_count']
+            avg_latency = (
+                metrics['flow_install_total_ms'] / install_count
+                if install_count > 0 else 0.0
+            )
+
+            # Decision latency statistics for this 10-second window
+            decision_times = metrics['decision_times_ms'][:]
+            metrics['decision_times_ms'].clear()
+
+            decision_count = len(decision_times)
+
+            if decision_count:
+                decision_avg = sum(decision_times) / decision_count
+
+                sorted_times = sorted(decision_times)
+                p95_index = (95 * decision_count + 99) // 100 - 1
+
+                decision_p95 = sorted_times[p95_index]
+                decision_max = sorted_times[-1]
+            else:
+                decision_avg = 0.0
+                decision_p95 = 0.0
+                decision_max = 0.0
+
+            self.logger.info(
+                '[METRICS] PacketIn=%d | VIP_PacketIn=%d | '
+                'FlowMod=%d | NewConnections=%d | '
+                'FlowInstallCount=%d | FlowInstallAvg=%.3f ms | '
+                'FlowInstallMax=%.3f ms | '
+                'DecisionCount=%d | DecisionAvg=%.3f ms | '
+                'DecisionP95=%.3f ms | DecisionMax=%.3f ms',
+                metrics['packet_in_count'],
+                metrics['vip_packet_in_count'],
+                metrics['flow_mod_count'],
+                metrics['new_connection_count'],
+                install_count,
+                avg_latency,
+                metrics['flow_install_max_ms'],
+                decision_count,
+                decision_avg,
+                decision_p95,
+                decision_max
+            )
+

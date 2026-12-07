@@ -1,0 +1,438 @@
+/home/tuduong/ryu-env/lib/python3.10/site-packages/ryu/lib/hub.py:30: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet
+1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+loading app controller/load_balancer_pact.py
+loading app ryu.controller.ofp_handler
+instantiating app controller/load_balancer_pact.py of LoadBalancer
+SDN Load Balancer initialized
+VIP: 10.0.0.100
+[LEAST CONNECTIONS] Initial counters: {'10.0.0.3': 0, '10.0.0.4': 0, '10.0.0.5': 0}
+instantiating app ryu.controller.ofp_handler of OFPHandler
+[SWITCH CONNECTED] DPID=1
+[LOAD BALANCER READY] VIP=10.0.0.100
+[METRICS] PacketIn=38 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[PROXY ARP] 10.0.0.1 is at 00:00:00:00:00:01
+[PROXY ARP] 10.0.0.100 is at 02:00:00:00:00:64
+[LEAST CONNECTIONS] No healthy backend available
+[LB DECISION] ts=1796579340.057578 method=LC client=10.0.0.1:60966 selected=None
+[LB SERVER] ts=1796579340.057613 ip=10.0.0.3 state=unhealthy score=N/A Ci=0
+[LB SERVER] ts=1796579340.057634 ip=10.0.0.4 state=unhealthy score=N/A Ci=0
+[LB SERVER] ts=1796579340.057663 ip=10.0.0.5 state=unhealthy score=N/A Ci=0
+[CI] ts=1796579340.057686 event=selection client=10.0.0.1:60966 server=None counts={'10.0.0.3': 0, '10.0.0.4': 0, '10.0.0.5': 0}
+[LOAD BALANCER] Dropping new connection: no healthy backend
+[LEAST CONNECTIONS] No healthy backend available
+[LB DECISION] ts=1796579341.067403 method=LC client=10.0.0.1:60966 selected=None
+[LB SERVER] ts=1796579341.067448 ip=10.0.0.3 state=unhealthy score=N/A Ci=0
+[LB SERVER] ts=1796579341.067603 ip=10.0.0.4 state=unhealthy score=N/A Ci=0
+[LB SERVER] ts=1796579341.067629 ip=10.0.0.5 state=unhealthy score=N/A Ci=0
+[CI] ts=1796579341.067652 event=selection client=10.0.0.1:60966 server=None counts={'10.0.0.3': 0, '10.0.0.4': 0, '10.0.0.5': 0}
+[LOAD BALANCER] Dropping new connection: no healthy backend
+[LEAST CONNECTIONS] No healthy backend available
+[LB DECISION] ts=1796579342.091668 method=LC client=10.0.0.1:60966 selected=None
+[LB SERVER] ts=1796579342.091700 ip=10.0.0.3 state=unhealthy score=N/A Ci=0
+[LB SERVER] ts=1796579342.091721 ip=10.0.0.4 state=unhealthy score=N/A Ci=0
+[LB SERVER] ts=1796579342.091737 ip=10.0.0.5 state=unhealthy score=N/A Ci=0
+[CI] ts=1796579342.091757 event=selection client=10.0.0.1:60966 server=None counts={'10.0.0.3': 0, '10.0.0.4': 0, '10.0.0.5': 0}
+[LOAD BALANCER] Dropping new connection: no healthy backend
+[SERVER STATE] ts=1796579343.404097 server=10.0.0.3 UNHEALTHY -> HEALTHY reason=legacy health check recovered
+[SERVER STATE] ts=1796579343.456940 server=10.0.0.4 UNHEALTHY -> HEALTHY reason=legacy health check recovered
+[SERVER STATE] ts=1796579343.507476 server=10.0.0.5 UNHEALTHY -> HEALTHY reason=legacy health check recovered
+[METRICS] PacketIn=86 | VIP_PacketIn=3 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms | DecisionCount=3 | DecisionAvg=0.157 ms | DecisionP95=0.172 ms | DecisionMax=0.172 ms
+[METRICS] PacketIn=123 | VIP_PacketIn=3 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=0
+[LB DECISION] ts=1796579358.314749 method=LC client=10.0.0.1:39806 selected=10.0.0.3
+[LB SERVER] ts=1796579358.314838 ip=10.0.0.3 state=healthy score=N/A Ci=0
+[LB SERVER] ts=1796579358.314874 ip=10.0.0.4 state=healthy score=N/A Ci=0
+[LB SERVER] ts=1796579358.314916 ip=10.0.0.5 state=healthy score=N/A Ci=0
+[CI] ts=1796579358.314956 event=selection client=10.0.0.1:39806 server=10.0.0.3 counts={'10.0.0.3': 0, '10.0.0.4': 0, '10.0.0.5': 0}
+[CI] ts=1796579358.315254 event=register client=10.0.0.1:39806 server=10.0.0.3 counts={'10.0.0.3': 1, '10.0.0.4': 0, '10.0.0.5': 0}
+[PACKET OUT] client=10.0.0.1:39806 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:39806 -> 10.0.0.100:80 via 10.0.0.3
+[METRICS] PacketIn=168 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=1 | DecisionAvg=0.629 ms | DecisionP95=0.629 ms | DecisionMax=0.629 ms
+[FLOW REMOVED] cookie=1 reason=0
+[FLOW REMOVED] cookie=1 reason=0
+[CI] ts=1796579374.873682 event=release client=10.0.0.1:39806 server=10.0.0.3 counts={'10.0.0.3': 0, '10.0.0.4': 0, '10.0.0.5': 0}
+[METRICS] PacketIn=204 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=241 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=281 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=318 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=355 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=391 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=427 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=464 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=500 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=533 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=560 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=596 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=633 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=0
+[LB DECISION] ts=1796579502.032935 method=LC client=10.0.0.1:38162 selected=10.0.0.4
+[LB SERVER] ts=1796579502.032984 ip=10.0.0.3 state=healthy score=N/A Ci=0
+[LB SERVER] ts=1796579502.033008 ip=10.0.0.4 state=healthy score=N/A Ci=0
+[LB SERVER] ts=1796579502.033044 ip=10.0.0.5 state=healthy score=N/A Ci=0
+[CI] ts=1796579502.033067 event=selection client=10.0.0.1:38162 server=10.0.0.4 counts={'10.0.0.3': 0, '10.0.0.4': 0, '10.0.0.5': 0}
+[CI] ts=1796579502.033132 event=register client=10.0.0.1:38162 server=10.0.0.4 counts={'10.0.0.3': 0, '10.0.0.4': 1, '10.0.0.5': 0}
+[PACKET OUT] client=10.0.0.1:38162 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:38162 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=0
+[LB DECISION] ts=1796579503.067676 method=LC client=10.0.0.1:38178 selected=10.0.0.3
+[LB SERVER] ts=1796579503.067705 ip=10.0.0.3 state=healthy score=N/A Ci=0
+[LB SERVER] ts=1796579503.067724 ip=10.0.0.4 state=healthy score=N/A Ci=1
+[LB SERVER] ts=1796579503.067741 ip=10.0.0.5 state=healthy score=N/A Ci=0
+[CI] ts=1796579503.067759 event=selection client=10.0.0.1:38178 server=10.0.0.3 counts={'10.0.0.3': 0, '10.0.0.4': 1, '10.0.0.5': 0}
+[CI] ts=1796579503.067783 event=register client=10.0.0.1:38178 server=10.0.0.3 counts={'10.0.0.3': 1, '10.0.0.4': 1, '10.0.0.5': 0}
+[PACKET OUT] client=10.0.0.1:38178 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:38178 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=0
+[LB DECISION] ts=1796579504.098939 method=LC client=10.0.0.1:38182 selected=10.0.0.5
+[LB SERVER] ts=1796579504.098971 ip=10.0.0.3 state=healthy score=N/A Ci=1
+[LB SERVER] ts=1796579504.098992 ip=10.0.0.4 state=healthy score=N/A Ci=1
+[LB SERVER] ts=1796579504.099008 ip=10.0.0.5 state=healthy score=N/A Ci=0
+[CI] ts=1796579504.099027 event=selection client=10.0.0.1:38182 server=10.0.0.5 counts={'10.0.0.3': 1, '10.0.0.4': 1, '10.0.0.5': 0}
+[CI] ts=1796579504.099057 event=register client=10.0.0.1:38182 server=10.0.0.5 counts={'10.0.0.3': 1, '10.0.0.4': 1, '10.0.0.5': 1}
+[PACKET OUT] client=10.0.0.1:38182 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:38182 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=1
+[LB DECISION] ts=1796579505.123084 method=LC client=10.0.0.1:38188 selected=10.0.0.4
+[LB SERVER] ts=1796579505.123132 ip=10.0.0.3 state=healthy score=N/A Ci=1
+[LB SERVER] ts=1796579505.123159 ip=10.0.0.4 state=healthy score=N/A Ci=1
+[LB SERVER] ts=1796579505.123181 ip=10.0.0.5 state=healthy score=N/A Ci=1
+[CI] ts=1796579505.123211 event=selection client=10.0.0.1:38188 server=10.0.0.4 counts={'10.0.0.3': 1, '10.0.0.4': 1, '10.0.0.5': 1}
+[CI] ts=1796579505.123257 event=register client=10.0.0.1:38188 server=10.0.0.4 counts={'10.0.0.3': 1, '10.0.0.4': 2, '10.0.0.5': 1}
+[PACKET OUT] client=10.0.0.1:38188 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:38188 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=1
+[LB DECISION] ts=1796579505.153940 method=LC client=10.0.0.1:38194 selected=10.0.0.5
+[LB SERVER] ts=1796579505.153977 ip=10.0.0.3 state=healthy score=N/A Ci=1
+[LB SERVER] ts=1796579505.154001 ip=10.0.0.4 state=healthy score=N/A Ci=2
+[LB SERVER] ts=1796579505.154020 ip=10.0.0.5 state=healthy score=N/A Ci=1
+[CI] ts=1796579505.154043 event=selection client=10.0.0.1:38194 server=10.0.0.5 counts={'10.0.0.3': 1, '10.0.0.4': 2, '10.0.0.5': 1}
+[CI] ts=1796579505.154078 event=register client=10.0.0.1:38194 server=10.0.0.5 counts={'10.0.0.3': 1, '10.0.0.4': 2, '10.0.0.5': 2}
+[PACKET OUT] client=10.0.0.1:38194 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:38194 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=1
+[LB DECISION] ts=1796579505.389793 method=LC client=10.0.0.1:38210 selected=10.0.0.3
+[LB SERVER] ts=1796579505.389830 ip=10.0.0.3 state=healthy score=N/A Ci=1
+[LB SERVER] ts=1796579505.389853 ip=10.0.0.4 state=healthy score=N/A Ci=2
+[LB SERVER] ts=1796579505.389872 ip=10.0.0.5 state=healthy score=N/A Ci=2
+[CI] ts=1796579505.389893 event=selection client=10.0.0.1:38210 server=10.0.0.3 counts={'10.0.0.3': 1, '10.0.0.4': 2, '10.0.0.5': 2}
+[CI] ts=1796579505.389927 event=register client=10.0.0.1:38210 server=10.0.0.3 counts={'10.0.0.3': 2, '10.0.0.4': 2, '10.0.0.5': 2}
+[PACKET OUT] client=10.0.0.1:38210 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:38210 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=2
+[LB DECISION] ts=1796579505.412177 method=LC client=10.0.0.1:38224 selected=10.0.0.4
+[LB SERVER] ts=1796579505.412215 ip=10.0.0.3 state=healthy score=N/A Ci=2
+[LB SERVER] ts=1796579505.412240 ip=10.0.0.4 state=healthy score=N/A Ci=2
+[LB SERVER] ts=1796579505.412261 ip=10.0.0.5 state=healthy score=N/A Ci=2
+[CI] ts=1796579505.412284 event=selection client=10.0.0.1:38224 server=10.0.0.4 counts={'10.0.0.3': 2, '10.0.0.4': 2, '10.0.0.5': 2}
+[CI] ts=1796579505.412318 event=register client=10.0.0.1:38224 server=10.0.0.4 counts={'10.0.0.3': 2, '10.0.0.4': 3, '10.0.0.5': 2}
+[PACKET OUT] client=10.0.0.1:38224 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:38224 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=2
+[LB DECISION] ts=1796579505.429465 method=LC client=10.0.0.1:38234 selected=10.0.0.3
+[LB SERVER] ts=1796579505.429498 ip=10.0.0.3 state=healthy score=N/A Ci=2
+[LB SERVER] ts=1796579505.429519 ip=10.0.0.4 state=healthy score=N/A Ci=3
+[LB SERVER] ts=1796579505.429535 ip=10.0.0.5 state=healthy score=N/A Ci=2
+[CI] ts=1796579505.429555 event=selection client=10.0.0.1:38234 server=10.0.0.3 counts={'10.0.0.3': 2, '10.0.0.4': 3, '10.0.0.5': 2}
+[CI] ts=1796579505.429583 event=register client=10.0.0.1:38234 server=10.0.0.3 counts={'10.0.0.3': 3, '10.0.0.4': 3, '10.0.0.5': 2}
+[PACKET OUT] client=10.0.0.1:38234 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:38234 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=2
+[LB DECISION] ts=1796579505.445227 method=LC client=10.0.0.1:38248 selected=10.0.0.5
+[LB SERVER] ts=1796579505.445258 ip=10.0.0.3 state=healthy score=N/A Ci=3
+[LB SERVER] ts=1796579505.445278 ip=10.0.0.4 state=healthy score=N/A Ci=3
+[LB SERVER] ts=1796579505.445296 ip=10.0.0.5 state=healthy score=N/A Ci=2
+[CI] ts=1796579505.445316 event=selection client=10.0.0.1:38248 server=10.0.0.5 counts={'10.0.0.3': 3, '10.0.0.4': 3, '10.0.0.5': 2}
+[CI] ts=1796579505.445345 event=register client=10.0.0.1:38248 server=10.0.0.5 counts={'10.0.0.3': 3, '10.0.0.4': 3, '10.0.0.5': 3}
+[PACKET OUT] client=10.0.0.1:38248 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:38248 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=3
+[LB DECISION] ts=1796579505.681025 method=LC client=10.0.0.1:38260 selected=10.0.0.4
+[LB SERVER] ts=1796579505.681055 ip=10.0.0.3 state=healthy score=N/A Ci=3
+[LB SERVER] ts=1796579505.681073 ip=10.0.0.4 state=healthy score=N/A Ci=3
+[LB SERVER] ts=1796579505.681089 ip=10.0.0.5 state=healthy score=N/A Ci=3
+[CI] ts=1796579505.681108 event=selection client=10.0.0.1:38260 server=10.0.0.4 counts={'10.0.0.3': 3, '10.0.0.4': 3, '10.0.0.5': 3}
+[CI] ts=1796579505.681139 event=register client=10.0.0.1:38260 server=10.0.0.4 counts={'10.0.0.3': 3, '10.0.0.4': 4, '10.0.0.5': 3}
+[PACKET OUT] client=10.0.0.1:38260 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:38260 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=3
+[LB DECISION] ts=1796579505.910681 method=LC client=10.0.0.1:38262 selected=10.0.0.5
+[LB SERVER] ts=1796579505.910766 ip=10.0.0.3 state=healthy score=N/A Ci=3
+[LB SERVER] ts=1796579505.910790 ip=10.0.0.4 state=healthy score=N/A Ci=4
+[LB SERVER] ts=1796579505.910808 ip=10.0.0.5 state=healthy score=N/A Ci=3
+[CI] ts=1796579505.910827 event=selection client=10.0.0.1:38262 server=10.0.0.5 counts={'10.0.0.3': 3, '10.0.0.4': 4, '10.0.0.5': 3}
+[CI] ts=1796579505.910856 event=register client=10.0.0.1:38262 server=10.0.0.5 counts={'10.0.0.3': 3, '10.0.0.4': 4, '10.0.0.5': 4}
+[PACKET OUT] client=10.0.0.1:38262 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:38262 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=3
+[LB DECISION] ts=1796579506.136971 method=LC client=10.0.0.1:38264 selected=10.0.0.3
+[LB SERVER] ts=1796579506.137003 ip=10.0.0.3 state=healthy score=N/A Ci=3
+[LB SERVER] ts=1796579506.137022 ip=10.0.0.4 state=healthy score=N/A Ci=4
+[LB SERVER] ts=1796579506.137038 ip=10.0.0.5 state=healthy score=N/A Ci=4
+[CI] ts=1796579506.137210 event=selection client=10.0.0.1:38264 server=10.0.0.3 counts={'10.0.0.3': 3, '10.0.0.4': 4, '10.0.0.5': 4}
+[CI] ts=1796579506.137254 event=register client=10.0.0.1:38264 server=10.0.0.3 counts={'10.0.0.3': 4, '10.0.0.4': 4, '10.0.0.5': 4}
+[PACKET OUT] client=10.0.0.1:38264 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:38264 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=4
+[LB DECISION] ts=1796579506.360224 method=LC client=10.0.0.1:38280 selected=10.0.0.4
+[LB SERVER] ts=1796579506.360255 ip=10.0.0.3 state=healthy score=N/A Ci=4
+[LB SERVER] ts=1796579506.360385 ip=10.0.0.4 state=healthy score=N/A Ci=4
+[LB SERVER] ts=1796579506.360430 ip=10.0.0.5 state=healthy score=N/A Ci=4
+[CI] ts=1796579506.360454 event=selection client=10.0.0.1:38280 server=10.0.0.4 counts={'10.0.0.3': 4, '10.0.0.4': 4, '10.0.0.5': 4}
+[CI] ts=1796579506.360498 event=register client=10.0.0.1:38280 server=10.0.0.4 counts={'10.0.0.3': 4, '10.0.0.4': 5, '10.0.0.5': 4}
+[PACKET OUT] client=10.0.0.1:38280 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:38280 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=4
+[LB DECISION] ts=1796579506.584008 method=LC client=10.0.0.1:38296 selected=10.0.0.3
+[LB SERVER] ts=1796579506.584038 ip=10.0.0.3 state=healthy score=N/A Ci=4
+[LB SERVER] ts=1796579506.584057 ip=10.0.0.4 state=healthy score=N/A Ci=5
+[LB SERVER] ts=1796579506.584074 ip=10.0.0.5 state=healthy score=N/A Ci=4
+[CI] ts=1796579506.584093 event=selection client=10.0.0.1:38296 server=10.0.0.3 counts={'10.0.0.3': 4, '10.0.0.4': 5, '10.0.0.5': 4}
+[CI] ts=1796579506.584121 event=register client=10.0.0.1:38296 server=10.0.0.3 counts={'10.0.0.3': 5, '10.0.0.4': 5, '10.0.0.5': 4}
+[PACKET OUT] client=10.0.0.1:38296 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:38296 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=4
+[LB DECISION] ts=1796579506.811173 method=LC client=10.0.0.1:38302 selected=10.0.0.5
+[LB SERVER] ts=1796579506.811215 ip=10.0.0.3 state=healthy score=N/A Ci=5
+[LB SERVER] ts=1796579506.811239 ip=10.0.0.4 state=healthy score=N/A Ci=5
+[LB SERVER] ts=1796579506.811260 ip=10.0.0.5 state=healthy score=N/A Ci=4
+[CI] ts=1796579506.811287 event=selection client=10.0.0.1:38302 server=10.0.0.5 counts={'10.0.0.3': 5, '10.0.0.4': 5, '10.0.0.5': 4}
+[CI] ts=1796579506.811337 event=register client=10.0.0.1:38302 server=10.0.0.5 counts={'10.0.0.3': 5, '10.0.0.4': 5, '10.0.0.5': 5}
+[PACKET OUT] client=10.0.0.1:38302 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:38302 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=5
+[LB DECISION] ts=1796579507.033545 method=LC client=10.0.0.1:38316 selected=10.0.0.4
+[LB SERVER] ts=1796579507.033608 ip=10.0.0.3 state=healthy score=N/A Ci=5
+[LB SERVER] ts=1796579507.033634 ip=10.0.0.4 state=healthy score=N/A Ci=5
+[LB SERVER] ts=1796579507.033653 ip=10.0.0.5 state=healthy score=N/A Ci=5
+[CI] ts=1796579507.033673 event=selection client=10.0.0.1:38316 server=10.0.0.4 counts={'10.0.0.3': 5, '10.0.0.4': 5, '10.0.0.5': 5}
+[CI] ts=1796579507.033702 event=register client=10.0.0.1:38316 server=10.0.0.4 counts={'10.0.0.3': 5, '10.0.0.4': 6, '10.0.0.5': 5}
+[PACKET OUT] client=10.0.0.1:38316 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:38316 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=5
+[LB DECISION] ts=1796579507.256977 method=LC client=10.0.0.1:48422 selected=10.0.0.5
+[LB SERVER] ts=1796579507.257009 ip=10.0.0.3 state=healthy score=N/A Ci=5
+[LB SERVER] ts=1796579507.257029 ip=10.0.0.4 state=healthy score=N/A Ci=6
+[LB SERVER] ts=1796579507.257066 ip=10.0.0.5 state=healthy score=N/A Ci=5
+[CI] ts=1796579507.257088 event=selection client=10.0.0.1:48422 server=10.0.0.5 counts={'10.0.0.3': 5, '10.0.0.4': 6, '10.0.0.5': 5}
+[CI] ts=1796579507.257118 event=register client=10.0.0.1:48422 server=10.0.0.5 counts={'10.0.0.3': 5, '10.0.0.4': 6, '10.0.0.5': 6}
+[PACKET OUT] client=10.0.0.1:48422 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:48422 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=5
+[LB DECISION] ts=1796579507.272937 method=LC client=10.0.0.1:48424 selected=10.0.0.3
+[LB SERVER] ts=1796579507.272974 ip=10.0.0.3 state=healthy score=N/A Ci=5
+[LB SERVER] ts=1796579507.272997 ip=10.0.0.4 state=healthy score=N/A Ci=6
+[LB SERVER] ts=1796579507.273019 ip=10.0.0.5 state=healthy score=N/A Ci=6
+[CI] ts=1796579507.273038 event=selection client=10.0.0.1:48424 server=10.0.0.3 counts={'10.0.0.3': 5, '10.0.0.4': 6, '10.0.0.5': 6}
+[CI] ts=1796579507.273071 event=register client=10.0.0.1:48424 server=10.0.0.3 counts={'10.0.0.3': 6, '10.0.0.4': 6, '10.0.0.5': 6}
+[PACKET OUT] client=10.0.0.1:48424 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:48424 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=6
+[LB DECISION] ts=1796579507.495512 method=LC client=10.0.0.1:48428 selected=10.0.0.4
+[LB SERVER] ts=1796579507.495549 ip=10.0.0.3 state=healthy score=N/A Ci=6
+[LB SERVER] ts=1796579507.495571 ip=10.0.0.4 state=healthy score=N/A Ci=6
+[LB SERVER] ts=1796579507.495591 ip=10.0.0.5 state=healthy score=N/A Ci=6
+[CI] ts=1796579507.495613 event=selection client=10.0.0.1:48428 server=10.0.0.4 counts={'10.0.0.3': 6, '10.0.0.4': 6, '10.0.0.5': 6}
+[CI] ts=1796579507.495641 event=register client=10.0.0.1:48428 server=10.0.0.4 counts={'10.0.0.3': 6, '10.0.0.4': 7, '10.0.0.5': 6}
+[PACKET OUT] client=10.0.0.1:48428 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:48428 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=6
+[LB DECISION] ts=1796579507.717849 method=LC client=10.0.0.1:48436 selected=10.0.0.3
+[LB SERVER] ts=1796579507.717878 ip=10.0.0.3 state=healthy score=N/A Ci=6
+[LB SERVER] ts=1796579507.717897 ip=10.0.0.4 state=healthy score=N/A Ci=7
+[LB SERVER] ts=1796579507.717914 ip=10.0.0.5 state=healthy score=N/A Ci=6
+[CI] ts=1796579507.717932 event=selection client=10.0.0.1:48436 server=10.0.0.3 counts={'10.0.0.3': 6, '10.0.0.4': 7, '10.0.0.5': 6}
+[CI] ts=1796579507.717955 event=register client=10.0.0.1:48436 server=10.0.0.3 counts={'10.0.0.3': 7, '10.0.0.4': 7, '10.0.0.5': 6}
+[PACKET OUT] client=10.0.0.1:48436 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:48436 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=6
+[LB DECISION] ts=1796579507.731776 method=LC client=10.0.0.1:48438 selected=10.0.0.5
+[LB SERVER] ts=1796579507.731836 ip=10.0.0.3 state=healthy score=N/A Ci=7
+[LB SERVER] ts=1796579507.731860 ip=10.0.0.4 state=healthy score=N/A Ci=7
+[LB SERVER] ts=1796579507.731889 ip=10.0.0.5 state=healthy score=N/A Ci=6
+[CI] ts=1796579507.731921 event=selection client=10.0.0.1:48438 server=10.0.0.5 counts={'10.0.0.3': 7, '10.0.0.4': 7, '10.0.0.5': 6}
+[CI] ts=1796579507.731953 event=register client=10.0.0.1:48438 server=10.0.0.5 counts={'10.0.0.3': 7, '10.0.0.4': 7, '10.0.0.5': 7}
+[PACKET OUT] client=10.0.0.1:48438 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:48438 -> 10.0.0.100:80 via 10.0.0.5
+[METRICS] PacketIn=725 | VIP_PacketIn=54 | FlowMod=45 | NewConnections=22 | FlowInstallCount=22 | FlowInstallAvg=0.846 ms | FlowInstallMax=3.411 ms | DecisionCount=21 | DecisionAvg=0.224 ms | DecisionP95=0.424 ms | DecisionMax=0.429 ms
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=7
+[LB DECISION] ts=1796579507.959542 method=LC client=10.0.0.1:48454 selected=10.0.0.4
+[LB SERVER] ts=1796579507.959591 ip=10.0.0.3 state=healthy score=N/A Ci=7
+[LB SERVER] ts=1796579507.959610 ip=10.0.0.4 state=healthy score=N/A Ci=7
+[LB SERVER] ts=1796579507.959626 ip=10.0.0.5 state=healthy score=N/A Ci=7
+[CI] ts=1796579507.959657 event=selection client=10.0.0.1:48454 server=10.0.0.4 counts={'10.0.0.3': 7, '10.0.0.4': 7, '10.0.0.5': 7}
+[CI] ts=1796579507.959693 event=register client=10.0.0.1:48454 server=10.0.0.4 counts={'10.0.0.3': 7, '10.0.0.4': 8, '10.0.0.5': 7}
+[PACKET OUT] client=10.0.0.1:48454 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:48454 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=7
+[LB DECISION] ts=1796579508.184625 method=LC client=10.0.0.1:48460 selected=10.0.0.5
+[LB SERVER] ts=1796579508.184659 ip=10.0.0.3 state=healthy score=N/A Ci=7
+[LB SERVER] ts=1796579508.184681 ip=10.0.0.4 state=healthy score=N/A Ci=8
+[LB SERVER] ts=1796579508.184701 ip=10.0.0.5 state=healthy score=N/A Ci=7
+[CI] ts=1796579508.184723 event=selection client=10.0.0.1:48460 server=10.0.0.5 counts={'10.0.0.3': 7, '10.0.0.4': 8, '10.0.0.5': 7}
+[CI] ts=1796579508.184753 event=register client=10.0.0.1:48460 server=10.0.0.5 counts={'10.0.0.3': 7, '10.0.0.4': 8, '10.0.0.5': 8}
+[PACKET OUT] client=10.0.0.1:48460 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:48460 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=7
+[LB DECISION] ts=1796579508.409231 method=LC client=10.0.0.1:48468 selected=10.0.0.3
+[LB SERVER] ts=1796579508.409267 ip=10.0.0.3 state=healthy score=N/A Ci=7
+[LB SERVER] ts=1796579508.409290 ip=10.0.0.4 state=healthy score=N/A Ci=8
+[LB SERVER] ts=1796579508.409310 ip=10.0.0.5 state=healthy score=N/A Ci=8
+[CI] ts=1796579508.409335 event=selection client=10.0.0.1:48468 server=10.0.0.3 counts={'10.0.0.3': 7, '10.0.0.4': 8, '10.0.0.5': 8}
+[CI] ts=1796579508.409374 event=register client=10.0.0.1:48468 server=10.0.0.3 counts={'10.0.0.3': 8, '10.0.0.4': 8, '10.0.0.5': 8}
+[PACKET OUT] client=10.0.0.1:48468 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:48468 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=8
+[LB DECISION] ts=1796579508.633577 method=LC client=10.0.0.1:48480 selected=10.0.0.4
+[LB SERVER] ts=1796579508.633610 ip=10.0.0.3 state=healthy score=N/A Ci=8
+[LB SERVER] ts=1796579508.633630 ip=10.0.0.4 state=healthy score=N/A Ci=8
+[LB SERVER] ts=1796579508.633647 ip=10.0.0.5 state=healthy score=N/A Ci=8
+[CI] ts=1796579508.633667 event=selection client=10.0.0.1:48480 server=10.0.0.4 counts={'10.0.0.3': 8, '10.0.0.4': 8, '10.0.0.5': 8}
+[CI] ts=1796579508.633695 event=register client=10.0.0.1:48480 server=10.0.0.4 counts={'10.0.0.3': 8, '10.0.0.4': 9, '10.0.0.5': 8}
+[PACKET OUT] client=10.0.0.1:48480 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:48480 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=8
+[LB DECISION] ts=1796579508.855681 method=LC client=10.0.0.1:48488 selected=10.0.0.3
+[LB SERVER] ts=1796579508.855713 ip=10.0.0.3 state=healthy score=N/A Ci=8
+[LB SERVER] ts=1796579508.855732 ip=10.0.0.4 state=healthy score=N/A Ci=9
+[LB SERVER] ts=1796579508.855750 ip=10.0.0.5 state=healthy score=N/A Ci=8
+[CI] ts=1796579508.855771 event=selection client=10.0.0.1:48488 server=10.0.0.3 counts={'10.0.0.3': 8, '10.0.0.4': 9, '10.0.0.5': 8}
+[CI] ts=1796579508.855801 event=register client=10.0.0.1:48488 server=10.0.0.3 counts={'10.0.0.3': 9, '10.0.0.4': 9, '10.0.0.5': 8}
+[PACKET OUT] client=10.0.0.1:48488 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:48488 -> 10.0.0.100:80 via 10.0.0.3
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=8
+[LB DECISION] ts=1796579509.080901 method=LC client=10.0.0.1:48490 selected=10.0.0.5
+[LB SERVER] ts=1796579509.080931 ip=10.0.0.3 state=healthy score=N/A Ci=9
+[LB SERVER] ts=1796579509.080950 ip=10.0.0.4 state=healthy score=N/A Ci=9
+[LB SERVER] ts=1796579509.080966 ip=10.0.0.5 state=healthy score=N/A Ci=8
+[CI] ts=1796579509.080984 event=selection client=10.0.0.1:48490 server=10.0.0.5 counts={'10.0.0.3': 9, '10.0.0.4': 9, '10.0.0.5': 8}
+[CI] ts=1796579509.081010 event=register client=10.0.0.1:48490 server=10.0.0.5 counts={'10.0.0.3': 9, '10.0.0.4': 9, '10.0.0.5': 9}
+[PACKET OUT] client=10.0.0.1:48490 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:48490 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 2 (10.0.0.4), active=9
+[LB DECISION] ts=1796579509.304143 method=LC client=10.0.0.1:48492 selected=10.0.0.4
+[LB SERVER] ts=1796579509.304180 ip=10.0.0.3 state=healthy score=N/A Ci=9
+[LB SERVER] ts=1796579509.304203 ip=10.0.0.4 state=healthy score=N/A Ci=9
+[LB SERVER] ts=1796579509.304222 ip=10.0.0.5 state=healthy score=N/A Ci=9
+[CI] ts=1796579509.304245 event=selection client=10.0.0.1:48492 server=10.0.0.4 counts={'10.0.0.3': 9, '10.0.0.4': 9, '10.0.0.5': 9}
+[CI] ts=1796579509.304374 event=register client=10.0.0.1:48492 server=10.0.0.4 counts={'10.0.0.3': 9, '10.0.0.4': 10, '10.0.0.5': 9}
+[PACKET OUT] client=10.0.0.1:48492 server=10.0.0.4:80 in_port=1 out_port=4
+[NEW CONNECTION] 10.0.0.1:48492 -> 10.0.0.100:80 via 10.0.0.4
+[LEAST CONNECTIONS] Selected Server 3 (10.0.0.5), active=9
+[LB DECISION] ts=1796579509.528067 method=LC client=10.0.0.1:48508 selected=10.0.0.5
+[LB SERVER] ts=1796579509.528098 ip=10.0.0.3 state=healthy score=N/A Ci=9
+[LB SERVER] ts=1796579509.528131 ip=10.0.0.4 state=healthy score=N/A Ci=10
+[LB SERVER] ts=1796579509.528158 ip=10.0.0.5 state=healthy score=N/A Ci=9
+[CI] ts=1796579509.528177 event=selection client=10.0.0.1:48508 server=10.0.0.5 counts={'10.0.0.3': 9, '10.0.0.4': 10, '10.0.0.5': 9}
+[CI] ts=1796579509.528204 event=register client=10.0.0.1:48508 server=10.0.0.5 counts={'10.0.0.3': 9, '10.0.0.4': 10, '10.0.0.5': 10}
+[PACKET OUT] client=10.0.0.1:48508 server=10.0.0.5:80 in_port=1 out_port=5
+[NEW CONNECTION] 10.0.0.1:48508 -> 10.0.0.100:80 via 10.0.0.5
+[LEAST CONNECTIONS] Selected Server 1 (10.0.0.3), active=9
+[LB DECISION] ts=1796579509.752818 method=LC client=10.0.0.1:48510 selected=10.0.0.3
+[LB SERVER] ts=1796579509.753051 ip=10.0.0.3 state=healthy score=N/A Ci=9
+[LB SERVER] ts=1796579509.753078 ip=10.0.0.4 state=healthy score=N/A Ci=10
+[LB SERVER] ts=1796579509.753097 ip=10.0.0.5 state=healthy score=N/A Ci=10
+[CI] ts=1796579509.753121 event=selection client=10.0.0.1:48510 server=10.0.0.3 counts={'10.0.0.3': 9, '10.0.0.4': 10, '10.0.0.5': 10}
+[CI] ts=1796579509.753153 event=register client=10.0.0.1:48510 server=10.0.0.3 counts={'10.0.0.3': 10, '10.0.0.4': 10, '10.0.0.5': 10}
+[PACKET OUT] client=10.0.0.1:48510 server=10.0.0.3:80 in_port=1 out_port=3
+[NEW CONNECTION] 10.0.0.1:48510 -> 10.0.0.100:80 via 10.0.0.3
+[METRICS] PacketIn=788 | VIP_PacketIn=81 | FlowMod=63 | NewConnections=31 | FlowInstallCount=31 | FlowInstallAvg=0.768 ms | FlowInstallMax=3.411 ms | DecisionCount=9 | DecisionAvg=0.166 ms | DecisionP95=0.274 ms | DecisionMax=0.274 ms
+[FLOW REMOVED] cookie=2 reason=0
+[FLOW REMOVED] cookie=2 reason=0
+[CI] ts=1796579518.299833 event=release client=10.0.0.1:38162 server=10.0.0.4 counts={'10.0.0.3': 10, '10.0.0.4': 9, '10.0.0.5': 10}
+[FLOW REMOVED] cookie=3 reason=0
+[FLOW REMOVED] cookie=3 reason=0
+[CI] ts=1796579519.302858 event=release client=10.0.0.1:38178 server=10.0.0.3 counts={'10.0.0.3': 9, '10.0.0.4': 9, '10.0.0.5': 10}
+[FLOW REMOVED] cookie=4 reason=0
+[FLOW REMOVED] cookie=4 reason=0
+[CI] ts=1796579520.311722 event=release client=10.0.0.1:38182 server=10.0.0.5 counts={'10.0.0.3': 9, '10.0.0.4': 9, '10.0.0.5': 9}
+[FLOW REMOVED] cookie=5 reason=0
+[FLOW REMOVED] cookie=5 reason=0
+[CI] ts=1796579520.311813 event=release client=10.0.0.1:38188 server=10.0.0.4 counts={'10.0.0.3': 9, '10.0.0.4': 8, '10.0.0.5': 9}
+[FLOW REMOVED] cookie=6 reason=0
+[FLOW REMOVED] cookie=6 reason=0
+[CI] ts=1796579520.820139 event=release client=10.0.0.1:38194 server=10.0.0.5 counts={'10.0.0.3': 9, '10.0.0.4': 8, '10.0.0.5': 8}
+[FLOW REMOVED] cookie=7 reason=0
+[FLOW REMOVED] cookie=7 reason=0
+[CI] ts=1796579520.820256 event=release client=10.0.0.1:38210 server=10.0.0.3 counts={'10.0.0.3': 8, '10.0.0.4': 8, '10.0.0.5': 8}
+[FLOW REMOVED] cookie=8 reason=0
+[FLOW REMOVED] cookie=8 reason=0
+[CI] ts=1796579520.820332 event=release client=10.0.0.1:38224 server=10.0.0.4 counts={'10.0.0.3': 8, '10.0.0.4': 7, '10.0.0.5': 8}
+[FLOW REMOVED] cookie=9 reason=0
+[FLOW REMOVED] cookie=9 reason=0
+[CI] ts=1796579520.820441 event=release client=10.0.0.1:38234 server=10.0.0.3 counts={'10.0.0.3': 7, '10.0.0.4': 7, '10.0.0.5': 8}
+[FLOW REMOVED] cookie=10 reason=0
+[FLOW REMOVED] cookie=10 reason=0
+[CI] ts=1796579520.820618 event=release client=10.0.0.1:38248 server=10.0.0.5 counts={'10.0.0.3': 7, '10.0.0.4': 7, '10.0.0.5': 7}
+[FLOW REMOVED] cookie=11 reason=0
+[FLOW REMOVED] cookie=11 reason=0
+[CI] ts=1796579521.324234 event=release client=10.0.0.1:38260 server=10.0.0.4 counts={'10.0.0.3': 7, '10.0.0.4': 6, '10.0.0.5': 7}
+[FLOW REMOVED] cookie=12 reason=0
+[FLOW REMOVED] cookie=12 reason=0
+[CI] ts=1796579521.324312 event=release client=10.0.0.1:38262 server=10.0.0.5 counts={'10.0.0.3': 7, '10.0.0.4': 6, '10.0.0.5': 6}
+[FLOW REMOVED] cookie=13 reason=0
+[FLOW REMOVED] cookie=13 reason=0
+[CI] ts=1796579521.831119 event=release client=10.0.0.1:38264 server=10.0.0.3 counts={'10.0.0.3': 6, '10.0.0.4': 6, '10.0.0.5': 6}
+[FLOW REMOVED] cookie=14 reason=0
+[FLOW REMOVED] cookie=14 reason=0
+[CI] ts=1796579521.831202 event=release client=10.0.0.1:38280 server=10.0.0.4 counts={'10.0.0.3': 6, '10.0.0.4': 5, '10.0.0.5': 6}
+[FLOW REMOVED] cookie=15 reason=0
+[FLOW REMOVED] cookie=15 reason=0
+[CI] ts=1796579521.831264 event=release client=10.0.0.1:38296 server=10.0.0.3 counts={'10.0.0.3': 5, '10.0.0.4': 5, '10.0.0.5': 6}
+[FLOW REMOVED] cookie=16 reason=0
+[FLOW REMOVED] cookie=16 reason=0
+[CI] ts=1796579522.337865 event=release client=10.0.0.1:38302 server=10.0.0.5 counts={'10.0.0.3': 5, '10.0.0.4': 5, '10.0.0.5': 5}
+[FLOW REMOVED] cookie=17 reason=0
+[FLOW REMOVED] cookie=17 reason=0
+[CI] ts=1796579522.337960 event=release client=10.0.0.1:38316 server=10.0.0.4 counts={'10.0.0.3': 5, '10.0.0.4': 4, '10.0.0.5': 5}
+[FLOW REMOVED] cookie=18 reason=0
+[FLOW REMOVED] cookie=18 reason=0
+[CI] ts=1796579522.338037 event=release client=10.0.0.1:48422 server=10.0.0.5 counts={'10.0.0.3': 5, '10.0.0.4': 4, '10.0.0.5': 4}
+[FLOW REMOVED] cookie=19 reason=0
+[FLOW REMOVED] cookie=19 reason=0
+[CI] ts=1796579522.844541 event=release client=10.0.0.1:48424 server=10.0.0.3 counts={'10.0.0.3': 4, '10.0.0.4': 4, '10.0.0.5': 4}
+[FLOW REMOVED] cookie=20 reason=0
+[FLOW REMOVED] cookie=20 reason=0
+[CI] ts=1796579522.844659 event=release client=10.0.0.1:48428 server=10.0.0.4 counts={'10.0.0.3': 4, '10.0.0.4': 3, '10.0.0.5': 4}
+[FLOW REMOVED] cookie=21 reason=0
+[FLOW REMOVED] cookie=21 reason=0
+[CI] ts=1796579522.844730 event=release client=10.0.0.1:48436 server=10.0.0.3 counts={'10.0.0.3': 3, '10.0.0.4': 3, '10.0.0.5': 4}
+[FLOW REMOVED] cookie=22 reason=0
+[FLOW REMOVED] cookie=22 reason=0
+[CI] ts=1796579523.350060 event=release client=10.0.0.1:48438 server=10.0.0.5 counts={'10.0.0.3': 3, '10.0.0.4': 3, '10.0.0.5': 3}
+[FLOW REMOVED] cookie=23 reason=0
+[FLOW REMOVED] cookie=23 reason=0
+[CI] ts=1796579523.350140 event=release client=10.0.0.1:48454 server=10.0.0.4 counts={'10.0.0.3': 3, '10.0.0.4': 2, '10.0.0.5': 3}
+[FLOW REMOVED] cookie=24 reason=0
+[FLOW REMOVED] cookie=24 reason=0
+[CI] ts=1796579523.858858 event=release client=10.0.0.1:48460 server=10.0.0.5 counts={'10.0.0.3': 3, '10.0.0.4': 2, '10.0.0.5': 2}
+[FLOW REMOVED] cookie=25 reason=0
+[FLOW REMOVED] cookie=25 reason=0
+[CI] ts=1796579523.858980 event=release client=10.0.0.1:48468 server=10.0.0.3 counts={'10.0.0.3': 2, '10.0.0.4': 2, '10.0.0.5': 2}
+[FLOW REMOVED] cookie=26 reason=0
+[FLOW REMOVED] cookie=26 reason=0
+[CI] ts=1796579523.859069 event=release client=10.0.0.1:48480 server=10.0.0.4 counts={'10.0.0.3': 2, '10.0.0.4': 1, '10.0.0.5': 2}
+[FLOW REMOVED] cookie=27 reason=0
+[FLOW REMOVED] cookie=27 reason=0
+[CI] ts=1796579524.364135 event=release client=10.0.0.1:48488 server=10.0.0.3 counts={'10.0.0.3': 1, '10.0.0.4': 1, '10.0.0.5': 2}
+[FLOW REMOVED] cookie=28 reason=0
+[FLOW REMOVED] cookie=28 reason=0
+[CI] ts=1796579524.364283 event=release client=10.0.0.1:48490 server=10.0.0.5 counts={'10.0.0.3': 1, '10.0.0.4': 1, '10.0.0.5': 1}
+[FLOW REMOVED] cookie=29 reason=0
+[FLOW REMOVED] cookie=29 reason=0
+[CI] ts=1796579524.869849 event=release client=10.0.0.1:48492 server=10.0.0.4 counts={'10.0.0.3': 1, '10.0.0.4': 0, '10.0.0.5': 1}
+[FLOW REMOVED] cookie=30 reason=0
+[FLOW REMOVED] cookie=30 reason=0
+[CI] ts=1796579524.869961 event=release client=10.0.0.1:48508 server=10.0.0.5 counts={'10.0.0.3': 1, '10.0.0.4': 0, '10.0.0.5': 0}
+[FLOW REMOVED] cookie=31 reason=0
+[FLOW REMOVED] cookie=31 reason=0
+[CI] ts=1796579525.376577 event=release client=10.0.0.1:48510 server=10.0.0.3 counts={'10.0.0.3': 0, '10.0.0.4': 0, '10.0.0.5': 0}
+[METRICS] PacketIn=825 | VIP_PacketIn=81 | FlowMod=63 | NewConnections=31 | FlowInstallCount=31 | FlowInstallAvg=0.768 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=861 | VIP_PacketIn=81 | FlowMod=63 | NewConnections=31 | FlowInstallCount=31 | FlowInstallAvg=0.768 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms

@@ -1,0 +1,148 @@
+[METRICS] PacketIn=38 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[LB DECISION] ts=1796579340.057578 method=LC client=10.0.0.1:60966 selected=None
+[LB DECISION] ts=1796579341.067403 method=LC client=10.0.0.1:60966 selected=None
+[LB DECISION] ts=1796579342.091668 method=LC client=10.0.0.1:60966 selected=None
+[METRICS] PacketIn=86 | VIP_PacketIn=3 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms | DecisionCount=3 | DecisionAvg=0.157 ms | DecisionP95=0.172 ms | DecisionMax=0.172 ms
+[METRICS] PacketIn=123 | VIP_PacketIn=3 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[LB DECISION] ts=1796579358.314749 method=LC client=10.0.0.1:39806 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:39806 -> 10.0.0.100:80 via 10.0.0.3
+[METRICS] PacketIn=168 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=1 | DecisionAvg=0.629 ms | DecisionP95=0.629 ms | DecisionMax=0.629 ms
+[FLOW REMOVED] cookie=1 reason=0
+[FLOW REMOVED] cookie=1 reason=0
+[METRICS] PacketIn=204 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=241 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=281 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=318 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=355 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=391 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=427 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=464 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=500 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=533 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=560 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=596 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=633 | VIP_PacketIn=4 | FlowMod=3 | NewConnections=1 | FlowInstallCount=1 | FlowInstallAvg=3.411 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[LB DECISION] ts=1796579502.032935 method=LC client=10.0.0.1:38162 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:38162 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579503.067676 method=LC client=10.0.0.1:38178 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:38178 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579504.098939 method=LC client=10.0.0.1:38182 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:38182 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579505.123084 method=LC client=10.0.0.1:38188 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:38188 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579505.153940 method=LC client=10.0.0.1:38194 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:38194 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579505.389793 method=LC client=10.0.0.1:38210 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:38210 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579505.412177 method=LC client=10.0.0.1:38224 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:38224 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579505.429465 method=LC client=10.0.0.1:38234 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:38234 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579505.445227 method=LC client=10.0.0.1:38248 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:38248 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579505.681025 method=LC client=10.0.0.1:38260 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:38260 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579505.910681 method=LC client=10.0.0.1:38262 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:38262 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579506.136971 method=LC client=10.0.0.1:38264 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:38264 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579506.360224 method=LC client=10.0.0.1:38280 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:38280 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579506.584008 method=LC client=10.0.0.1:38296 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:38296 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579506.811173 method=LC client=10.0.0.1:38302 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:38302 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579507.033545 method=LC client=10.0.0.1:38316 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:38316 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579507.256977 method=LC client=10.0.0.1:48422 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:48422 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579507.272937 method=LC client=10.0.0.1:48424 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:48424 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579507.495512 method=LC client=10.0.0.1:48428 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:48428 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579507.717849 method=LC client=10.0.0.1:48436 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:48436 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579507.731776 method=LC client=10.0.0.1:48438 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:48438 -> 10.0.0.100:80 via 10.0.0.5
+[METRICS] PacketIn=725 | VIP_PacketIn=54 | FlowMod=45 | NewConnections=22 | FlowInstallCount=22 | FlowInstallAvg=0.846 ms | FlowInstallMax=3.411 ms | DecisionCount=21 | DecisionAvg=0.224 ms | DecisionP95=0.424 ms | DecisionMax=0.429 ms
+[LB DECISION] ts=1796579507.959542 method=LC client=10.0.0.1:48454 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:48454 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579508.184625 method=LC client=10.0.0.1:48460 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:48460 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579508.409231 method=LC client=10.0.0.1:48468 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:48468 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579508.633577 method=LC client=10.0.0.1:48480 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:48480 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579508.855681 method=LC client=10.0.0.1:48488 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:48488 -> 10.0.0.100:80 via 10.0.0.3
+[LB DECISION] ts=1796579509.080901 method=LC client=10.0.0.1:48490 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:48490 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579509.304143 method=LC client=10.0.0.1:48492 selected=10.0.0.4
+[NEW CONNECTION] 10.0.0.1:48492 -> 10.0.0.100:80 via 10.0.0.4
+[LB DECISION] ts=1796579509.528067 method=LC client=10.0.0.1:48508 selected=10.0.0.5
+[NEW CONNECTION] 10.0.0.1:48508 -> 10.0.0.100:80 via 10.0.0.5
+[LB DECISION] ts=1796579509.752818 method=LC client=10.0.0.1:48510 selected=10.0.0.3
+[NEW CONNECTION] 10.0.0.1:48510 -> 10.0.0.100:80 via 10.0.0.3
+[METRICS] PacketIn=788 | VIP_PacketIn=81 | FlowMod=63 | NewConnections=31 | FlowInstallCount=31 | FlowInstallAvg=0.768 ms | FlowInstallMax=3.411 ms | DecisionCount=9 | DecisionAvg=0.166 ms | DecisionP95=0.274 ms | DecisionMax=0.274 ms
+[FLOW REMOVED] cookie=2 reason=0
+[FLOW REMOVED] cookie=2 reason=0
+[FLOW REMOVED] cookie=3 reason=0
+[FLOW REMOVED] cookie=3 reason=0
+[FLOW REMOVED] cookie=4 reason=0
+[FLOW REMOVED] cookie=4 reason=0
+[FLOW REMOVED] cookie=5 reason=0
+[FLOW REMOVED] cookie=5 reason=0
+[FLOW REMOVED] cookie=6 reason=0
+[FLOW REMOVED] cookie=6 reason=0
+[FLOW REMOVED] cookie=7 reason=0
+[FLOW REMOVED] cookie=7 reason=0
+[FLOW REMOVED] cookie=8 reason=0
+[FLOW REMOVED] cookie=8 reason=0
+[FLOW REMOVED] cookie=9 reason=0
+[FLOW REMOVED] cookie=9 reason=0
+[FLOW REMOVED] cookie=10 reason=0
+[FLOW REMOVED] cookie=10 reason=0
+[FLOW REMOVED] cookie=11 reason=0
+[FLOW REMOVED] cookie=11 reason=0
+[FLOW REMOVED] cookie=12 reason=0
+[FLOW REMOVED] cookie=12 reason=0
+[FLOW REMOVED] cookie=13 reason=0
+[FLOW REMOVED] cookie=13 reason=0
+[FLOW REMOVED] cookie=14 reason=0
+[FLOW REMOVED] cookie=14 reason=0
+[FLOW REMOVED] cookie=15 reason=0
+[FLOW REMOVED] cookie=15 reason=0
+[FLOW REMOVED] cookie=16 reason=0
+[FLOW REMOVED] cookie=16 reason=0
+[FLOW REMOVED] cookie=17 reason=0
+[FLOW REMOVED] cookie=17 reason=0
+[FLOW REMOVED] cookie=18 reason=0
+[FLOW REMOVED] cookie=18 reason=0
+[FLOW REMOVED] cookie=19 reason=0
+[FLOW REMOVED] cookie=19 reason=0
+[FLOW REMOVED] cookie=20 reason=0
+[FLOW REMOVED] cookie=20 reason=0
+[FLOW REMOVED] cookie=21 reason=0
+[FLOW REMOVED] cookie=21 reason=0
+[FLOW REMOVED] cookie=22 reason=0
+[FLOW REMOVED] cookie=22 reason=0
+[FLOW REMOVED] cookie=23 reason=0
+[FLOW REMOVED] cookie=23 reason=0
+[FLOW REMOVED] cookie=24 reason=0
+[FLOW REMOVED] cookie=24 reason=0
+[FLOW REMOVED] cookie=25 reason=0
+[FLOW REMOVED] cookie=25 reason=0
+[FLOW REMOVED] cookie=26 reason=0
+[FLOW REMOVED] cookie=26 reason=0
+[FLOW REMOVED] cookie=27 reason=0
+[FLOW REMOVED] cookie=27 reason=0
+[FLOW REMOVED] cookie=28 reason=0
+[FLOW REMOVED] cookie=28 reason=0
+[FLOW REMOVED] cookie=29 reason=0
+[FLOW REMOVED] cookie=29 reason=0
+[FLOW REMOVED] cookie=30 reason=0
+[FLOW REMOVED] cookie=30 reason=0
+[FLOW REMOVED] cookie=31 reason=0
+[FLOW REMOVED] cookie=31 reason=0
+[METRICS] PacketIn=825 | VIP_PacketIn=81 | FlowMod=63 | NewConnections=31 | FlowInstallCount=31 | FlowInstallAvg=0.768 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
+[METRICS] PacketIn=861 | VIP_PacketIn=81 | FlowMod=63 | NewConnections=31 | FlowInstallCount=31 | FlowInstallAvg=0.768 ms | FlowInstallMax=3.411 ms | DecisionCount=0 | DecisionAvg=0.000 ms | DecisionP95=0.000 ms | DecisionMax=0.000 ms
