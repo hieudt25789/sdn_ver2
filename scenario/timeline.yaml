@@ -1,0 +1,34 @@
+scenario:
+  name: basic_flood_test
+  duration_seconds: 120
+
+events:
+  - time: 0
+    type: start_load
+    target: vip
+    details: "Start mail load generator"
+
+  - time: 30
+    type: flood_start
+    target: h3
+    details: "Start controlled flood against backend h3"
+
+  - time: 60
+    type: server_stop
+    target: h4
+    details: "Stop backend h4"
+
+  - time: 80
+    type: server_start
+    target: h4
+    details: "Restart backend h4"
+
+  - time: 90
+    type: flood_stop
+    target: h3
+    details: "Stop flood against backend h3"
+
+  - time: 120
+    type: stop_load
+    target: vip
+    details: "Stop mail load generator"

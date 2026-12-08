@@ -1,0 +1,49 @@
+# PACT-LB experiment configuration
+
+project:
+  name: PACT-LB
+  version: "1.0"
+
+network:
+  vip: "10.0.0.100"
+  smtp_port: 25
+  backends:
+    - name: h3
+      ip: "10.0.0.3"
+    - name: h4
+      ip: "10.0.0.4"
+    - name: h5
+      ip: "10.0.0.5"
+
+load_generator:
+  clients: 10
+  rate_per_second: 5
+  burst_size: 10
+  total_requests: 100
+  random_seed: 42
+
+  message:
+    small:
+      percentage: 80
+      min_size_bytes: 2048
+      max_size_bytes: 20480
+
+    attachment:
+      percentage: 20
+      min_size_bytes: 524288
+      max_size_bytes: 5242880
+
+experiment:
+  duration_seconds: 120
+  algorithms:
+    - PACT
+    - RR
+    - LC
+  phases:
+    - before
+    - during
+    - after
+
+logging:
+  results_file: "results/results.csv"
+  events_file: "results/events.csv"
