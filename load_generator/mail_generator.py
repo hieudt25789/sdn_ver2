@@ -8,7 +8,7 @@ import string
 import sys
 import time
 
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 from email.message import EmailMessage
@@ -123,23 +123,40 @@ def build_email(job, sender, recipient):
 
     return msg
 
+def parse_server_id(banner):
+    # Banner SMTP: "220 <hostname> PACT-LB <server_id>"
+    # Tra ve server_id cua backend thuc su da phuc vu ket noi nay.
+    if isinstance(banner, bytes):
+        banner = banner.decode("utf-8", "replace")
+
+    if "PACT-LB" in banner:
+        tail = banner.split("PACT-LB", 1)[1].split()
+        if tail:
+            return tail[0]
+
+    return "unknown"
 
 def send_one(job, host, port, timeout, sender, recipient):
     start_time = time.monotonic()
+    server_id = "unknown"
 
     try:
         msg = build_email(job, sender, recipient)
 
-        with smtplib.SMTP(host, port, timeout=timeout) as smtp:
+        smtp = smtplib.SMTP(timeout=timeout)
+        try:
+            # Doc banner de biet backend thuc su (LB da chuyen tiep toi dau)
+            _, banner = smtp.connect(host, port)
+            server_id = parse_server_id(banner)
             refused = smtp.send_message(msg)
+        finally:
+            try:
+                smtp.quit()
+            except smtplib.SMTPException:
+                pass
 
         elapsed_ms = (time.monotonic() - start_time) * 1000
-
-        if refused:
-            status = "rejected"
-        else:
-            # SMTP server accepted the message.
-            status = "delivered"
+        status = "rejected" if refused else "delivered"
 
         return {
             "request_id": job.request_id,
@@ -147,6 +164,7 @@ def send_one(job, host, port, timeout, sender, recipient):
             "smtp_stage": "send_message",
             "msg_size_bytes": job.msg_size_bytes,
             "rt_ms": elapsed_ms,
+            "server_id": server_id,
             "error": ""
         }
 
@@ -178,9 +196,9 @@ def send_one(job, host, port, timeout, sender, recipient):
         "smtp_stage": "connect_or_send",
         "msg_size_bytes": job.msg_size_bytes,
         "rt_ms": elapsed_ms,
+        "server_id": server_id,
         "error": error
     }
-
 
 def run_sender(jobs, args, config):
     results = []
@@ -233,28 +251,24 @@ def run_sender(jobs, args, config):
 
                 futures.append(future)
 
-            # Collect worker results
-            for future in futures:
-                results.append(future.result())
+            # Ghi ket qua NGAY khi tung request hoan thanh, khong cho tat ca xong.
+            # Nho vay neu run bi ngat giua chung, du lieu da chay van con trong CSV.
+            for future in as_completed(futures):
+                result = future.result()
+                results.append(result)
 
-        # Write each result to CSV
-        for result in results:
-            csv_logger.log({
-                "algo": args.algo,
-                "scenario": args.scenario,
-                "run_id": args.run_id,
-                "request_id": result["request_id"],
-
-                # Actual backend is not known at the SMTP client.
-                "server_id": "unknown",
-
-                "status": result["status"],
-                "rt_ms": round(result["rt_ms"], 3),
-                "smtp_stage": result["smtp_stage"],
-                "msg_size_bytes": result["msg_size_bytes"],
-                "phase": args.phase
-            })
-
+                csv_logger.log({
+                    "algo": args.algo,
+                    "scenario": args.scenario,
+                    "run_id": args.run_id,
+                    "request_id": result["request_id"],
+                    "server_id": result["server_id"],
+                    "status": result["status"],
+                    "rt_ms": round(result["rt_ms"], 3),
+                    "smtp_stage": result["smtp_stage"],
+                    "msg_size_bytes": result["msg_size_bytes"],
+                    "phase": args.phase
+                })
     finally:
         csv_logger.close()
 
