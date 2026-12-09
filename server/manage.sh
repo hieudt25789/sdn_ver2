@@ -39,7 +39,7 @@ is_running() {
 }
 
 start() {
-  for h in "${HOSTS[@]}"; do
+  for h in "${TARGETS[@]}"; do
     local hpid
     hpid="$(host_pid "$h")"
 
@@ -70,7 +70,7 @@ start() {
 }
 
 stop() {
-  for h in "${HOSTS[@]}"; do
+  for h in "${TARGETS[@]}"; do
     local f pid
     f="$(pid_file "$h")"
 
@@ -96,7 +96,7 @@ stop() {
 }
 
 status() {
-  for h in "${HOSTS[@]}"; do
+  for h in "${TARGETS[@]}"; do
     local hpid
     hpid="$(host_pid "$h")"
 
@@ -114,10 +114,17 @@ status() {
   done
 }
 
+# Host muc tieu: mac dinh tat ca; neu truyen $2 thi chi 1 host (vd: manage.sh stop h4).
+if [ -n "$2" ]; then
+  TARGETS=("$2")
+else
+  TARGETS=("${HOSTS[@]}")
+fi
+
 case "$1" in
   start)   start ;;
   stop)    stop ;;
   restart) stop; start ;;
   status)  status ;;
-  *) echo "Usage: sudo $0 {start|stop|restart|status}"; exit 1 ;;
+  *) echo "Usage: sudo $0 {start|stop|restart|status} [host]"; exit 1 ;;
 esac
