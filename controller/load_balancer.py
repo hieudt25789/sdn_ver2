@@ -76,6 +76,9 @@ class LoadBalancer(app_manager.RyuApp):
     }
 
     # Idle timeout used to estimate inactive connections
+    # Flow ICMP L2 (chong PacketIn storm khi ping flood)
+    ICMP_FLOW_IDLE_TIMEOUT = 10
+
     FLOW_IDLE_TIMEOUT = 15
 
     # Health check configuration
@@ -756,6 +759,28 @@ class LoadBalancer(app_manager.RyuApp):
         actions = [
             parser.OFPActionOutput(out_port)
         ]
+
+        # [1.5] ICMP (probe ping, ping flood toi IP that cua server):
+        # cai flow L2 de cac goi sau di thang trong switch, khong gui len
+        # Controller -> tranh PacketIn storm khi flood. Chi ap dung cho ICMP,
+        # luong TCP toi VIP van do handle_vip_tcp xu ly nhu cu.
+        if out_port != ofproto.OFPP_FLOOD:
+            ip_pkt = packet.Packet(msg.data).get_protocol(ipv4.ipv4)
+            if ip_pkt is not None and ip_pkt.proto == 1:
+                l2_match = parser.OFPMatch(
+                    in_port=in_port,
+                    eth_type=ether_types.ETH_TYPE_IP,
+                    ip_proto=1,
+                    eth_src=eth.src,
+                    eth_dst=eth.dst
+                )
+                self.add_flow(
+                    datapath,
+                    10,
+                    l2_match,
+                    actions,
+                    idle_timeout=self.ICMP_FLOW_IDLE_TIMEOUT
+                )
 
         packet_out = parser.OFPPacketOut(
             datapath=datapath,
