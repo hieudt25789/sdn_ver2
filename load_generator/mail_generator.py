@@ -143,7 +143,8 @@ def make_payload(job):
     rng = random.Random(job.seed)
     if job.mail_type == "small":
         return "".join(rng.choices(SMALL_ALPHABET, k=job.msg_size_bytes)).encode("ascii")
-    return rng.randbytes(job.msg_size_bytes)
+    n = job.msg_size_bytes
+    return rng.getrandbits(8 * n).to_bytes(n, "little") if n > 0 else b""
 
 
 def phase_of(offset, windows):
