@@ -166,6 +166,12 @@ if [ "$STATUS" != "FAIL" ]; then
     if [ "$MODE" = "live" ]; then
         bash server/manage.sh start > "$RUN_DIR/servers_start.log" 2>&1
 
+        # Cho Controller (health check 5 s, can 2 lan OK) nhan cac server
+        # vua bat, giong nhau cho moi thuat toan.
+        WARMUP="$($PY -c 'import yaml;print(yaml.safe_load(open("config/config.yaml")).get("scenario_exec",{}).get("warmup_seconds",12))')"
+        echo "Warm-up ${WARMUP}s (cho Controller nhan server)..."
+        sleep "$WARMUP"
+
         if $PY scenario/runner.py --live \
                 --timeline "$TIMELINE" \
                 --run-dir "$RUN_DIR" \

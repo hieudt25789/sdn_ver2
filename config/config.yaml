@@ -49,6 +49,7 @@ scenario_exec:
   load_host: h1        # host chay load generator
   flood_host: h2       # host phat flood
   flood_level: medium  # muc mac dinh neu su kien khong ghi level
+  warmup_seconds: 12   # cho sau khi bat server: health check Controller (5 s x 2) nhan server truoc khi gui thu
 
 logging:
   results_file: "results/results.csv"
