@@ -12,10 +12,19 @@ from mininet.cli import CLI
 # Support both:
 #   python3 topology/topology.py
 #   import topology.topology
-try:
-    from topology.start_smtp_servers import start_smtp_servers, stop_smtp_servers
-except ImportError:
-    from start_smtp_servers import start_smtp_servers, stop_smtp_servers
+#
+# Mail server do Nguoi 2 quan ly bang server/manage.sh (banner co server_id).
+# Module start_smtp_servers KHONG co trong repo; chi dung khi dat
+# START_SMTP_FROM_TOPOLOGY=1 va module ton tai, tranh 2 server tranh cong 25.
+start_smtp_servers = stop_smtp_servers = None
+if os.getenv("START_SMTP_FROM_TOPOLOGY", "0") == "1":
+    try:
+        from topology.start_smtp_servers import start_smtp_servers, stop_smtp_servers
+    except ImportError:
+        try:
+            from start_smtp_servers import start_smtp_servers, stop_smtp_servers
+        except ImportError:
+            print("[WARNING] Khong co start_smtp_servers.py; dung server/manage.sh")
 
 
 # ==================================================
@@ -136,7 +145,11 @@ def run():
         print("\nTopology started successfully.")
 
         # Start SMTP backends on h3, h4 and h5 (TCP port 25)
-        start_smtp_servers(net)
+        if start_smtp_servers is not None:
+            start_smtp_servers(net)
+        else:
+            print("SMTP backends: chay 'sudo ./server/manage.sh start' "
+                  "(run_experiment.sh tu goi).")
 
         # Display topology information
         print("\n======================================")
@@ -174,7 +187,8 @@ def run():
 
         print("\nStopping SMTP backends...")
         try:
-            stop_smtp_servers(net)
+            if stop_smtp_servers is not None:
+                stop_smtp_servers(net)
         except Exception as exc:
             print(f"[WARNING] SMTP shutdown error: {exc}")
 

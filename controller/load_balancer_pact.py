@@ -8,6 +8,7 @@ from ryu.controller.handler import (
 )
 from ryu.ofproto import ofproto_v1_3
 from ryu.lib import hub
+import os
 import socket
 import subprocess
 import time
@@ -120,9 +121,7 @@ class LoadBalancer(app_manager.RyuApp):
 
         # PACT selector configuration
         self.pact_tie_cursor = 0
-        self.pact_weights = {
-            server['ip']: 1.0 for server in self.SERVERS
-        }
+        self.pact_weights = self.load_pact_weights()
 
         # Backend health state
         self.server_health = {
@@ -172,6 +171,44 @@ class LoadBalancer(app_manager.RyuApp):
         # Start periodic performance metrics reporting
         self.metrics_thread = hub.spawn(self.metrics_report_loop)
 
+
+    # Trong so Wi theo MODE cua topology (start.sh truyen MODE vao Ryu):
+    #   EQUAL/K1: CPU 0.4/0.4/0.4, BW 20/20/20 -> 1:1:1
+    #   K2:       CPU 0.3/0.2/0.1, BW 30/20/10 -> 3:2:1 (giong WRR)
+    # Ghi de bang bien moi truong, vd: PACT_WEIGHTS="10.0.0.3:3,10.0.0.4:2,10.0.0.5:1"
+    MODE_WEIGHTS = {
+        'EQUAL': {'10.0.0.3': 1.0, '10.0.0.4': 1.0, '10.0.0.5': 1.0},
+        'K1': {'10.0.0.3': 1.0, '10.0.0.4': 1.0, '10.0.0.5': 1.0},
+        'K2': {'10.0.0.3': 3.0, '10.0.0.4': 2.0, '10.0.0.5': 1.0},
+    }
+
+    def load_pact_weights(self):
+        """Doc Wi: PACT_WEIGHTS (neu co) > MODE > 1.0 cho moi server."""
+        weights = {server['ip']: 1.0 for server in self.SERVERS}
+        source = 'default 1:1:1'
+
+        mode = os.getenv('MODE', 'EQUAL').upper()
+        if mode in self.MODE_WEIGHTS:
+            weights.update(self.MODE_WEIGHTS[mode])
+            source = 'MODE={}'.format(mode)
+
+        override = os.getenv('PACT_WEIGHTS', '').strip()
+        if override:
+            try:
+                parsed = {}
+                for part in override.split(','):
+                    ip, w = part.split(':')
+                    w = float(w)
+                    if w <= 0:
+                        raise ValueError('weight <= 0')
+                    parsed[ip.strip()] = w
+                weights.update({ip: w for ip, w in parsed.items() if ip in weights})
+                source = 'PACT_WEIGHTS={}'.format(override)
+            except ValueError as exc:
+                self.logger.error('[PACT WEIGHTS] Sai dinh dang PACT_WEIGHTS (%s), bo qua', exc)
+
+        self.logger.info('[PACT WEIGHTS] %s (%s)', weights, source)
+        return weights
 
     def _log_ci_snapshot(self, event, client_ip=None,
                          client_port=None, server_ip=None):
@@ -266,7 +303,7 @@ class LoadBalancer(app_manager.RyuApp):
         """Check backend TCP service from Mininet H1 namespace."""
         try:
             pid_result = subprocess.run(
-                ['pgrep', '-f', 'mininet:h1'],
+                ['pgrep', '-f', '^bash --norc --noediting -is mininet:h1$'],
                 capture_output=True,
                 text=True,
                 timeout=1

@@ -159,7 +159,7 @@ class LoadBalancer(app_manager.RyuApp):
         """Check backend TCP service from Mininet H1 namespace."""
         try:
             pid_result = subprocess.run(
-                ['pgrep', '-f', 'mininet:h1'],
+                ['pgrep', '-f', '^bash --norc --noediting -is mininet:h1$'],
                 capture_output=True,
                 text=True,
                 timeout=1
