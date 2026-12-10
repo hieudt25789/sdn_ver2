@@ -86,6 +86,9 @@ class LoadBalancer(app_manager.RyuApp):
 
     # Health check configuration
     HEALTH_CHECK_INTERVAL = 5
+
+    # Chu ky doc probe de ghi log doi trang thai (giay)
+    STATE_MONITOR_INTERVAL = 1
     HEALTH_CHECK_TIMEOUT = 1
     HEALTH_CHECK_FAIL_THRESHOLD = 2
     HEALTH_CHECK_SUCCESS_THRESHOLD = 2
@@ -163,6 +166,9 @@ class LoadBalancer(app_manager.RyuApp):
         # Start periodic backend health checks
         self.health_thread = hub.spawn(self.health_check_loop)
 
+        # [1.4] Ghi log moi lan trang thai PACT (probe) doi
+        self.state_thread = hub.spawn(self.state_monitor_loop)
+
         # Start periodic performance metrics reporting
         self.metrics_thread = hub.spawn(self.metrics_report_loop)
 
@@ -183,14 +189,48 @@ class LoadBalancer(app_manager.RyuApp):
 
     def _log_server_state_change(self, ip, old_state, new_state,
                                  reason=""):
-        """Log every observed backend state transition."""
+        """Log kiem tra cong SMTP (legacy health check).
+
+        Dung tag [SMTP HEALTH] de khong lan voi trang thai PACT
+        (healthy/degraded/unhealthy tu probe) ghi bang [SERVER STATE].
+        """
         if old_state == new_state:
             return
 
         self.logger.info(
-            "[SERVER STATE] ts=%.6f server=%s %s -> %s reason=%s",
+            "[SMTP HEALTH] ts=%.6f server=%s %s -> %s reason=%s",
             time.time(), ip, old_state, new_state, reason
         )
+
+    def _log_pact_state_change(self, ip, old_state, new_state, item):
+        """[1.4] Log moi lan trang thai PACT cua server doi (theo probe)."""
+        self.logger.info(
+            "[SERVER STATE] ts=%.6f server=%s %s -> %s "
+            "reason=probe loss=%.1f rtt_ewma=%s",
+            time.time(), ip, old_state, new_state,
+            float(item.get("loss_pct") or 0.0),
+            item.get("rtt_ewma")
+        )
+
+    def state_monitor_loop(self):
+        """
+        Moi 1 s doc get_metrics() va ghi lai khi state cua server doi.
+        Lan dau tien ghi trang thai ban dau (unknown -> ...), de file
+        telemetry co moc khoi diem cho tung server.
+        """
+        last = {}
+        while True:
+            try:
+                metrics = get_metrics()
+                for ip, item in metrics.items():
+                    state = str(item.get("state", "unknown")).lower()
+                    old = last.get(ip, "unknown")
+                    if state != old:
+                        self._log_pact_state_change(ip, old, state, item)
+                        last[ip] = state
+            except Exception as exc:
+                self.logger.error("[SERVER STATE] monitor error: %s", exc)
+            hub.sleep(self.STATE_MONITOR_INTERVAL)
 
     def log_selection_decision(self, details, client_ip=None,
                                client_port=None):
