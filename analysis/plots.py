@@ -289,9 +289,15 @@ def main():
         help="Scenario events CSV"
     )
 
+    parser.add_argument(
+        "--output-dir",
+        default="results/plots",
+        help="Thu muc luu bieu do (moi lan chay nen co thu muc rieng)"
+    )
+
     args = parser.parse_args()
 
-    output_dir = Path("results/plots")
+    output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     df = load_data(args.input)

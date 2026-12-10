@@ -1,0 +1,12 @@
+# M6 - Flood h3 (30-70 s) roi chuyen sang h4 (70-110 s), sau do dung.
+scenario:
+  name: M6
+  duration_seconds: 150
+  load: {rate: 5, attachment_pct: 0}
+events:
+  - {time: 0,   type: start_load,  target: vip, details: "Tai thuong"}
+  - {time: 30,  type: flood_start, target: h3, level: medium, details: "Flood h3"}
+  - {time: 70,  type: flood_stop,  target: h3, details: "Ngung flood h3"}
+  - {time: 70,  type: flood_start, target: h4, level: medium, details: "Flood h4"}
+  - {time: 110, type: flood_stop,  target: h4, details: "Ngung flood h4"}
+  - {time: 150, type: stop_load,   target: vip, details: "Dung tai"}

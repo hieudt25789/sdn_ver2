@@ -1,0 +1,9 @@
+# M1 - Moc co so: server tuong duong, tai mail on dinh 120 s, chi thu nho.
+# Chay topology o che do EQUAL. Hop le khi Jain index >= 0.9.
+scenario:
+  name: M1
+  duration_seconds: 120
+  load: {rate: 5, attachment_pct: 0}
+events:
+  - {time: 0,   type: start_load, target: vip, details: "Tai on dinh"}
+  - {time: 120, type: stop_load,  target: vip, details: "Dung tai"}

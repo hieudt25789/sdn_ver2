@@ -1,0 +1,11 @@
+# M3 - Tai dot bien: 0-30 s thuong, 30-60 s x5, 60-120 s ve thuong.
+scenario:
+  name: M3
+  duration_seconds: 120
+  load:
+    rate: 5
+    attachment_pct: 0
+    rate_profile: [[0, 5], [30, 25], [60, 5]]
+events:
+  - {time: 0,   type: start_load, target: vip, details: "Tai thuong, x5 tai 30-60 s"}
+  - {time: 120, type: stop_load,  target: vip, details: "Dung tai"}
