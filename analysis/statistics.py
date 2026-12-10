@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
 
 REQUIRED_COLUMNS = [
@@ -212,6 +213,62 @@ def detection_recovery(telemetry, floods):
     return rows
 
 
+def backend_ip_map():
+    """server_id (h3) -> IP (10.0.0.3) theo config/config.yaml."""
+    cfg_path = Path(__file__).resolve().parents[1] / "config" / "config.yaml"
+    try:
+        with open(cfg_path, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f) or {}
+        return {b["name"]: b["ip"] for b in cfg["network"]["backends"]}
+    except Exception:
+        return {"h3": "10.0.0.3", "h4": "10.0.0.4", "h5": "10.0.0.5"}
+
+
+def flood_intervals(floods):
+    """[(target_ip, start_ts, end_ts)] ghep flood_start voi flood_end ke tiep."""
+    out = []
+    for target in floods["target"].unique():
+        f = floods[floods["target"] == target].sort_values("ts")
+        start = None
+        for _, row in f.iterrows():
+            if row["event_type"] == "flood_start":
+                start = row["ts"]
+            elif row["event_type"] in ("flood_end", "flood_stop") and start is not None:
+                out.append((target, start, row["ts"]))
+                start = None
+        if start is not None:
+            out.append((target, start, float("inf")))
+    return out
+
+
+def sessions_to_flooded(df, floods):
+    """
+    Ti le phien moi (bat dau trong luc co flood) duoc dua vao server dang bi flood.
+    Mau so: phien bat dau trong mot cua so flood va biet server_id.
+    """
+    intervals = flood_intervals(floods)
+    if not intervals:
+        return None
+
+    ip_of = backend_ip_map()
+    start_ts = pd.to_datetime(df["timestamp"], errors="coerce", utc=True)
+    epoch = (start_ts - pd.Timestamp("1970-01-01", tz="UTC")).dt.total_seconds()
+
+    total = 0
+    hit = 0
+    for t, sid in zip(epoch, df["server_id"].astype(str)):
+        if sid in ("unknown", "nan", ""):
+            continue
+        active = [ip for ip, a, b in intervals if a <= t < b]
+        if not active:
+            continue
+        total += 1
+        if ip_of.get(sid, sid) in active:
+            hit += 1
+
+    return hit, total
+
+
 def print_section(title):
     print("\n--- {} ---".format(title))
 
@@ -386,6 +443,20 @@ def analyze(df, duration_seconds=None, telemetry=None, floods=None):
                     print("Detection time trung binh: {:.3f} s".format(sum(dets) / len(dets)))
                 if recs:
                     print("Recovery time trung binh: {:.3f} s".format(sum(recs) / len(recs)))
+
+    # Phien moi vao server dang bi flood
+    print_section("New sessions to flooded server")
+
+    if floods is None:
+        print("Can --events (file flood.py: ts,event_type,target,level).")
+    else:
+        res = sessions_to_flooded(df, floods)
+        if res is None or res[1] == 0:
+            print("Khong co phien nao bat dau trong luc flood (hoac thieu server_id).")
+        else:
+            hit, total = res
+            print("{} / {} phien bat dau trong luc flood vao server bi flood: {:.2f}%".format(
+                hit, total, hit / total * 100))
 
     print("\n========== END OF STATISTICS ==========")
 

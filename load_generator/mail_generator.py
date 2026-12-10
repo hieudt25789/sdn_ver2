@@ -1,28 +1,48 @@
+"""
+PACT-LB SMTP mail load generator (Nguoi 3).
+
+Thay doi so voi ban truoc:
+- Chay theo thoi luong (--duration) va bieu do toc do (--rate-profile),
+  khong chi theo so thu co dinh -> tai keo dai suot timeline.
+- Payload sinh luc gui (moi thu co seed rieng) -> khong ton RAM, van tat dinh.
+- phase tinh cho TUNG thu theo thoi diem bat dau phien so voi cua so flood
+  (--flood-window START END, tinh bang giay ke tu luc bat dau tai).
+- timestamp trong CSV = thoi diem BAT DAU phien (UTC ISO).
+- smtp_stage = buoc SMTP cuoi cung da toi (connect/ehlo/mail/rcpt/data/done).
+- --output de ghi thang vao thu muc cua lan chay.
+- SIGTERM/SIGINT: ngung gui thu moi, doi cac phien dang chay ket thuc roi thoat.
+"""
 
 import argparse
 import hashlib
+import json
 import random
+import signal
 import smtplib
 import socket
 import string
 import sys
+import threading
 import time
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
-from datetime import datetime
+from dataclasses import dataclass, asdict
+from datetime import datetime, timezone
 from email.message import EmailMessage
 from pathlib import Path
 
 import yaml
 
 
-# Project paths
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-# Import project CSV logger
 sys.path.insert(0, str(PROJECT_ROOT / "logging"))
-from csv_logger import CSVLogger
+from csv_logger import CSVLogger  # noqa: E402
+
+
+SMALL_ALPHABET = string.ascii_letters + string.digits + " "
+
+STOP_EVENT = threading.Event()
 
 
 @dataclass
@@ -30,439 +50,378 @@ class MailJob:
     request_id: int
     mail_type: str
     msg_size_bytes: int
-    payload: bytes
-    payload_hash: str
+    seed: int
+    offset_s: float          # thoi diem gui du kien, tinh tu luc bat dau tai
 
+
+# ----------------------------------------------------------------------
+# Cau hinh va lich gui
+# ----------------------------------------------------------------------
 
 def load_config():
-    config_path = PROJECT_ROOT / "config" / "config.yaml"
-
-    with open(config_path, "r", encoding="utf-8") as file:
-        return yaml.safe_load(file)
+    with open(PROJECT_ROOT / "config" / "config.yaml", "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
 
 
-def generate_jobs(config, count, seed):
-    settings = config["load_generator"]
-    message_config = settings["message"]
+def parse_rate_profile(text, default_rate):
+    """
+    "0:5,30:25,60:5" -> [(0.0, 5.0), (30.0, 25.0), (60.0, 5.0)]
+    Toc do (thu/giay) ap dung tu moc thoi gian do cho toi moc tiep theo.
+    """
+    if not text:
+        return [(0.0, float(default_rate))]
 
+    profile = []
+    for part in text.split(","):
+        t, r = part.split(":")
+        profile.append((float(t), float(r)))
+
+    profile.sort()
+    if profile[0][0] != 0:
+        profile.insert(0, (0.0, float(default_rate)))
+
+    for _, r in profile:
+        if r <= 0:
+            raise ValueError("rate trong --rate-profile phai > 0")
+
+    return profile
+
+
+def build_schedule(profile, duration, burst):
+    """
+    Danh sach thoi diem gui (giay). 'burst' thu dau gui ngay t=0,
+    sau do gui deu theo toc do cua doan hien tai cho toi het duration.
+    """
+    offsets = [0.0] * burst
+    t = 0.0
+    idx = 0
+
+    while True:
+        while idx + 1 < len(profile) and t >= profile[idx + 1][0]:
+            idx += 1
+
+        t += 1.0 / profile[idx][1]
+        if t >= duration:
+            break
+        offsets.append(round(t, 6))
+
+    return offsets
+
+
+def generate_jobs(config, offsets, seed, attachment_pct):
+    """Sinh danh sach thu tat dinh theo seed. Chua sinh payload."""
+    msg_cfg = config["load_generator"]["message"]
     rng = random.Random(seed)
 
-    small_count = round(
-        count * message_config["small"]["percentage"] / 100
-    )
-    attachment_count = count - small_count
-
-    mail_types = (
-        ["small"] * small_count
-        + ["attachment"] * attachment_count
-    )
-
+    count = len(offsets)
+    attachment_count = round(count * attachment_pct / 100)
+    mail_types = ["attachment"] * attachment_count + ["small"] * (count - attachment_count)
     rng.shuffle(mail_types)
 
     jobs = []
-
-    for request_id, mail_type in enumerate(mail_types, start=1):
-        size_config = message_config[mail_type]
-
-        size = rng.randint(
-            size_config["min_size_bytes"],
-            size_config["max_size_bytes"]
-        )
-
-        if mail_type == "small":
-            alphabet = string.ascii_letters + string.digits + " "
-            payload = "".join(
-                rng.choice(alphabet) for _ in range(size)
-            ).encode("ascii")
-        else:
-            payload = bytes(
-                rng.getrandbits(8) for _ in range(size)
-            )
-
-        payload_hash = hashlib.sha256(payload).hexdigest()
-
-        jobs.append(
-            MailJob(
-                request_id=request_id,
-                mail_type=mail_type,
-                msg_size_bytes=size,
-                payload=payload,
-                payload_hash=payload_hash
-            )
-        )
+    for request_id, (mail_type, offset) in enumerate(zip(mail_types, offsets), start=1):
+        size_cfg = msg_cfg[mail_type]
+        size = rng.randint(size_cfg["min_size_bytes"], size_cfg["max_size_bytes"])
+        jobs.append(MailJob(
+            request_id=request_id,
+            mail_type=mail_type,
+            msg_size_bytes=size,
+            seed=seed * 1_000_003 + request_id,
+            offset_s=offset,
+        ))
 
     return jobs
 
 
-def build_email(job, sender, recipient):
-    msg = EmailMessage()
+def plan_hash(jobs):
+    """Hash cua ca chuoi thu: cung seed + cung tham so -> cung hash."""
+    data = json.dumps([asdict(j) for j in jobs], sort_keys=True).encode()
+    return hashlib.sha256(data).hexdigest()
 
+
+def make_payload(job):
+    rng = random.Random(job.seed)
+    if job.mail_type == "small":
+        return "".join(rng.choices(SMALL_ALPHABET, k=job.msg_size_bytes)).encode("ascii")
+    return rng.randbytes(job.msg_size_bytes)
+
+
+def phase_of(offset, windows):
+    """before: truoc flood dau tien; during: nam trong mot cua so flood; after: con lai."""
+    if not windows:
+        return "before"
+    for start, end in windows:
+        if start <= offset < end:
+            return "during"
+    if offset < windows[0][0]:
+        return "before"
+    return "after"
+
+
+# ----------------------------------------------------------------------
+# Gui mot thu
+# ----------------------------------------------------------------------
+
+def build_email(job, payload, sender, recipient):
+    msg = EmailMessage()
     msg["From"] = sender
     msg["To"] = recipient
     msg["Subject"] = "PACT-LB test mail {}".format(job.request_id)
-
     msg["X-Request-ID"] = str(job.request_id)
     msg["X-Mail-Type"] = job.mail_type
-    msg["X-Payload-SHA256"] = job.payload_hash
+    msg["X-Payload-SHA256"] = hashlib.sha256(payload).hexdigest()
 
     if job.mail_type == "small":
-        msg.set_content(job.payload.decode("ascii"))
+        msg.set_content(payload.decode("ascii"))
     else:
-        msg.set_content(
-            "PACT-LB test email with attachment. Request ID: {}".format(
-                job.request_id
-            )
-        )
-
-        msg.add_attachment(
-            job.payload,
-            maintype="application",
-            subtype="octet-stream",
-            filename="attachment_{}.bin".format(job.request_id)
-        )
-
+        msg.set_content("PACT-LB test email with attachment. Request ID: {}".format(job.request_id))
+        msg.add_attachment(payload, maintype="application", subtype="octet-stream",
+                           filename="attachment_{}.bin".format(job.request_id))
     return msg
 
+
 def parse_server_id(banner):
-    # Banner SMTP: "220 <hostname> PACT-LB <server_id>"
-    # Tra ve server_id cua backend thuc su da phuc vu ket noi nay.
+    """Banner SMTP: '220 <hostname> PACT-LB <server_id>' -> server_id."""
     if isinstance(banner, bytes):
         banner = banner.decode("utf-8", "replace")
-
     if "PACT-LB" in banner:
         tail = banner.split("PACT-LB", 1)[1].split()
         if tail:
             return tail[0]
-
     return "unknown"
 
-def send_one(job, host, port, timeout, sender, recipient):
-    start_time = time.monotonic()
+
+def send_one(job, args):
+    start_wall = time.time()
+    start = time.monotonic()
     server_id = "unknown"
+    stage = "connect"
+    status = "delivered"
+    error = ""
 
+    smtp = None
     try:
-        msg = build_email(job, sender, recipient)
+        payload = make_payload(job)
+        msg = build_email(job, payload, args.sender, args.recipient)
 
-        smtp = smtplib.SMTP(timeout=timeout)
-        try:
-            # Doc banner de biet backend thuc su (LB da chuyen tiep toi dau)
-            _, banner = smtp.connect(host, port)
-            server_id = parse_server_id(banner)
-            refused = smtp.send_message(msg)
-        finally:
-            try:
-                smtp.quit()
-            except smtplib.SMTPException:
-                pass
+        smtp = smtplib.SMTP(timeout=args.timeout)
+        code, banner = smtp.connect(args.host, args.port)
+        server_id = parse_server_id(banner)
 
-        elapsed_ms = (time.monotonic() - start_time) * 1000
-        status = "rejected" if refused else "delivered"
+        stage = "ehlo"
+        smtp.ehlo_or_helo_if_needed()
 
-        return {
-            "request_id": job.request_id,
-            "status": status,
-            "smtp_stage": "send_message",
-            "msg_size_bytes": job.msg_size_bytes,
-            "rt_ms": elapsed_ms,
-            "server_id": server_id,
-            "error": ""
-        }
+        stage = "mail"
+        code, resp = smtp.mail(args.sender)
+        if code != 250:
+            raise smtplib.SMTPSenderRefused(code, resp, args.sender)
+
+        stage = "rcpt"
+        code, resp = smtp.rcpt(args.recipient)
+        if code not in (250, 251):
+            raise smtplib.SMTPRecipientsRefused({args.recipient: (code, resp)})
+
+        stage = "data"
+        smtp.data(msg.as_bytes())
+
+        stage = "done"
 
     except (socket.timeout, TimeoutError):
-        status = "timeout"
-        error = "SMTP timeout"
-
+        status, error = "timeout", "SMTP timeout"
+    except smtplib.SMTPConnectError as exc:
+        # Server tra banner khac 220 (vd 421: qua gioi han phien) -> bi tu choi.
+        status, error = "rejected", "connect {}".format(exc.smtp_code)
+    except smtplib.SMTPResponseException as exc:
+        # 4xx/5xx o MAIL/RCPT/DATA (vd 421, 451, 550).
+        status, error = "rejected", "{} {}".format(exc.smtp_code, stage)
     except smtplib.SMTPRecipientsRefused as exc:
-        status = "rejected"
-        error = str(exc)
-
-    except (smtplib.SMTPConnectError, smtplib.SMTPServerDisconnected):
-        status = "refused"
-        error = "SMTP connection refused or disconnected"
-
-    except OSError as exc:
-        status = "refused"
-        error = str(exc)
-
+        status, error = "rejected", str(exc)
+    except smtplib.SMTPServerDisconnected:
+        # Server dong ket noi giua chung (vd vuot gioi han phien, bi kill).
+        status, error = "refused", "disconnected at {}".format(stage)
+    except (ConnectionRefusedError, OSError) as exc:
+        # TCP khong noi duoc: server tat, khong co duong di.
+        status, error = "refused", str(exc)
     except smtplib.SMTPException as exc:
-        status = "rejected"
-        error = str(exc)
-
-    elapsed_ms = (time.monotonic() - start_time) * 1000
+        status, error = "rejected", str(exc)
+    finally:
+        if smtp is not None:
+            try:
+                smtp.quit()
+            except Exception:
+                try:
+                    smtp.close()
+                except Exception:
+                    pass
 
     return {
         "request_id": job.request_id,
+        "start_wall": start_wall,
         "status": status,
-        "smtp_stage": "connect_or_send",
+        "smtp_stage": stage,
         "msg_size_bytes": job.msg_size_bytes,
-        "rt_ms": elapsed_ms,
+        "rt_ms": (time.monotonic() - start) * 1000,
         "server_id": server_id,
-        "error": error
+        "error": error,
     }
 
-def run_sender(jobs, args, config):
-    results = []
-    futures = []
 
-    print("\nConnecting target: {}:{}".format(args.host, args.port))
-    print("Clients: {}".format(args.clients))
-    print("Rate: {} emails/second".format(args.rate))
-    print("Burst: {}".format(args.burst))
-    print("Algorithm: {}".format(args.algo))
-    print("Scenario: {}".format(args.scenario))
-    print("Run ID: {}".format(args.run_id))
-    print("Phase: {}".format(args.phase))
-    print("Starting SMTP load...\n")
+# ----------------------------------------------------------------------
+# Vong gui
+# ----------------------------------------------------------------------
 
-    # Read CSV output path
-    results_file = config.get("logging", {}).get(
-        "results_file",
-        "results/results.csv"
-    )
+def install_signal_handlers():
+    def handler(signum, frame):
+        STOP_EVENT.set()
+    signal.signal(signal.SIGTERM, handler)
+    signal.signal(signal.SIGINT, handler)
 
-    csv_logger = CSVLogger(PROJECT_ROOT / results_file)
 
-    start_time = time.monotonic()
+def run_sender(jobs, args, windows):
+    print("\nTarget: {}:{} | clients={} | algo={} | scenario={} | run_id={}".format(
+        args.host, args.port, args.clients, args.algo, args.scenario, args.run_id))
+    print("Flood windows (s):", windows or "none")
 
+    csv_logger = CSVLogger(args.output)
+    counts = {"delivered": 0, "rejected": 0, "refused": 0, "timeout": 0}
+    submitted = 0
+    t0 = time.monotonic()
+
+    def write(result, job):
+        offset = result["start_wall"] - t0_wall
+        csv_logger.log({
+            "timestamp": datetime.fromtimestamp(result["start_wall"], timezone.utc).isoformat(),
+            "algo": args.algo,
+            "scenario": args.scenario,
+            "run_id": args.run_id,
+            "request_id": result["request_id"],
+            "server_id": result["server_id"],
+            "status": result["status"],
+            "rt_ms": round(result["rt_ms"], 3),
+            "smtp_stage": result["smtp_stage"],
+            "msg_size_bytes": result["msg_size_bytes"],
+            "phase": phase_of(offset, windows),
+        })
+        counts[result["status"]] += 1
+        if result["error"] and args.verbose:
+            print("  ID={} {} {}".format(result["request_id"], result["status"], result["error"]))
+
+    t0_wall = time.time()
     try:
-        # Send emails using multiple worker threads
         with ThreadPoolExecutor(max_workers=args.clients) as executor:
-            next_release = time.monotonic()
+            futures = {}
+            for job in jobs:
+                delay = t0 + job.offset_s - time.monotonic()
+                if delay > 0 and STOP_EVENT.wait(delay):
+                    break
+                if STOP_EVENT.is_set():
+                    break
+                futures[executor.submit(send_one, job, args)] = job
+                submitted += 1
 
-            for index, job in enumerate(jobs):
-
-                # First burst messages are released immediately
-                if index >= args.burst:
-                    next_release += 1.0 / args.rate
-                    delay = next_release - time.monotonic()
-
-                    if delay > 0:
-                        time.sleep(delay)
-
-                future = executor.submit(
-                    send_one,
-                    job,
-                    args.host,
-                    args.port,
-                    args.timeout,
-                    args.sender,
-                    args.recipient
-                )
-
-                futures.append(future)
-
-            # Ghi ket qua NGAY khi tung request hoan thanh, khong cho tat ca xong.
-            # Nho vay neu run bi ngat giua chung, du lieu da chay van con trong CSV.
+            # Ghi ngay khi tung phien ket thuc.
             for future in as_completed(futures):
-                result = future.result()
-                results.append(result)
-
-                csv_logger.log({
-                    "algo": args.algo,
-                    "scenario": args.scenario,
-                    "run_id": args.run_id,
-                    "request_id": result["request_id"],
-                    "server_id": result["server_id"],
-                    "status": result["status"],
-                    "rt_ms": round(result["rt_ms"], 3),
-                    "smtp_stage": result["smtp_stage"],
-                    "msg_size_bytes": result["msg_size_bytes"],
-                    "phase": args.phase
-                })
+                write(future.result(), futures[future])
     finally:
         csv_logger.close()
 
-    elapsed = time.monotonic() - start_time
-
-    delivered = sum(r["status"] == "delivered" for r in results)
-    rejected = sum(r["status"] == "rejected" for r in results)
-    refused = sum(r["status"] == "refused" for r in results)
-    timeout = sum(r["status"] == "timeout" for r in results)
-
+    elapsed = time.monotonic() - t0
     print("\n========== SMTP RESULT ==========")
-    print("Total emails:", len(results))
-    print("Accepted by SMTP:", delivered)
-    print("Rejected:", rejected)
-    print("Refused:", refused)
-    print("Timeout:", timeout)
-    print("Elapsed time: {:.2f} seconds".format(elapsed))
-
-    if elapsed > 0:
-        print(
-            "Actual throughput: {:.2f} emails/second".format(
-                len(results) / elapsed
-            )
-        )
-
-    for result in results:
-        print(
-            "ID={:<4} status={:<9} size={:<9} rt={:.2f} ms".format(
-                result["request_id"],
-                result["status"],
-                result["msg_size_bytes"],
-                result["rt_ms"]
-            )
-        )
-
-        if result["error"]:
-            print("  Error:", result["error"])
-
-    print("\nCSV results saved to:", PROJECT_ROOT / results_file)
-    print("SMTP load generator finished. Workers cleaned up.")
-
-    return results
+    print("Planned:", len(jobs), "| Submitted:", submitted,
+          "| Stopped early:", STOP_EVENT.is_set())
+    for k, v in counts.items():
+        print("{}: {}".format(k, v))
+    print("Elapsed: {:.2f} s | Throughput: {:.2f} mail/s".format(
+        elapsed, submitted / elapsed if elapsed > 0 else 0))
+    print("CSV:", args.output)
 
 
 def main():
     config = load_config()
-    settings = config["load_generator"]
+    lg = config["load_generator"]
 
-    parser = argparse.ArgumentParser(
-        description="PACT-LB SMTP mail load generator"
-    )
+    p = argparse.ArgumentParser(description="PACT-LB SMTP mail load generator")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--send", action="store_true", help="Gui thu that toi VIP")
+    mode.add_argument("--dry-run", action="store_true", help="Chi sinh va in ke hoach")
 
-    mode = parser.add_mutually_exclusive_group()
+    p.add_argument("--duration", type=float, default=None,
+                   help="Thoi luong gui (s). Neu bo trong: dung --count")
+    p.add_argument("--count", type=int, default=None,
+                   help="So thu (chi dung khi khong co --duration)")
+    p.add_argument("--rate", type=float, default=None, help="Thu/giay (mac dinh config)")
+    p.add_argument("--rate-profile", default=None,
+                   help='Doi toc do theo thoi gian, vd "0:5,30:25,60:5"')
+    p.add_argument("--burst", type=int, default=None)
+    p.add_argument("--clients", type=int, default=None)
+    p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--attachment-pct", type=float, default=None,
+                   help="%% thu dinh kem (mac dinh theo config, vd 20)")
+    p.add_argument("--flood-window", nargs=2, type=float, action="append",
+                   metavar=("START", "END"), default=None,
+                   help="Cua so flood (s tu luc bat dau tai); lap lai duoc")
 
-    mode.add_argument(
-        "--send",
-        action="store_true",
-        help="Send emails to the configured SMTP VIP"
-    )
+    p.add_argument("--host", default=None)
+    p.add_argument("--port", type=int, default=None)
+    p.add_argument("--timeout", type=float, default=None)
+    p.add_argument("--sender", default="pact-lb@localhost")
+    p.add_argument("--recipient", default="pact-lb@localhost")
 
-    mode.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Generate and verify emails without sending"
-    )
+    p.add_argument("--algo", default="PACT")
+    p.add_argument("--scenario", default="basic_flood_test")
+    p.add_argument("--run-id", default=None)
+    p.add_argument("--output", default=None, help="File CSV ket qua")
+    p.add_argument("--verbose", action="store_true")
 
-    parser.add_argument("--count", type=int, default=None)
-    parser.add_argument("--clients", type=int, default=None)
-    parser.add_argument("--rate", type=float, default=None)
-    parser.add_argument("--burst", type=int, default=None)
-    parser.add_argument("--seed", type=int, default=None)
+    args = p.parse_args()
 
-    parser.add_argument("--host", default=None)
-    parser.add_argument("--port", type=int, default=None)
-    parser.add_argument("--timeout", type=float, default=5.0)
-
-    parser.add_argument(
-        "--sender",
-        default="pact-lb@localhost"
-    )
-
-    parser.add_argument(
-        "--recipient",
-        default="pact-lb@localhost"
-    )
-
-    # Experiment metadata
-    parser.add_argument(
-        "--algo",
-        default=config.get("experiment", {}).get(
-            "algorithms", ["PACT"]
-        )[0]
-    )
-
-    parser.add_argument(
-        "--scenario",
-        default="basic_flood_test"
-    )
-
-    parser.add_argument(
-        "--run-id",
-        default=None
-    )
-
-    parser.add_argument(
-        "--phase",
-        choices=["before", "during", "after"],
-        default="before"
-    )
-
-    args = parser.parse_args()
-
-    # Apply configuration defaults
-    args.count = (
-        settings["total_requests"]
-        if args.count is None else args.count
-    )
-
-    args.clients = (
-        settings["clients"]
-        if args.clients is None else args.clients
-    )
-
-    args.rate = (
-        settings["rate_per_second"]
-        if args.rate is None else args.rate
-    )
-
-    args.burst = (
-        settings["burst_size"]
-        if args.burst is None else args.burst
-    )
-
-    args.seed = (
-        settings["random_seed"]
-        if args.seed is None else args.seed
-    )
-
+    args.rate = args.rate or lg["rate_per_second"]
+    args.burst = lg["burst_size"] if args.burst is None else args.burst
+    args.clients = args.clients or lg["clients"]
+    args.seed = lg["random_seed"] if args.seed is None else args.seed
+    args.attachment_pct = (lg["message"]["attachment"]["percentage"]
+                           if args.attachment_pct is None else args.attachment_pct)
     args.host = args.host or config["network"]["vip"]
     args.port = args.port or config["network"]["smtp_port"]
+    args.timeout = args.timeout or lg.get("timeout_seconds", 10.0)
+    args.run_id = args.run_id or datetime.now().strftime("run_%Y%m%d_%H%M%S")
+    args.output = Path(args.output or PROJECT_ROOT / config["logging"]["results_file"])
 
-    if args.run_id is None:
-        args.run_id = datetime.now().strftime("run_%Y%m%d_%H%M%S")
+    if args.clients <= 0 or args.burst < 0 or args.timeout <= 0:
+        p.error("clients/burst/timeout khong hop le")
+    if not 0 <= args.attachment_pct <= 100:
+        p.error("--attachment-pct phai trong 0..100")
 
-    # Validate arguments
-    if args.count <= 0:
-        parser.error("--count must be greater than zero")
+    profile = parse_rate_profile(args.rate_profile, args.rate)
 
-    if args.clients <= 0:
-        parser.error("--clients must be greater than zero")
+    if args.duration is not None:
+        if args.duration <= 0:
+            p.error("--duration phai > 0")
+        offsets = build_schedule(profile, args.duration, args.burst)
+    else:
+        count = args.count or lg["total_requests"]
+        rate = profile[0][1]
+        offsets = [0.0] * min(args.burst, count)
+        while len(offsets) < count:
+            offsets.append(round((len(offsets) - min(args.burst, count) + 1) / rate, 6))
 
-    if args.rate <= 0:
-        parser.error("--rate must be greater than zero")
+    windows = sorted(tuple(w) for w in (args.flood_window or []))
+    jobs = generate_jobs(config, offsets, args.seed, args.attachment_pct)
 
-    if args.burst <= 0:
-        parser.error("--burst must be greater than zero")
-
-    if args.timeout <= 0:
-        parser.error("--timeout must be greater than zero")
-
-    # Generate deterministic jobs
-    jobs = generate_jobs(config, args.count, args.seed)
-
-    small = [job for job in jobs if job.mail_type == "small"]
-
-    attachment = [
-        job for job in jobs if job.mail_type == "attachment"
-    ]
-
+    small = sum(j.mail_type == "small" for j in jobs)
     print("========== PACT-LB MAIL GENERATOR ==========")
-    print("Target VIP: {}:{}".format(args.host, args.port))
-    print("Total emails:", len(jobs))
-    print("Random seed:", args.seed)
-    print("Small emails:", len(small))
-    print("Attachment emails:", len(attachment))
-
-    print("\nFirst 10 generated jobs:")
-
-    for job in jobs[:10]:
-        print(
-            "ID={}, type={}, size={} bytes, hash={}".format(
-                job.request_id,
-                job.mail_type,
-                job.msg_size_bytes,
-                job.payload_hash[:16]
-            )
-        )
+    print("Total emails:", len(jobs), "| small:", small, "| attachment:", len(jobs) - small)
+    print("Seed:", args.seed, "| Rate profile:", profile)
+    print("Plan hash:", plan_hash(jobs))
+    for job in jobs[:5]:
+        print("  ID={} t={:.2f}s type={} size={}".format(
+            job.request_id, job.offset_s, job.mail_type, job.msg_size_bytes))
 
     if args.send:
-        run_sender(jobs, args, config)
-
+        install_signal_handlers()
+        run_sender(jobs, args, windows)
     else:
         print("\nDRY RUN: no email was sent.")
-        print("Generation completed successfully.")
 
 
 if __name__ == "__main__":

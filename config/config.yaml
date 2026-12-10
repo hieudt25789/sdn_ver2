@@ -21,6 +21,7 @@ load_generator:
   burst_size: 10
   total_requests: 100
   random_seed: 42
+  timeout_seconds: 10
 
   message:
     small:
@@ -43,6 +44,11 @@ experiment:
     - before
     - during
     - after
+
+scenario_exec:
+  load_host: h1        # host chay load generator
+  flood_host: h2       # host phat flood
+  flood_level: medium  # muc mac dinh neu su kien khong ghi level
 
 logging:
   results_file: "results/results.csv"

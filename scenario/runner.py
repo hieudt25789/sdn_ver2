@@ -3,6 +3,7 @@ import csv
 import os
 import signal
 import subprocess
+import sys
 import time
 import yaml
 
@@ -49,8 +50,11 @@ DEFAULT_FLOOD_HOST = "h2"
 DEFAULT_FLOOD_LEVEL = "high"
 
 
-def load_timeline():
-    with open(TIMELINE_FILE, "r", encoding="utf-8") as file:
+VALID_LEVELS = {"low", "medium", "high"}
+
+
+def load_timeline(path=TIMELINE_FILE):
+    with open(path, "r", encoding="utf-8") as file:
         data = yaml.safe_load(file)
 
     if not isinstance(data, dict):
@@ -95,9 +99,43 @@ def load_timeline():
         if not target:
             raise ValueError("Missing event target at index {}".format(index))
 
+        level = event.get("level")
+        if level is not None and level not in VALID_LEVELS:
+            raise ValueError("Invalid flood level at index {}: {}".format(index, level))
+
         previous_time = event_time
 
     return data
+
+
+def pair_events(events, start_type, stop_type):
+    """
+    Ghep su kien bat dau voi su kien dung tuong ung (cung target, theo thu tu).
+    Tra ve dict: index su kien bat dau -> thoi diem (s) cua su kien dung.
+    Thieu su kien dung -> dung o cuoi kich ban (None).
+    """
+    pairs = {}
+    open_starts = {}
+    for index, event in enumerate(events):
+        key = event["target"]
+        if event["type"] == start_type:
+            open_starts.setdefault(key, []).append(index)
+        elif event["type"] == stop_type and open_starts.get(key):
+            pairs[open_starts[key].pop(0)] = event["time"]
+    return pairs
+
+
+def flood_windows(events, load_start):
+    """Cac cua so flood tinh tu luc bat dau tai: [(start, end), ...]."""
+    stops = pair_events(events, "flood_start", "flood_stop")
+    windows = []
+    for index, event in enumerate(events):
+        if event["type"] == "flood_start":
+            end = stops.get(index)
+            if end is None:
+                continue
+            windows.append((event["time"] - load_start, end - load_start))
+    return windows
 
 
 def load_exec_config():
@@ -188,10 +226,20 @@ class LiveExecutor:
     dong bo qua manage.sh.
     """
 
-    def __init__(self, cfg, scenario_name, action_builder=None):
+    def __init__(self, cfg, scenario_name, action_builder=None,
+                 run_dir=None, run_id=None, algo="PACT", timeline=None):
         self.cfg = cfg
         self.scenario_name = scenario_name
         self.procs = {}
+        self.run_dir = Path(run_dir) if run_dir else BASE_DIR / "results"
+        self.run_id = run_id
+        self.algo = algo
+        self.timeline = timeline or {"scenario": {}, "events": []}
+        self.events = self.timeline["events"]
+        self.load_stops = pair_events(self.events, "start_load", "stop_load")
+        self.flood_stops = pair_events(self.events, "flood_start", "flood_stop")
+        # Thoi gian cho khi dung (s). Load can cho cac phien thu lon ket thuc.
+        self.stop_wait = {"load": 40, "flood": 5}
         # Cho phep test tiem action_builder gia.
         self._build = action_builder or self.build_action
 
@@ -210,13 +258,40 @@ class LiveExecutor:
         if etype == "start_load":
             if self.mail_generator is None:
                 return {"error": "khong tim thay mail_generator.py"}
-            argv = ["python3", self.mail_generator, "--send",
-                    "--scenario", self.scenario_name]
+            index = event["_index"]
+            end = self.load_stops.get(index, self.scenario_duration)
+            duration = max(1.0, end - event["time"])
+            load = self.timeline["scenario"].get("load", {}) or {}
+
+            # sys.executable: cung trinh thong dich (venv) voi runner,
+            # tranh loi thieu yaml khi chay bang sudo.
+            argv = [sys.executable, self.mail_generator, "--send",
+                    "--duration", str(duration),
+                    "--scenario", self.scenario_name,
+                    "--algo", self.algo,
+                    "--output", str(self.run_dir / "results.csv")]
+            if self.run_id:
+                argv += ["--run-id", self.run_id]
+            for start, stop in flood_windows(self.events, event["time"]):
+                argv += ["--flood-window", str(start), str(stop)]
+            if "rate" in load:
+                argv += ["--rate", str(load["rate"])]
+            if "rate_profile" in load:
+                argv += ["--rate-profile",
+                         ",".join("{}:{}".format(t, r) for t, r in load["rate_profile"])]
+            if "attachment_pct" in load:
+                argv += ["--attachment-pct", str(load["attachment_pct"])]
+            if "seed" in load:
+                argv += ["--seed", str(load["seed"])]
+            if "clients" in load:
+                argv += ["--clients", str(load["clients"])]
+
             return {
                 "argv": mnexec(cfg["load_host"], argv),
                 "background": True,
                 "key": ("load", target),
-                "host": cfg["load_host"]
+                "host": cfg["load_host"],
+                "log": self.run_dir / "loadgen.log",
             }
 
         if etype == "stop_load":
@@ -226,13 +301,24 @@ class LiveExecutor:
             if self.flood_py is None:
                 return {"error": "khong tim thay flood.py"}
             ip = cfg["host_ip"].get(target, target)
-            duration = str(int(self.scenario_duration or 120))
-            argv = ["python3", self.flood_py, ip, cfg["flood_level"], duration]
+            index = event["_index"]
+            end = self.flood_stops.get(index, self.scenario_duration)
+            # flood.py tu dung dung luc flood_stop va tu ghi flood_end.
+            duration = max(1.0, end - event["time"])
+            level = event.get("level", cfg["flood_level"])
+            argv = [sys.executable, self.flood_py, ip, level, "{:.3f}".format(duration)]
+
+            # flood.py ghi 'events.csv' vao thu muc hien hanh -> dat cwd rieng
+            # de khong de len events.csv cua runner.
+            flood_dir = self.run_dir / "flood"
+            flood_dir.mkdir(parents=True, exist_ok=True)
             return {
                 "argv": mnexec(cfg["flood_host"], argv),
                 "background": True,
                 "key": ("flood", target),
-                "host": cfg["flood_host"]
+                "host": cfg["flood_host"],
+                "cwd": str(flood_dir),
+                "log": flood_dir / "flood_{}.log".format(target),
             }
 
         if etype == "flood_stop":
@@ -257,15 +343,21 @@ class LiveExecutor:
             return "FAILED: host Mininet {} khong ton tai".format(
                 action.get("host", "?"))
 
+        log_path = action.get("log")
+        out = open(log_path, "a") if log_path else subprocess.DEVNULL
         try:
             proc = subprocess.Popen(
                 argv,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+                stdout=out,
+                stderr=subprocess.STDOUT if log_path else subprocess.DEVNULL,
+                cwd=action.get("cwd"),
                 start_new_session=True        # nhom tien trinh rieng de kill ca cay
             )
         except Exception as exc:
             return "FAILED: {}".format(exc)
+        finally:
+            if log_path:
+                out.close()
 
         self.procs[action["key"]] = proc
         return "EXECUTED"
@@ -275,11 +367,20 @@ class LiveExecutor:
         if proc is None:
             return "NO_PROC"
 
-        return self._terminate(proc)
+        kind = key[0]
+        if kind == "flood":
+            # flood.py tu ket thuc dung gio; cho mot chut roi moi kill.
+            try:
+                proc.wait(timeout=self.stop_wait["flood"])
+                return "EXECUTED"
+            except subprocess.TimeoutExpired:
+                pass
 
-    def _terminate(self, proc):
+        return self._terminate(proc, wait=self.stop_wait.get(kind, 5))
+
+    def _terminate(self, proc, wait=5):
         if proc.poll() is not None:
-            return "ALREADY_EXITED"
+            return "EXECUTED"
 
         try:
             # Kill ca nhom tien trinh (vd python -> hping3).
@@ -288,7 +389,7 @@ class LiveExecutor:
             proc.terminate()
 
         try:
-            proc.wait(timeout=5)
+            proc.wait(timeout=wait)
         except subprocess.TimeoutExpired:
             try:
                 os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
@@ -336,8 +437,8 @@ class LiveExecutor:
 
 
 def run_scenario(dry_run=True, events_file=DEFAULT_EVENTS_FILE,
-                 executor=None):
-    data = load_timeline()
+                 executor=None, timeline_file=TIMELINE_FILE):
+    data = load_timeline(timeline_file)
 
     scenario = data["scenario"]
     events = data["events"]
@@ -364,7 +465,8 @@ def run_scenario(dry_run=True, events_file=DEFAULT_EVENTS_FILE,
         print("Events file:", events_file)
 
         try:
-            for event in events:
+            for index, event in enumerate(events):
+                event["_index"] = index
                 wait_time = start_time + event["time"] - time.monotonic()
                 if wait_time > 0:
                     time.sleep(wait_time)
@@ -402,46 +504,51 @@ def run_scenario(dry_run=True, events_file=DEFAULT_EVENTS_FILE,
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="PACT-LB scenario runner"
-    )
+    parser = argparse.ArgumentParser(description="PACT-LB scenario runner")
 
     group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--dry-run", action="store_true",
+                       help="Simulate timeline without network actions")
+    group.add_argument("--live", action="store_true",
+                       help="Execute real network actions (flood, server stop/start, load)")
 
-    group.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Simulate timeline without network actions"
-    )
-
-    group.add_argument(
-        "--live",
-        action="store_true",
-        help="Execute real network actions (flood, server stop/start, load)"
-    )
-
-    parser.add_argument(
-        "--events-output",
-        default=str(DEFAULT_EVENTS_FILE),
-        help="Path to the events CSV output"
-    )
+    parser.add_argument("--timeline", default=str(TIMELINE_FILE),
+                        help="File timeline YAML (vd scenario/timelines/M4.yaml)")
+    parser.add_argument("--events-output", default=None,
+                        help="Duong dan events.csv (mac dinh: <run-dir>/events.csv)")
+    parser.add_argument("--run-dir", default=None,
+                        help="Thu muc cua lan chay (results.csv, flood/, loadgen.log)")
+    parser.add_argument("--run-id", default=None)
+    parser.add_argument("--algo", default="PACT")
 
     args = parser.parse_args()
 
-    if args.dry_run:
-        run_scenario(dry_run=True, events_file=args.events_output)
+    run_dir = Path(args.run_dir).resolve() if args.run_dir else None
+    if args.events_output:
+        events_file = args.events_output
+    elif run_dir:
+        events_file = run_dir / "events.csv"
     else:
-        cfg = load_exec_config()
-        data = load_timeline()
-        scenario_name = data["scenario"].get("name", "scenario")
+        events_file = DEFAULT_EVENTS_FILE
 
-        executor = LiveExecutor(cfg, scenario_name)
+    if args.dry_run:
+        run_scenario(dry_run=True, events_file=events_file,
+                     timeline_file=args.timeline)
+        return
 
-        run_scenario(
-            dry_run=False,
-            events_file=args.events_output,
-            executor=executor
-        )
+    data = load_timeline(args.timeline)
+    scenario_name = data["scenario"].get("name", "scenario")
+    if run_dir is None:
+        run_dir = Path(events_file).resolve().parent
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    executor = LiveExecutor(
+        load_exec_config(), scenario_name,
+        run_dir=run_dir, run_id=args.run_id, algo=args.algo, timeline=data
+    )
+
+    run_scenario(dry_run=False, events_file=events_file,
+                 executor=executor, timeline_file=args.timeline)
 
 
 if __name__ == "__main__":

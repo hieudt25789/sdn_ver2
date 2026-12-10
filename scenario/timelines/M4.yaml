@@ -1,0 +1,11 @@
+# M4 - Flood h3 muc medium 30-90 s, ngung 90-150 s.
+# Hop le khi RTT h3 tang >= 3 lan hoac Loss >= 20% trong luc flood.
+scenario:
+  name: M4
+  duration_seconds: 150
+  load: {rate: 5, attachment_pct: 0}
+events:
+  - {time: 0,   type: start_load,  target: vip, details: "Tai thuong"}
+  - {time: 30,  type: flood_start, target: h3, level: medium, details: "Flood h3 medium"}
+  - {time: 90,  type: flood_stop,  target: h3, details: "Ngung flood h3"}
+  - {time: 150, type: stop_load,   target: vip, details: "Dung tai"}

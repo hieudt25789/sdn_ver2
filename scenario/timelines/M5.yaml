@@ -1,0 +1,14 @@
+# M5 - Flood h3 tang dan low -> medium -> high, moi bac 30 s.
+scenario:
+  name: M5
+  duration_seconds: 120
+  load: {rate: 5, attachment_pct: 0}
+events:
+  - {time: 0,   type: start_load,  target: vip, details: "Tai thuong"}
+  - {time: 15,  type: flood_start, target: h3, level: low,    details: "Bac low"}
+  - {time: 45,  type: flood_stop,  target: h3, details: "Het bac low"}
+  - {time: 45,  type: flood_start, target: h3, level: medium, details: "Bac medium"}
+  - {time: 75,  type: flood_stop,  target: h3, details: "Het bac medium"}
+  - {time: 75,  type: flood_start, target: h3, level: high,   details: "Bac high"}
+  - {time: 105, type: flood_stop,  target: h3, details: "Het bac high"}
+  - {time: 120, type: stop_load,   target: vip, details: "Dung tai"}
