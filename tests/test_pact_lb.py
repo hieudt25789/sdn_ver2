@@ -23,6 +23,7 @@ def make_metrics(
     timestamps=None,
     histories=None,
     probe_ok=None,
+    smtp_ok=None,
 ):
     rtts = rtts or {IP3: 10, IP4: 10, IP5: 10}
     losses = losses or {IP3: 0, IP4: 0, IP5: 0}
@@ -51,6 +52,8 @@ def make_metrics(
             "rtt_history": histories[ip],
             "probe_ok": probe_ok[ip],
         }
+        if smtp_ok is not None:
+            result[ip]["smtp_ok"] = smtp_ok[ip]
 
     return result
 
@@ -346,6 +349,76 @@ class TestPACTLoadBalancerDetails(unittest.TestCase):
         self.assertEqual(result["states"][IP3], UNHEALTHY)
         self.assertEqual(result["states"][IP4], UNHEALTHY)
         self.assertEqual(result["states"][IP5], UNHEALTHY)
+
+
+    def test_17_smtp_false_excluded_from_pact(self):
+        """Backend SMTP lỗi không được chọn bằng PACT."""
+        metrics = make_metrics(
+            smtp_ok={IP3: False, IP4: True, IP5: True}
+        )
+        selected = select_backend(
+            metrics,
+            {IP3: 0, IP4: 0, IP5: 0},
+            {IP3: 1, IP4: 1, IP5: 1},
+            now=100,
+        )
+        self.assertIn(selected, (IP4, IP5))
+
+    def test_18_smtp_none_excluded_from_pact(self):
+        """Backend chưa xác nhận SMTP phải bị loại."""
+        metrics = make_metrics(
+            smtp_ok={IP3: None, IP4: True, IP5: True}
+        )
+        selected = select_backend(
+            metrics,
+            {IP3: 0, IP4: 0, IP5: 0},
+            {IP3: 1, IP4: 1, IP5: 1},
+            now=100,
+        )
+        self.assertIn(selected, (IP4, IP5))
+
+    def test_19_smtp_false_excluded_from_weighted_lc(self):
+        """SMTP lỗi không được chọn cả khi fallback Weighted LC."""
+        metrics = make_metrics(
+            timestamps={IP3: 90, IP4: 90, IP5: 90},
+            smtp_ok={IP3: False, IP4: True, IP5: True},
+        )
+        selected = select_backend(
+            metrics,
+            {IP3: 0, IP4: 4, IP5: 8},
+            {IP3: 1, IP4: 1, IP5: 1},
+            now=100,
+        )
+        self.assertEqual(selected, IP4)
+
+    def test_20_details_excludes_smtp_unavailable(self):
+        """Details phải phản ánh đúng backend đủ điều kiện SMTP."""
+        metrics = make_metrics(
+            smtp_ok={IP3: False, IP4: True, IP5: None}
+        )
+        result = select_backend_with_details(
+            metrics,
+            {IP3: 0, IP4: 0, IP5: 0},
+            {IP3: 1, IP4: 1, IP5: 1},
+            now=100,
+        )
+        self.assertEqual(result["selected"], IP4)
+        self.assertEqual(result["eligible"], [IP4])
+
+    def test_21_all_smtp_unavailable_returns_none(self):
+        """Không có backend SMTP khả dụng thì trả về None."""
+        metrics = make_metrics(
+            smtp_ok={IP3: False, IP4: None, IP5: False}
+        )
+        result = select_backend_with_details(
+            metrics,
+            {IP3: 0, IP4: 0, IP5: 0},
+            {IP3: 1, IP4: 1, IP5: 1},
+            now=100,
+        )
+        self.assertIsNone(result["selected"])
+        self.assertEqual(result["method"], "None")
+        self.assertEqual(result["eligible"], [])
 
 
 if __name__ == "__main__":

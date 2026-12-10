@@ -21,6 +21,7 @@ from ryu.lib.packet import (
 )
 
 from algorithms.pact_lb import select_backend_with_details
+from server.probe import get_metrics, start_probes
 
 
 class LoadBalancer(app_manager.RyuApp):
@@ -33,7 +34,7 @@ class LoadBalancer(app_manager.RyuApp):
 
     VIP = '10.0.0.100'
     VIP_MAC = '02:00:00:00:00:64'
-    SERVICE_PORT = 80
+    SERVICE_PORT = 25
 
     # ==================================================
     # 2. WEB SERVER CONFIGURATION
@@ -142,6 +143,8 @@ class LoadBalancer(app_manager.RyuApp):
             'flow_install_total_ms': 0.0,
             'flow_install_max_ms': 0.0,
             'decision_times_ms': [],
+            'decision_times_all_ms': [],
+            'final_metrics_logged': False,
         }
 
         self.logger.info('SDN Load Balancer initialized')
@@ -150,6 +153,9 @@ class LoadBalancer(app_manager.RyuApp):
             '[LEAST CONNECTIONS] Initial counters: %s',
             self.active_connections
         )
+
+        # Start real-time backend performance probes
+        start_probes()
 
         # Start periodic backend health checks
         self.health_thread = hub.spawn(self.health_check_loop)
@@ -337,21 +343,17 @@ class LoadBalancer(app_manager.RyuApp):
         return server
 
     def select_server_pact(self):
-        """Select a backend through PACT core with safe Weighted LC fallback."""
+        """Select a backend using live Probe metrics and PACT fallback."""
         now = time.monotonic()
 
-        # Only pass the health state currently maintained by the controller.
-        # No timestamp is supplied until real performance probes are implemented.
-        pact_metrics = {
-            server['ip']: {
-                'state': (
-                    'healthy'
-                    if self.server_health[server['ip']]['healthy']
-                    else 'unhealthy'
-                )
-            }
-            for server in self.SERVERS
-        }
+        # Get a thread-safe snapshot of ICMP performance metrics.
+        pact_metrics = get_metrics()
+
+        # Merge TCP/SMTP health from the existing periodic health checker.
+        for ip in pact_metrics:
+            pact_metrics[ip]["smtp_ok"] = (
+                self.server_health.get(ip, {}).get("healthy", False)
+            )
 
         details = select_backend_with_details(
             metrics=pact_metrics,
@@ -772,6 +774,9 @@ class LoadBalancer(app_manager.RyuApp):
         self.metrics['decision_times_ms'].append(
             decision_elapsed_ms
         )
+        self.metrics['decision_times_all_ms'].append(
+            decision_elapsed_ms
+        )
 
         self.log_selection_decision(
             decision_details,
@@ -871,6 +876,26 @@ class LoadBalancer(app_manager.RyuApp):
         )
 
         datapath.send_msg(packet_out)
+
+    # ==================================================
+    # OPENFLOW ERROR HANDLER
+    # ==================================================
+
+    @set_ev_cls(
+        ofp_event.EventOFPErrorMsg,
+        [CONFIG_DISPATCHER, MAIN_DISPATCHER]
+    )
+    def ofp_error_handler(self, ev):
+
+        msg = ev.msg
+
+        self.logger.error(
+            '[OPENFLOW ERROR] DPID=%s type=%s code=%s data=%s',
+            msg.datapath.id,
+            msg.type,
+            msg.code,
+            msg.data.hex() if msg.data else ''
+        )
 
     # ==================================================
     # 15. SWITCH FEATURES
@@ -978,16 +1003,43 @@ class LoadBalancer(app_manager.RyuApp):
 
             tcp_pkt = pkt.get_protocol(tcp.tcp)
 
-            if tcp_pkt and tcp_pkt.dst_port == self.SERVICE_PORT:
-
-                self.handle_vip_tcp(
-                    msg,
+            if tcp_pkt is None:
+                self.logger.warning(
+                    '[VIP DEBUG] TCP protocol missing | src=%s dst=%s '
+                    'in_port=%s',
+                    ip_pkt.src, ip_pkt.dst, in_port
+                )
+            else:
+                self.logger.info(
+                    '[VIP DEBUG] src=%s dst=%s in_port=%s '
+                    'tcp_src=%s tcp_dst=%s flags=%s',
+                    ip_pkt.src,
+                    ip_pkt.dst,
                     in_port,
-                    ip_pkt,
-                    tcp_pkt
+                    tcp_pkt.src_port,
+                    tcp_pkt.dst_port,
+                    tcp_pkt.bits
                 )
 
-                return
+                if tcp_pkt.dst_port == self.SERVICE_PORT:
+                    self.logger.info(
+                        '[VIP DEBUG] Passed TCP destination port check'
+                    )
+
+                    self.handle_vip_tcp(
+                        msg,
+                        in_port,
+                        ip_pkt,
+                        tcp_pkt
+                    )
+
+                    return
+                else:
+                    self.logger.warning(
+                        '[VIP DEBUG] Rejected: dst_port=%s expected=%s',
+                        tcp_pkt.dst_port,
+                        self.SERVICE_PORT
+                    )
 
         # Other traffic uses basic L2 forwarding
         self.handle_l2(msg, eth)
@@ -995,6 +1047,55 @@ class LoadBalancer(app_manager.RyuApp):
     # ==================================================
     # 17. PERFORMANCE METRICS REPORT
     # ==================================================
+
+    def stop(self):
+        """Log full-session metrics before stopping the Ryu application."""
+        metrics = self.metrics
+
+        if not metrics['final_metrics_logged']:
+            metrics['final_metrics_logged'] = True
+
+            decision_times = metrics['decision_times_all_ms']
+            decision_count = len(decision_times)
+
+            if decision_count:
+                sorted_times = sorted(decision_times)
+                decision_avg = sum(decision_times) / decision_count
+                p95_index = (95 * decision_count + 99) // 100 - 1
+                decision_p95 = sorted_times[p95_index]
+                decision_max = sorted_times[-1]
+            else:
+                decision_avg = 0.0
+                decision_p95 = 0.0
+                decision_max = 0.0
+
+            install_count = metrics['flow_install_count']
+            install_avg = (
+                metrics['flow_install_total_ms'] / install_count
+                if install_count else 0.0
+            )
+
+            self.logger.info(
+                '[METRICS FINAL] PacketIn=%d | VIP_PacketIn=%d | '
+                'FlowMod=%d | NewConnections=%d | '
+                'FlowInstallCount=%d | FlowInstallAvg=%.3f ms | '
+                'FlowInstallMax=%.3f ms | '
+                'DecisionCount=%d | DecisionAvg=%.3f ms | '
+                'DecisionP95=%.3f ms | DecisionMax=%.3f ms',
+                metrics['packet_in_count'],
+                metrics['vip_packet_in_count'],
+                metrics['flow_mod_count'],
+                metrics['new_connection_count'],
+                install_count,
+                install_avg,
+                metrics['flow_install_max_ms'],
+                decision_count,
+                decision_avg,
+                decision_p95,
+                decision_max
+            )
+
+        super(LoadBalancer, self).stop()
 
     def metrics_report_loop(self):
         """Log cumulative controller performance metrics every 10 seconds."""
@@ -1046,4 +1147,3 @@ class LoadBalancer(app_manager.RyuApp):
                 decision_p95,
                 decision_max
             )
-

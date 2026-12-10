@@ -114,6 +114,13 @@ def _is_fresh(server_metrics: Mapping[str, Any], now: float) -> bool:
     return True
 
 
+
+def _smtp_available(server_metrics: Mapping[str, Any]) -> bool:
+    """Legacy metrics thiếu smtp_ok được xem là khả dụng."""
+    smtp_ok = server_metrics.get("smtp_ok", True)
+    return smtp_ok is not False and smtp_ok is not None
+
+
 def _weighted_lc(
     candidates: Sequence[str],
     conn_count: Mapping[str, int],
@@ -216,8 +223,11 @@ def select_backend(
     # Only healthy and degraded servers may receive new connections.
     candidates = [
         ip for ip, item in metrics.items()
-        if str(item.get("state", UNHEALTHY)).lower()
-        in (HEALTHY, DEGRADED)
+        if (
+            str(item.get("state", UNHEALTHY)).lower()
+            in (HEALTHY, DEGRADED)
+            and _smtp_available(item)
+        )
     ]
 
     if not candidates:
@@ -282,7 +292,10 @@ def select_backend_with_details(
 
     candidates = [
         ip for ip, state in states.items()
-        if state in (HEALTHY, DEGRADED)
+        if (
+            state in (HEALTHY, DEGRADED)
+            and _smtp_available(metrics[ip])
+        )
     ]
 
     result = {
