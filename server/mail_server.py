@@ -168,6 +168,8 @@ def main():
     controller = LimitedController(
         MailHandler(),
         hostname=HOST,
+        # Banner "220 <host> PACT-LB h3": load generator doc server_id tu day.
+        ident=f"PACT-LB {SERVER_ID}",
         port=PORT,
         server_kwargs={"timeout": SESSION_TIMEOUT}
     )
