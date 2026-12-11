@@ -263,9 +263,12 @@ if mode == "live":
     if other:
         raise SystemExit("Co {} dong thuoc run_id khac".format(len(other)))
     unknown = sum(x["server_id"] == "unknown" for x in rows)
-    print("Result rows:", len(rows), "| server_id unknown:", unknown)
+    delivered = sum(x["status"] == "delivered" for x in rows)
+    print("Result rows:", len(rows), "| delivered:", delivered, "| server_id unknown:", unknown)
+    if delivered == 0:
+        raise SystemExit("Khong co thu nao delivered (mail server DOWN hoac Controller drop) - xem controller.log")
     if unknown == len(rows):
-        print("WARN: moi dong server_id=unknown -> kiem tra banner SMTP (ident PACT-LB <id>)")
+        raise SystemExit("Moi dong server_id=unknown -> kiem tra banner SMTP (ident PACT-LB <id>)")
 
     # Kich ban co flood: phai co flood_start va flood_end tu flood.py
     if any(e["type"] == "flood_start" for e in expected):
@@ -369,11 +372,17 @@ INDEX="$PROJECT_DIR/results/runs_index.csv"
 [ -f "$INDEX" ] || echo "run_id,mode,algo,scenario,status,reason,start,duration_s" > "$INDEX"
 echo "$RUN_ID,$MODE,$ALGO,$SCEN_NAME,$STATUS,\"${REASON//\"/\'}\",$(date -d "@$START_TIME" +%FT%T),$DURATION" >> "$INDEX"
 
+# File do sudo tao thuoc root -> tra quyen cho user de xem/xoa khong can sudo
+if [ -n "$SUDO_USER" ]; then
+    chown -R "$SUDO_USER": "$RUN_DIR" "$INDEX" 2>/dev/null
+fi
+
 if ! cp -r "$RUN_DIR/." "$BACKUP_DIR/" 2>/dev/null; then
     fail "Backup failed"
     write_status
     cp "$RUN_DIR/status.txt" "$BACKUP_DIR/" 2>/dev/null
 fi
+[ -n "$SUDO_USER" ] && chown -R "$SUDO_USER": "$BACKUP_DIR" 2>/dev/null
 
 echo ""
 echo "======================================"
