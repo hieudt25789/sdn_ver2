@@ -14,9 +14,9 @@ import signal
 #   high   toi da (--flood)
 # Ghi de khi hieu chinh: FLOOD_LEVELS="low=u500:1400,medium=u200:1400,high=flood:1400"
 LEVELS = {
-    'low': ('u500', 1400),
-    'medium': ('u200', 1400),
-    'high': ('flood', 1400),
+    'low': ('u100', 1400),     # do 11/12: RTT x77, Loss 1%
+    'medium': ('flood', 700),  # do 11/12: RTT x248, Loss 50%
+    'high': ('flood', 1400),   # do 11/12: RTT x453, Loss 75%
 }
 
 
