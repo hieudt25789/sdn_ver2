@@ -1,0 +1,71 @@
+{
+  "run_id": "run_20261211_220511_PACT_M4",
+  "mode": "live",
+  "algo": "PACT",
+  "scenario": {
+    "name": "M4",
+    "duration_seconds": 150,
+    "load": {
+      "rate": 5,
+      "attachment_pct": 0
+    }
+  },
+  "timeline_file": "/home/vboxuser/sdn_ver2/scenario/timelines/M4.yaml",
+  "events": [
+    {
+      "time": 0,
+      "type": "start_load",
+      "target": "vip",
+      "details": "Tai thuong"
+    },
+    {
+      "time": 30,
+      "type": "flood_start",
+      "target": "h3",
+      "level": "medium",
+      "details": "Flood h3 medium"
+    },
+    {
+      "time": 90,
+      "type": "flood_stop",
+      "target": "h3",
+      "details": "Ngung flood h3"
+    },
+    {
+      "time": 150,
+      "type": "stop_load",
+      "target": "vip",
+      "details": "Dung tai"
+    }
+  ],
+  "start_epoch": 1797001511.0365992,
+  "load_generator": {
+    "clients": 10,
+    "rate_per_second": 5,
+    "burst_size": 10,
+    "total_requests": 100,
+    "random_seed": 42,
+    "timeout_seconds": 10,
+    "message": {
+      "small": {
+        "percentage": 80,
+        "min_size_bytes": 2048,
+        "max_size_bytes": 20480
+      },
+      "attachment": {
+        "percentage": 20,
+        "min_size_bytes": 524288,
+        "max_size_bytes": 5242880
+      }
+    }
+  },
+  "scenario_exec": {
+    "load_host": "h1",
+    "flood_host": "h2",
+    "flood_level": "medium",
+    "warmup_seconds": 12
+  },
+  "git_branch": "integrate",
+  "git_commit": "257d806296fc171a03fb898d0b1c46773e79a854",
+  "git_dirty": true
+}

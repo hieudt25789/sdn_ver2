@@ -1,0 +1,58 @@
+{
+  "run_id": "run_20261211_215827_PACT_M1",
+  "mode": "live",
+  "algo": "PACT",
+  "scenario": {
+    "name": "M1",
+    "duration_seconds": 120,
+    "load": {
+      "rate": 5,
+      "attachment_pct": 0
+    }
+  },
+  "timeline_file": "/home/vboxuser/sdn_ver2/scenario/timelines/M1.yaml",
+  "events": [
+    {
+      "time": 0,
+      "type": "start_load",
+      "target": "vip",
+      "details": "Tai on dinh"
+    },
+    {
+      "time": 120,
+      "type": "stop_load",
+      "target": "vip",
+      "details": "Dung tai"
+    }
+  ],
+  "start_epoch": 1797001107.4129825,
+  "load_generator": {
+    "clients": 10,
+    "rate_per_second": 5,
+    "burst_size": 10,
+    "total_requests": 100,
+    "random_seed": 42,
+    "timeout_seconds": 10,
+    "message": {
+      "small": {
+        "percentage": 80,
+        "min_size_bytes": 2048,
+        "max_size_bytes": 20480
+      },
+      "attachment": {
+        "percentage": 20,
+        "min_size_bytes": 524288,
+        "max_size_bytes": 5242880
+      }
+    }
+  },
+  "scenario_exec": {
+    "load_host": "h1",
+    "flood_host": "h2",
+    "flood_level": "medium",
+    "warmup_seconds": 12
+  },
+  "git_branch": "integrate",
+  "git_commit": "18ce5687ac79104e65b75538ff8b4159116559ae",
+  "git_dirty": true
+}

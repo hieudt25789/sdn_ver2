@@ -1,0 +1,56 @@
+
+========== PACT-LB STATISTICS ==========
+Total requests: 609
+Delivered: 609
+Failed: 0
+Success rate: 100.00%
+Failure rate: 0.00%
+
+--- Failure rate by type ---
+delivered: 609 (100.00%)
+rejected: 0 (0.00%)
+refused: 0 (0.00%)
+timeout: 0 (0.00%)
+
+--- Response time ---
+Valid samples: 609
+Average: 1184.979 ms
+P95: 1499.354 ms
+P99: 2112.300 ms
+
+--- Session metrics ---
+Experiment session duration: 119.804 seconds
+(tu request dau den request cuoi, cot timestamp cua results.csv)
+
+--- Throughput ---
+Duration (timestamp CSV): 119.804 seconds
+Throughput: 5.083 requests/second
+
+--- Requests by backend ---
+h5    217
+h4    201
+h3    191
+Known backend requests: 609
+
+--- Requests by phase ---
+before    609
+
+--- Backend x phase distribution ---
+phase      before
+server_id        
+h3            191
+h4            201
+h5            217
+
+--- Jain fairness index ---
+Jain index: 0.9972
+Range: 0 to 1; closer to 1 means more balanced.
+
+--- Detection and recovery metrics ---
+Detection/recovery: unavailable (thieu telemetry Controller).
+Cung cap bang: --telemetry <file ts,backend,state>
+
+--- New sessions to flooded server ---
+Can --events (file flood.py: ts,event_type,target,level).
+
+========== END OF STATISTICS ==========
