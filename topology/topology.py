@@ -54,6 +54,12 @@ else:
         f"Invalid MODE={MODE}. Choose EQUAL, K1 or K2."
     )
 
+# [2.7] Gioi han hang doi (so goi) tren link server: khi flood vuot bang thong,
+# goi bi drop thay vi xep hang vo han -> probe thay Loss that (degraded/unhealthy).
+# QUEUE_SIZE=0 de tat (hang doi mac dinh cua tc).
+QUEUE_SIZE = int(os.getenv("QUEUE_SIZE", "50"))
+SERVER_LINK_OPTS = {"max_queue_size": QUEUE_SIZE} if QUEUE_SIZE > 0 else {}
+
 
 # ==================================================
 # MININET TOPOLOGY
@@ -94,9 +100,9 @@ class LoadBalancerTopo(Topo):
         self.addLink("h2", s1, cls=TCLink, bw=100)
 
         # Server links
-        self.addLink("h3", s1, cls=TCLink, bw=BW_H3)
-        self.addLink("h4", s1, cls=TCLink, bw=BW_H4)
-        self.addLink("h5", s1, cls=TCLink, bw=BW_H5)
+        self.addLink("h3", s1, cls=TCLink, bw=BW_H3, **SERVER_LINK_OPTS)
+        self.addLink("h4", s1, cls=TCLink, bw=BW_H4, **SERVER_LINK_OPTS)
+        self.addLink("h5", s1, cls=TCLink, bw=BW_H5, **SERVER_LINK_OPTS)
 
 
 # ==================================================
@@ -128,7 +134,7 @@ def run():
         print("\n======================================")
         print(" SDN LOAD BALANCER")
         print("======================================")
-        print(f"EXPERIMENT MODE: {MODE}")
+        print(f"EXPERIMENT MODE: {MODE} | QUEUE_SIZE: {QUEUE_SIZE or 'default'}")
 
         # Connect to external Ryu controller
         net.addController(

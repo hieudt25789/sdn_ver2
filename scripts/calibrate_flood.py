@@ -120,8 +120,8 @@ def main():
     p.add_argument("--probe-host", default="h1")
     p.add_argument("--seconds", type=float, default=20)
     p.add_argument("--configs", nargs="+",
-                   default=["baseline", "u100000:64", "u20000:64",
-                            "u5000:512", "u1000:1000", "flood:64"])
+                   default=["baseline", "u500:1400", "u370:1400", "u300:1400",
+                            "u200:1400", "u100:1400", "flood:1400"])
     args = p.parse_args()
 
     target_ip = HOST_IP.get(args.target, args.target)

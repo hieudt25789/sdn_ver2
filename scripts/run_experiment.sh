@@ -130,8 +130,33 @@ def git(*a):
     except Exception:
         return ""
 
+def topology_env():
+    """Doc MODE/QUEUE_SIZE tu tien trinh topology.py dang chay (can root)."""
+    import os
+    try:
+        pids = subprocess.run(["pgrep", "-f", "topology/topology.py"],
+                              capture_output=True, text=True).stdout.split()
+        for pid in pids:
+            raw = open("/proc/%s/environ" % pid, "rb").read().split(b"\0")
+            env = dict(x.decode(errors="replace").split("=", 1) for x in raw if b"=" in x)
+            if "MODE" in env:
+                return {"MODE": env.get("MODE"), "QUEUE_SIZE": env.get("QUEUE_SIZE", "default")}
+    except Exception:
+        pass
+    return {"MODE": "unknown", "QUEUE_SIZE": "unknown"}
+
+def flood_levels():
+    try:
+        sys.path.insert(0, "server")
+        from flood import load_levels
+        return {k: "{}:{}".format(*v) for k, v in load_levels().items()}
+    except Exception as exc:
+        return {"error": str(exc)}
+
 info = {
     "run_id": run_id, "mode": mode, "algo": algo,
+    "topology": topology_env(),
+    "flood_levels": flood_levels(),
     "scenario": tl["scenario"], "timeline_file": timeline,
     "events": tl["events"], "start_epoch": float(start),
     "load_generator": cfg.get("load_generator"),
@@ -141,7 +166,8 @@ info = {
     "git_dirty": bool(git("status", "--porcelain")),
 }
 json.dump(info, open(f"{run_dir}/config.json", "w"), indent=2, ensure_ascii=False)
-print("Configuration is valid; commit", info["git_commit"][:8], "dirty" if info["git_dirty"] else "")
+print("Configuration is valid; commit", info["git_commit"][:8], "dirty" if info["git_dirty"] else "",
+      "| topology", info["topology"])
 PYEOF
 then
     fail "Invalid configuration file"

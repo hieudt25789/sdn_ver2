@@ -77,4 +77,4 @@ echo "Ryu started. PID=$CONTROLLER_PID"
 echo "Starting Mininet with MODE=$MODE, ALGO=$ALGO..."
 echo "Nhấn Ctrl+C tại Mininet CLI để kết thúc topology."
 
-sudo env MODE="$MODE" /usr/bin/python3 topology/topology.py
+sudo env MODE="$MODE" QUEUE_SIZE="${QUEUE_SIZE:-50}" /usr/bin/python3 topology/topology.py

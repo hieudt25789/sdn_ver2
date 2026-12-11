@@ -5,8 +5,30 @@ import os
 import shutil
 import signal
 
-# ms giua cac goi, cang nho cang manh. 'high' dung che do --flood cua hping3.
-LEVELS = {'low': 100, 'medium': 20, 'high': 2}
+# Muc flood: (nhip gui, kich thuoc goi byte).
+#   'uN'    = hping3 -i uN (N micro-giay giua 2 goi), 'flood' = hping3 --flood.
+# Chot ngay 12/12 bang scripts/calibrate_flood.py (K2: link h3 30 Mbit/s,
+# goi 1400 B ~ 11,2 kbit -> 30 Mbit/s ~ 2700 goi/s ~ u370):
+#   low    ~0,75x bang thong h3: RTT tang nhe, chua mat goi
+#   medium ~1,9x  bang thong h3: hang doi day -> mat goi -> degraded
+#   high   toi da (--flood)
+# Ghi de khi hieu chinh: FLOOD_LEVELS="low=u500:1400,medium=u200:1400,high=flood:1400"
+LEVELS = {
+    'low': ('u500', 1400),
+    'medium': ('u200', 1400),
+    'high': ('flood', 1400),
+}
+
+
+def load_levels():
+    levels = dict(LEVELS)
+    override = os.getenv('FLOOD_LEVELS', '').strip()
+    if override:
+        for part in override.split(','):
+            name, spec = part.split('=')
+            mode, size = spec.split(':')
+            levels[name.strip()] = (mode.strip(), int(size))
+    return levels
 
 
 def _raise_exit(signum, frame):
@@ -15,30 +37,35 @@ def _raise_exit(signum, frame):
     raise SystemExit(128 + signum)
 
 
-def run_flood(target, level, duration, size=64, events_csv=None):
+def run_flood(target, level, duration, size=None, events_csv=None):
     if events_csv is None:
         events_csv = os.getenv('FLOOD_EVENTS_CSV', 'events.csv')
 
-    if level not in LEVELS:
+    levels = load_levels()
+    if level not in levels:
         raise ValueError(f"level khong hop le: {level}")
 
     # hping3 can quyen root va phai co san tren host chay flood.
     if shutil.which('hping3') is None:
         raise RuntimeError("Khong tim thay hping3 (cai: sudo apt install hping3)")
 
-    interval_ms = LEVELS[level]
+    mode, level_size = levels[level]
+    if size is None:
+        size = level_size
 
-    # Lenh co ban: ICMP, kich thuoc goi = size byte.
+    # Lenh co ban: ICMP, kich thuoc du lieu = size byte.
     cmd = ['hping3', '--icmp', '-d', str(size)]
 
-    if level == 'high':
+    if mode == 'flood':
         # --flood: gui nhanh nhat co the, KHONG kem -i.
         cmd.append('--flood')
     else:
         # -i uX: cho X micro-giay giua 2 goi.
-        cmd += ['-i', f'u{interval_ms * 1000}']
+        cmd += ['-i', mode]
 
     cmd.append(target)
+    print('[flood] {} level={} mode={} size={} duration={}s'.format(
+        target, level, mode, size, duration), flush=True)
 
     signal.signal(signal.SIGTERM, _raise_exit)
     signal.signal(signal.SIGINT, _raise_exit)
@@ -88,5 +115,5 @@ if __name__ == '__main__':
         print("File su kien: bien moi truong FLOOD_EVENTS_CSV (mac dinh ./events.csv)")
         sys.exit(1)
 
-    size = int(sys.argv[4]) if len(sys.argv) > 4 else 64
+    size = int(sys.argv[4]) if len(sys.argv) > 4 else None
     run_flood(sys.argv[1], sys.argv[2], float(sys.argv[3]), size=size)
