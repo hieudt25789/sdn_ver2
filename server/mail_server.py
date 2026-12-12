@@ -26,8 +26,12 @@ LOG_FILE = os.getenv(
     f"/tmp/smtp-{SERVER_ID}.csv"
 )
 
-BASE_DELAY = 0.05
-SIZE_FACTOR = 0.00002
+# Thoi gian xu ly = nen + he so x kich thuoc (viec 2.1, mo phong quet thu).
+# Truoc day 0.00002 s/byte: thu 0,5 MB mat 10 s, 5 MB mat 100 s -> vuot timeout
+# 10 s cua client, KHONG thu lon nao gui xong (M2/M7 khong hop le, do 12/12).
+# 1e-6 s/byte: 20 KB ~ 0,07 s; 0,5 MB ~ 0,55 s; 5 MB ~ 5 s (lon hon ro, van < 10 s).
+BASE_DELAY = float(os.getenv("SMTP_BASE_DELAY", "0.05"))
+SIZE_FACTOR = float(os.getenv("SMTP_SIZE_FACTOR", "0.000001"))
 
 _log_lock = threading.Lock()
 

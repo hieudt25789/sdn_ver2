@@ -237,9 +237,15 @@ def send_one(job, args):
         status, error = "rejected", "{} {}".format(exc.smtp_code, stage)
     except smtplib.SMTPRecipientsRefused as exc:
         status, error = "rejected", str(exc)
-    except smtplib.SMTPServerDisconnected:
-        # Server dong ket noi giua chung (vd vuot gioi han phien, bi kill).
-        status, error = "refused", "disconnected at {}".format(stage)
+    except smtplib.SMTPServerDisconnected as exc:
+        # smtplib bien socket timeout khi cho phan hoi thanh
+        # SMTPServerDisconnected("Connection unexpectedly closed: timed out")
+        # -> do la TIMEOUT, khong phai server tu choi.
+        if "timed out" in str(exc).lower():
+            status, error = "timeout", "timed out at {}".format(stage)
+        else:
+            # Server dong ket noi giua chung (vd vuot gioi han phien, bi kill).
+            status, error = "refused", "disconnected at {}".format(stage)
     except (ConnectionRefusedError, OSError) as exc:
         # TCP khong noi duoc: server tat, khong co duong di.
         status, error = "refused", str(exc)
