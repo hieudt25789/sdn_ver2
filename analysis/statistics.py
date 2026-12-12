@@ -179,19 +179,22 @@ EPISODE_GAP_S = 2.0
 
 
 def flood_steps(floods):
-    """[(target, start, end, level)] tung buoc flood (flood_start -> flood_end)."""
+    """
+    [(target, start, end, level)] tung buoc flood. Ghep flood_start voi flood_end
+    CUNG target VA CUNG level (FIFO): khi 2 buoc lien tiep chong nhau mot chut
+    (flood cu chua ket thuc thi flood moi da bat dau), moc khong bi ghep nham.
+    """
     out = []
-    for target in floods["target"].unique():
-        f = floods[floods["target"] == target].sort_values("ts")
-        cur = None
-        for _, row in f.iterrows():
-            if row["event_type"] == "flood_start":
-                cur = (row["ts"], str(row.get("level", "")))
-            elif row["event_type"] in ("flood_end", "flood_stop") and cur is not None:
-                out.append((target, cur[0], row["ts"], cur[1]))
-                cur = None
-        if cur is not None:
-            out.append((target, cur[0], float("inf"), cur[1]))
+    open_starts = {}
+    for _, row in floods.sort_values("ts").iterrows():
+        key = (row["target"], str(row.get("level", "")))
+        if row["event_type"] == "flood_start":
+            open_starts.setdefault(key, []).append(row["ts"])
+        elif row["event_type"] in ("flood_end", "flood_stop") and open_starts.get(key):
+            out.append((key[0], open_starts[key].pop(0), row["ts"], key[1]))
+    for (target, level), starts in open_starts.items():
+        for st in starts:
+            out.append((target, st, float("inf"), level))
     return sorted(out, key=lambda x: x[1])
 
 

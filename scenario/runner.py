@@ -231,6 +231,7 @@ class LiveExecutor:
         self.cfg = cfg
         self.scenario_name = scenario_name
         self.procs = {}
+        self.pending = []      # flood da gui SIGTERM, cho thu don o cleanup()
         self.run_dir = Path(run_dir) if run_dir else BASE_DIR / "results"
         self.run_id = run_id
         self.algo = algo
@@ -369,34 +370,43 @@ class LiveExecutor:
 
         kind = key[0]
         if kind == "flood":
-            # flood.py tu ket thuc dung gio; cho mot chut roi moi kill.
-            try:
-                proc.wait(timeout=self.stop_wait["flood"])
-                return "EXECUTED"
-            except subprocess.TimeoutExpired:
-                pass
+            # flood.py tu ket thuc dung gio (va tu ghi flood_end). KHONG cho
+            # dong bo o day: truoc day cho toi 5 s + kill 5 s lam tre cac su
+            # kien sau (M5: lech 1-4 s). Neu con chay: gui SIGTERM roi di tiep;
+            # tien trinh duoc thu don (reap) o cleanup() cuoi kich ban.
+            if proc.poll() is None:
+                self._signal_group(proc, signal.SIGTERM)
+            self.pending.append(proc)
+            return "EXECUTED"
 
         return self._terminate(proc, wait=self.stop_wait.get(kind, 5))
 
-    def _terminate(self, proc, wait=5):
-        if proc.poll() is not None:
-            return "EXECUTED"
-
+    @staticmethod
+    def _signal_group(proc, sig):
+        """Gui tin hieu cho CA nhom tien trinh (start_new_session -> pgid = pid),
+        ke ca khi tien trinh cha da thoat ma con (hping3) van con."""
         try:
-            # Kill ca nhom tien trinh (vd python -> hping3).
-            os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+            os.killpg(proc.pid, sig)
+        except ProcessLookupError:
+            pass
         except Exception:
-            proc.terminate()
+            try:
+                proc.send_signal(sig)
+            except Exception:
+                pass
 
+    def _terminate(self, proc, wait=5):
+        # Luon gui cho ca nhom: tien trinh cha co the da thoat nhung con van chay.
+        self._signal_group(proc, signal.SIGTERM)
         try:
             proc.wait(timeout=wait)
         except subprocess.TimeoutExpired:
-            try:
-                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
-            except Exception:
-                proc.kill()
-            proc.wait()
-
+            pass
+        self._signal_group(proc, signal.SIGKILL)
+        try:
+            proc.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            pass
         return "EXECUTED"
 
     def _run_sync(self, argv):
@@ -434,6 +444,9 @@ class LiveExecutor:
         for key, proc in list(self.procs.items()):
             self._terminate(proc)
             self.procs.pop(key, None)
+        for proc in self.pending:
+            self._terminate(proc)
+        self.pending = []
 
 
 def run_scenario(dry_run=True, events_file=DEFAULT_EVENTS_FILE,

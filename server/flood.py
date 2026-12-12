@@ -83,9 +83,13 @@ def run_flood(target, level, duration, size=None, events_csv=None):
     try:
         time.sleep(duration)
     finally:
+        # Dang don dep: bo qua SIGTERM/SIGINT tiep theo, neu khong SystemExit
+        # moi se cat ngang finally (mat flood_end, sot hping3).
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
         proc.terminate()
         try:
-            proc.wait(timeout=3)
+            proc.wait(timeout=1)
         except subprocess.TimeoutExpired:
             proc.kill()
             proc.wait()
