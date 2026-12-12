@@ -551,6 +551,8 @@ class LoadBalancer(app_manager.RyuApp):
         self.metrics['new_connection_count'] += 1
 
         # Install forward and reverse flows
+        self._remember_vip_session(ip_pkt.src, tcp_pkt.src_port, server)
+
         forward_actions = self.install_connection_flows(
             datapath,
             client,
@@ -703,6 +705,71 @@ class LoadBalancer(app_manager.RyuApp):
     # 13. PACKET IN HANDLER
     # ==================================================
 
+    # ==================================================
+    # REVERSE NAT CHO GOI DAU TIEN CUA PHIEN VIP
+    # ==================================================
+    # Do 12/12 (tcpdump): SYN-ACK DAU TIEN cua moi phien toi client voi IP
+    # that cua server (khong doi ve VIP) -> client gui RST, cho 1 s roi gui lai
+    # SYN -> moi phien cham ~1 s. Flow chieu ve da duoc gui (ca BarrierRequest),
+    # nhung megaflow cu trong datapath OVS chua kip cap nhat nen goi dau van bi
+    # day len Controller qua table-miss va di ra theo L2 (khong NAT).
+    # Cach sua: Controller tu NAT cac goi chieu ve con lot len PacketIn cua
+    # mot phien VIP vua tao (trong VIP_SESSION_TTL giay).
+
+    VIP_SESSION_TTL = 10.0
+
+    def _remember_vip_session(self, client_ip, client_port, server):
+        sessions = getattr(self, '_vip_sessions', None)
+        if sessions is None:
+            sessions = self._vip_sessions = {}
+        now = time.time()
+        sessions[(client_ip, client_port)] = (server['ip'], now)
+        if len(sessions) > 2000:
+            for key in [k for k, v in sessions.items()
+                        if now - v[1] > self.VIP_SESSION_TTL]:
+                del sessions[key]
+
+    def _reverse_nat_first_packets(self, msg, in_port, pkt, ip_pkt):
+        """True neu goi la chieu ve cua phien VIP vua tao va da duoc NAT + gui di."""
+        sessions = getattr(self, '_vip_sessions', None)
+        if not sessions or ip_pkt.proto != 6:
+            return False
+
+        tcp_pkt = pkt.get_protocol(tcp.tcp)
+        if tcp_pkt is None or tcp_pkt.src_port != self.SERVICE_PORT:
+            return False
+
+        entry = sessions.get((ip_pkt.dst, tcp_pkt.dst_port))
+        if entry is None or entry[0] != ip_pkt.src:
+            return False
+        if time.time() - entry[1] > self.VIP_SESSION_TTL:
+            return False
+
+        client = self.CLIENTS.get(ip_pkt.dst)
+        if client is None:
+            return False
+
+        datapath = msg.datapath
+        parser = datapath.ofproto_parser
+        ofproto = datapath.ofproto
+        actions = [
+            parser.OFPActionSetField(eth_src=self.VIP_MAC),
+            parser.OFPActionSetField(ipv4_src=self.VIP),
+            parser.OFPActionOutput(client['port'])
+        ]
+        datapath.send_msg(parser.OFPPacketOut(
+            datapath=datapath,
+            buffer_id=ofproto.OFP_NO_BUFFER,
+            in_port=in_port,
+            actions=actions,
+            data=msg.data
+        ))
+        self.logger.info(
+            '[REVERSE NAT] %s:%s -> %s:%s (goi chieu ve lot len Controller)',
+            ip_pkt.src, tcp_pkt.src_port, ip_pkt.dst, tcp_pkt.dst_port
+        )
+        return True
+
     @set_ev_cls(
         ofp_event.EventOFPPacketIn,
         MAIN_DISPATCHER
@@ -752,6 +819,11 @@ class LoadBalancer(app_manager.RyuApp):
         # --------------------------------------------------
 
         ip_pkt = pkt.get_protocol(ipv4.ipv4)
+
+        # Goi chieu ve cua phien VIP vua tao lot len Controller -> NAT ve VIP
+        if ip_pkt is not None and self._reverse_nat_first_packets(
+                msg, in_port, pkt, ip_pkt):
+            return
 
         if ip_pkt and ip_pkt.dst == self.VIP:
             self.metrics['vip_packet_in_count'] += 1
