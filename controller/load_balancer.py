@@ -703,6 +703,13 @@ class LoadBalancer(app_manager.RyuApp):
             cookie
         )
 
+        # Barrier: bat switch xu ly xong FlowMod (nhat la flow CHIEU VE) truoc
+        # khi day goi SYN dau tien. Thieu barrier, SYN-ACK dau tien co the toi
+        # switch truoc khi flow chieu ve duoc cai -> roi xuong table-miss, di ra
+        # voi IP that cua server (khong doi ve VIP) -> client bo, gui lai SYN
+        # sau 1 s (RTO) -> MOI phien cham ~1 s (do 12/12 bang tcpdump).
+        datapath.send_msg(parser.OFPBarrierRequest(datapath))
+
         # Forward first SYN packet
         packet_out = parser.OFPPacketOut(
             datapath=datapath,
