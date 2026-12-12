@@ -175,41 +175,103 @@ def count_state_changes(telemetry):
     return changes
 
 
+EPISODE_GAP_S = 2.0
+
+
+def flood_steps(floods):
+    """[(target, start, end, level)] tung buoc flood (flood_start -> flood_end)."""
+    out = []
+    for target in floods["target"].unique():
+        f = floods[floods["target"] == target].sort_values("ts")
+        cur = None
+        for _, row in f.iterrows():
+            if row["event_type"] == "flood_start":
+                cur = (row["ts"], str(row.get("level", "")))
+            elif row["event_type"] in ("flood_end", "flood_stop") and cur is not None:
+                out.append((target, cur[0], row["ts"], cur[1]))
+                cur = None
+        if cur is not None:
+            out.append((target, cur[0], float("inf"), cur[1]))
+    return sorted(out, key=lambda x: x[1])
+
+
+def flood_episodes(floods):
+    """
+    Gop cac buoc flood LIEN TIEP tren cung server (cach nhau < EPISODE_GAP_S,
+    vd M5 low -> medium -> high) thanh mot dot: [(target, start, end, levels)].
+    """
+    episodes = []
+    for target, start, end, level in flood_steps(floods):
+        last = next((e for e in reversed(episodes) if e[0] == target), None)
+        if last is not None and start - last[2] < EPISODE_GAP_S:
+            idx = episodes.index(last)
+            episodes[idx] = (target, last[1], end, last[3] + [level])
+        else:
+            episodes.append((target, start, end, [level]))
+    return episodes
+
+
+def state_before(tel, ts):
+    prev = tel[tel["ts"] < ts]
+    return prev["state"].iloc[-1] if len(prev) else "healthy"
+
+
 def detection_recovery(telemetry, floods):
     """
-    Ghep flood events voi telemetry de tinh thoi gian phat hien / phuc hoi.
-
-    Voi moi flood_start cua mot backend:
-      detection = lan dau backend -> DOWN_STATES sau flood_start, tru di flood_start.
-    Voi flood_end tuong ung:
-      recovery  = lan dau backend -> healthy sau flood_end, tru di flood_end.
+    Moi DOT flood (gop cac buoc lien tiep) tren mot backend:
+      detection = lan dau backend -> degraded/unhealthy ke tu dau dot
+                  (None neu backend da bat thuong tu truoc khi dot bat dau)
+      recovery  = lan dau backend -> healthy ke tu cuoi dot
     """
     rows = []
-
-    for target in sorted(floods["target"].unique()):
-        f = floods[floods["target"] == target].sort_values("ts")
-
-        starts = f[f["event_type"] == "flood_start"]["ts"].tolist()
-        ends = f[f["event_type"] == "flood_end"]["ts"].tolist()
-
+    for target, start, end, levels in flood_episodes(floods):
         tel = telemetry[telemetry["backend"] == target].sort_values("ts")
+        before = state_before(tel, start)
 
-        for i, start in enumerate(starts):
+        detection = None
+        if before == "healthy":
             down = tel[(tel["ts"] >= start) & (tel["state"].isin(DOWN_STATES))]
             detection = (down["ts"].iloc[0] - start) if len(down) else None
 
-            recovery = None
-            if i < len(ends):
-                end = ends[i]
-                up = tel[(tel["ts"] >= end) & (tel["state"] == "healthy")]
-                recovery = (up["ts"].iloc[0] - end) if len(up) else None
+        recovery = None
+        if end != float("inf"):
+            up = tel[(tel["ts"] >= end) & (tel["state"] == "healthy")]
+            recovery = (up["ts"].iloc[0] - end) if len(up) else None
 
-            rows.append({
-                "backend": target,
-                "detection_s": detection,
-                "recovery_s": recovery
-            })
+        rows.append({"backend": target, "levels": "->".join(levels),
+                     "state_before": before,
+                     "detection_s": detection, "recovery_s": recovery})
+    return rows
 
+
+def step_breakdown(df, telemetry, floods):
+    """
+    Tung buoc flood (huu ich cho M5/M6): trang thai dau buoc, lan dau bat thuong
+    trong buoc, va ti le phien moi vao server bi flood trong buoc.
+    """
+    ip_of = backend_ip_map()
+    start_ts = pd.to_datetime(df["timestamp"], errors="coerce", utc=True)
+    epoch = (start_ts - pd.Timestamp("1970-01-01", tz="UTC")).dt.total_seconds()
+    sid = df["server_id"].astype(str).map(lambda x: ip_of.get(x, x))
+
+    rows = []
+    for target, start, end, level in flood_steps(floods):
+        in_step = (epoch >= start) & (epoch < end) & (~df["server_id"].astype(str).isin(["unknown", "nan", ""]))
+        total = int(in_step.sum())
+        hit = int((in_step & (sid == target)).sum())
+
+        first_down = None
+        before = None
+        if telemetry is not None:
+            tel = telemetry[telemetry["backend"] == target].sort_values("ts")
+            before = state_before(tel, start)
+            down = tel[(tel["ts"] >= start) & (tel["ts"] < end) & (tel["state"].isin(DOWN_STATES))]
+            if len(down):
+                first_down = down["ts"].iloc[0] - start
+
+        rows.append({"target": target, "level": level, "duration_s": end - start,
+                     "state_before": before, "first_down_s": first_down,
+                     "hit": hit, "total": total})
     return rows
 
 
@@ -428,12 +490,16 @@ def analyze(df, duration_seconds=None, telemetry=None, floods=None):
                 print("Khong ghep duoc flood event voi telemetry.")
             else:
                 for r in rows:
-                    det = ("{:.3f} s".format(r["detection_s"])
-                           if r["detection_s"] is not None else "khong phat hien")
+                    if r["detection_s"] is not None:
+                        det = "{:.3f} s".format(r["detection_s"])
+                    elif r["state_before"] != "healthy":
+                        det = "khong tinh (da {} truoc flood)".format(r["state_before"])
+                    else:
+                        det = "khong phat hien"
                     rec = ("{:.3f} s".format(r["recovery_s"])
                            if r["recovery_s"] is not None else "chua phuc hoi")
-                    print("  backend {}: detection={}, recovery={}".format(
-                        r["backend"], det, rec
+                    print("  backend {} [{}]: detection={}, recovery={}".format(
+                        r["backend"], r["levels"], det, rec
                     ))
 
                 dets = [r["detection_s"] for r in rows if r["detection_s"] is not None]
@@ -443,6 +509,23 @@ def analyze(df, duration_seconds=None, telemetry=None, floods=None):
                     print("Detection time trung binh: {:.3f} s".format(sum(dets) / len(dets)))
                 if recs:
                     print("Recovery time trung binh: {:.3f} s".format(sum(recs) / len(recs)))
+                print("(Detection tinh tu dau DOT flood; cac buoc lien tiep nhu M5 duoc gop thanh 1 dot.)")
+
+    # Tung buoc flood
+    if floods is not None:
+        print_section("Per flood step")
+        steps = step_breakdown(df, telemetry, floods)
+        print("{:<10} {:<7} {:>6} {:>10} {:>14} {:>16}".format(
+            "target", "level", "dur_s", "state_dau", "bat_thuong_sau", "phien_vao_target"))
+        for r in steps:
+            if r["state_before"] in DOWN_STATES:
+                fd = "(tu truoc)"
+            else:
+                fd = "-" if r["first_down_s"] is None else "{:.1f} s".format(r["first_down_s"])
+            share = "-" if r["total"] == 0 else "{}/{} ({:.1f}%)".format(
+                r["hit"], r["total"], r["hit"] / r["total"] * 100)
+            print("{:<10} {:<7} {:>6.1f} {:>10} {:>14} {:>16}".format(
+                r["target"], r["level"], r["duration_s"], r["state_before"] or "-", fd, share))
 
     # Phien moi vao server dang bi flood
     print_section("New sessions to flooded server")

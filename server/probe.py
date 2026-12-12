@@ -122,7 +122,10 @@ class ServerProbe:
         if not self.history:
             return 0.0
 
-        return 100 * (1 - sum(self.history) / len(self.history))
+        # Tinh bang so nguyen: 2/10 mat = dung 20.0 (truoc day 100*(1-8/10)
+        # = 19.999... < 20 -> bi xep healthy, sai bang muc 2 "healthy: Loss duoi 20%").
+        lost = len(self.history) - sum(self.history)
+        return 100.0 * lost / len(self.history)
 
     def state(self):
         # unhealthy: 3 probe mat lien tiep hoac Loss >= 80%.
