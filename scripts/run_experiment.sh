@@ -378,6 +378,18 @@ echo "[6/6] Creating summary and backup..."
 END_TIME=$(date +%s)
 DURATION=$((END_TIME - START_TIME))
 
+# Luot keo dai bat thuong (VM/may chu bi sleep, treo giua chung) -> khong hop le:
+# moc thoi gian wall-clock bi nhay, detection/recovery sai.
+if [ "$MODE" = "live" ]; then
+    MAX_DURATION="$($PY -c 'import sys,yaml
+tl = yaml.safe_load(open(sys.argv[1]))["scenario"]
+cfg = yaml.safe_load(open("config/config.yaml")).get("scenario_exec", {})
+print(int(float(tl.get("duration_seconds", 0)) + float(cfg.get("warmup_seconds", 12)) + 150))' "$TIMELINE" 2>/dev/null || echo 0)"
+    if [ "$MAX_DURATION" -gt 0 ] && [ "$DURATION" -gt "$MAX_DURATION" ]; then
+        fail "Luot keo dai ${DURATION}s > ${MAX_DURATION}s (VM bi sleep/treo?) - chay lai"
+    fi
+fi
+
 write_status() {
 cat > "$RUN_DIR/status.txt" <<EOF
 RUN_ID=$RUN_ID
