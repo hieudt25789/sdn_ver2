@@ -179,6 +179,20 @@ def find_file(name):
     return None
 
 
+def _reset_priority():
+    """
+    run_experiment.sh chay runner voi 'nice -n -10' de runner (chi ngu va bam
+    gio) duoc CPU kip luc khi VM ban (flood + thu lon) -> su kien dung gio.
+    Tien trinh con (load generator, flood.py, hping3) dua ve muc 0 nhu binh thuong.
+    """
+    try:
+        current = os.nice(0)
+        if current < 0:
+            os.nice(-current)
+    except Exception:
+        pass
+
+
 def host_pid(host):
     """PID tien trinh bash cua host Mininet (mininet:<host>), None neu khong co."""
     result = subprocess.run(
@@ -352,7 +366,8 @@ class LiveExecutor:
                 stdout=out,
                 stderr=subprocess.STDOUT if log_path else subprocess.DEVNULL,
                 cwd=action.get("cwd"),
-                start_new_session=True        # nhom tien trinh rieng de kill ca cay
+                start_new_session=True,       # nhom tien trinh rieng de kill ca cay
+                preexec_fn=_reset_priority    # tien trinh con chay o muc uu tien thuong
             )
         except Exception as exc:
             return "FAILED: {}".format(exc)

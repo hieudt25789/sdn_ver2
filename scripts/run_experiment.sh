@@ -198,7 +198,9 @@ if [ "$STATUS" != "FAIL" ]; then
         echo "Warm-up ${WARMUP}s (cho Controller nhan server)..."
         sleep "$WARMUP"
 
-        if $PY scenario/runner.py --live \
+        # Uu tien cao cho runner (chi bam gio): VM ban khong lam tre su kien.
+        # Cac tien trinh con duoc runner dua ve muc uu tien 0.
+        if nice -n -10 $PY scenario/runner.py --live \
                 --timeline "$TIMELINE" \
                 --run-dir "$RUN_DIR" \
                 --run-id "$RUN_ID" \
