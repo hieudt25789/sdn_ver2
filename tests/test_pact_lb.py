@@ -235,10 +235,12 @@ class TestPACTLoadBalancer(unittest.TestCase):
 
         self.assertEqual(_trend_percent(item), 0.0)
 
-    def test_11_failed_probe_triggers_weighted_lc(self):
-        """Probe lỗi kích hoạt Weighted LC fallback."""
+    def test_11_lost_probe_packet_keeps_pact(self):
+        """Mat 1 goi probe (Loss) khong kich hoat fallback; server loss cao bi phat."""
         metrics = make_metrics(
-            probe_ok={IP3: False, IP4: True, IP5: True}
+            probe_ok={IP3: False, IP4: True, IP5: True},
+            losses={IP3: 50, IP4: 0, IP5: 0},
+            states={IP3: DEGRADED, IP4: HEALTHY, IP5: HEALTHY},
         )
         selected = select_backend(
             metrics,
@@ -247,7 +249,7 @@ class TestPACTLoadBalancer(unittest.TestCase):
             now=100,
         )
 
-        self.assertEqual(selected, IP3)
+        self.assertNotEqual(selected, IP3)
 
     def test_12_degraded_server_remains_selectable(self):
         """Degraded vẫn nằm trong danh sách có thể được chọn."""
@@ -266,6 +268,25 @@ class TestPACTLoadBalancer(unittest.TestCase):
         )
 
         self.assertEqual(selected, IP3)
+
+
+    def test_12b_k2_flooded_heavy_server_avoided(self):
+        """K2 (W=3:2:1): h3 bi flood (RTT cao, Loss 70%, mat probe) khong duoc chon du W lon."""
+        metrics = make_metrics(
+            rtts={IP3: 30, IP4: 1, IP5: 1},
+            losses={IP3: 70, IP4: 0, IP5: 0},
+            states={IP3: DEGRADED, IP4: HEALTHY, IP5: HEALTHY},
+            probe_ok={IP3: False, IP4: True, IP5: True},
+        )
+        for cursor in range(6):
+            selected = select_backend(
+                metrics,
+                {IP3: 0, IP4: 3, IP5: 2},
+                {IP3: 3, IP4: 2, IP5: 1},
+                now=100,
+                tie_cursor=cursor,
+            )
+            self.assertNotEqual(selected, IP3)
 
 
 class TestPACTLoadBalancerDetails(unittest.TestCase):
@@ -308,10 +329,12 @@ class TestPACTLoadBalancerDetails(unittest.TestCase):
         self.assertEqual(result["scores"], {})
         self.assertEqual(result["eligible"], [IP3, IP4, IP5])
 
-    def test_15_details_failed_probe_weighted_lc_fallback(self):
-        """Probe lỗi phải fallback Weighted LC."""
+    def test_15_details_lost_probe_packet_stays_pact(self):
+        """Mat goi probe nhung metrics con moi -> van la PACT, co Score."""
         metrics = make_metrics(
-            probe_ok={IP3: False, IP4: True, IP5: True}
+            probe_ok={IP3: False, IP4: True, IP5: True},
+            losses={IP3: 30, IP4: 0, IP5: 0},
+            states={IP3: DEGRADED, IP4: HEALTHY, IP5: HEALTHY},
         )
 
         result = select_backend_with_details(
@@ -321,9 +344,9 @@ class TestPACTLoadBalancerDetails(unittest.TestCase):
             now=100,
         )
 
-        self.assertEqual(result["method"], "Weighted LC")
-        self.assertEqual(result["selected"], IP3)
-        self.assertEqual(result["scores"], {})
+        self.assertEqual(result["method"], "PACT")
+        self.assertNotEqual(result["selected"], IP3)
+        self.assertEqual(set(result["scores"]), {IP3, IP4, IP5})
 
     def test_16_details_all_unhealthy(self):
         """Tất cả backend unhealthy thì không chọn server nào."""

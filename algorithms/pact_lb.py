@@ -108,9 +108,11 @@ def _is_fresh(server_metrics: Mapping[str, Any], now: float) -> bool:
     if age < 0 or age > STALE_AFTER_SECONDS:
         return False
 
-    if server_metrics.get("probe_ok", True) is False:
-        return False
-
+    # Mot goi probe bi mat (probe_ok=False) KHONG phai "probe loi": do la
+    # tin hieu Loss, da phan anh trong loss_pct/state. Neu coi la loi thi
+    # server dang bi flood lam ca he thong roi ve Weighted LC, ma Weighted LC
+    # bo qua RTT/Loss -> van dua phien vao server bi flood (do 12/12, M5).
+    # Probe that su hong (thread chet, khong cap nhat) -> ts cu -> fallback o tren.
     return True
 
 
