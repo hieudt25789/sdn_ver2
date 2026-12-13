@@ -37,9 +37,19 @@ PING_RE = re.compile(r"(\d+) packets transmitted, (\d+) received")
 RTT_RE = re.compile(r"= [\d.]+/([\d.]+)/([\d.]+)/")
 
 
+FLOOD_PY = str(PROJECT_DIR / "server" / "flood.py")
+
+
 def parse_config(text):
+    """
+    baseline | uN:S | flood:S  -> goi hping3 truc tiep
+    bwN:S                      -> goi server/flood.py (dat bang thong h2 = N Mbit/s
+                                  roi hping3 --flood), giong het luc chay kich ban
+    """
     if text == "baseline":
         return None
+    if text.startswith("bw"):
+        return ["__flood_py__", text]
     mode, size = text.split(":")
     argv = ["hping3", "--icmp", "-d", size]
     if mode == "flood":
@@ -85,12 +95,21 @@ def cpu_summary(proc):
 def run_one(cfg, target_ip, args):
     flood_argv = parse_config(cfg)
     flood = None
+    env = None
+    if flood_argv and flood_argv[0] == "__flood_py__":
+        import os
+        env = dict(os.environ, FLOOD_LEVELS="cal=" + flood_argv[1],
+                   FLOOD_EVENTS_CSV="/tmp/calibrate_flood_events.csv")
+        flood_argv = [sys.executable, FLOOD_PY, target_ip, "cal", str(args.seconds + 5)]
+        target_arg = []
+    else:
+        target_arg = [target_ip]
     if flood_argv:
-        cmd = mnexec(args.flood_host, flood_argv + [target_ip])
+        cmd = mnexec(args.flood_host, flood_argv + target_arg)
         if cmd is None:
             sys.exit("Khong tim thay host Mininet {}".format(args.flood_host))
         flood = subprocess.Popen(cmd, stdout=subprocess.DEVNULL,
-                                 stderr=subprocess.DEVNULL, start_new_session=True)
+                                 stderr=subprocess.DEVNULL, start_new_session=True, env=env)
         time.sleep(2)  # cho flood on dinh
 
     count = int(args.seconds / 0.2)
@@ -102,9 +121,9 @@ def run_one(cfg, target_ip, args):
     out = subprocess.run(ping_cmd, capture_output=True, text=True).stdout
 
     if flood:
-        flood.terminate()
+        flood.terminate()          # flood.py tu tra bang thong h2 ve 100 Mbit/s
         try:
-            flood.wait(timeout=3)
+            flood.wait(timeout=5)
         except subprocess.TimeoutExpired:
             flood.kill()
     cpu_avg, cpu_peak = cpu_summary(cpu)
@@ -120,8 +139,8 @@ def main():
     p.add_argument("--probe-host", default="h1")
     p.add_argument("--seconds", type=float, default=20)
     p.add_argument("--configs", nargs="+",
-                   default=["baseline", "u500:1400", "u370:1400", "u300:1400",
-                            "u200:1400", "u100:1400", "flood:1400"])
+                   default=["baseline", "bw27:1400", "bw40:1400", "bw50:1400",
+                            "bw70:1400", "bw95:1400"])
     args = p.parse_args()
 
     target_ip = HOST_IP.get(args.target, args.target)
