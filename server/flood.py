@@ -20,9 +20,9 @@ import signal
 #   high   bw95  (~3,2x h3) : Loss ~68%  -> degraded/unhealthy
 # Ghi de khi hieu chinh: FLOOD_LEVELS="low=bw27:1400,medium=bw50:1400,high=bw95:1400"
 LEVELS = {
-    'low': ('bw27', 1400),
-    'medium': ('bw50', 1400),
-    'high': ('bw95', 1400),
+    'low': ('bw27', 1400),      # do 13/12: RTT x15, Loss 0%
+    'medium': ('bw38', 1400),   # do 13/12 (co tai thu): Loss 52%
+    'high': ('bw95', 1400),     # do 13/12: Loss 73%
 }
 
 
