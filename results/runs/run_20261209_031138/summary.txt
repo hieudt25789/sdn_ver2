@@ -1,0 +1,6 @@
+PACT-LB EXPERIMENT SUMMARY
+
+Run ID: run_20261209_031138
+Mode: dry
+Status: PASS_DRY_RUN
+Events: checked against timeline.yaml

@@ -1,0 +1,43 @@
+run_id,mode,algo,scenario,status,reason,start,duration_s
+run_20261212_084611_PACT_basic_flood_test,dry,PACT,basic_flood_test,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T08:46:11,121
+run_20261212_190223_PACT_M1,dry,PACT,M1,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T19:02:23,120
+run_20261212_190423_PACT_M2,dry,PACT,M2,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T19:04:23,120
+run_20261212_190623_PACT_M3,dry,PACT,M3,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T19:06:23,121
+run_20261212_190824_PACT_M4,dry,PACT,M4,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T19:08:24,150
+run_20261212_191054_PACT_M5,dry,PACT,M5,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T19:10:54,120
+run_20261212_191254_PACT_M6,dry,PACT,M6,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T19:12:54,150
+run_20261212_191524_PACT_M7,dry,PACT,M7,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T19:15:24,150
+run_20261212_191755_PACT_M8,dry,PACT,M8,PASS_DRY_RUN,"Timeline simulation and validation completed",2026-12-12T19:17:55,130
+run_20261212_193030_PACT_M4,live,PACT,M4,PASS,"Live experiment completed",2026-12-12T19:30:30,165
+run_20261212_194945_PACT_M1,live,PACT,M1,PASS,"Live experiment completed",2026-12-12T19:49:45,137
+run_20261212_195202_PACT_M2,live,PACT,M2,PASS,"Live experiment completed",2026-12-12T19:52:02,140
+run_20261212_195423_PACT_M3,live,PACT,M3,PASS,"Live experiment completed",2026-12-12T19:54:23,136
+run_20261212_195639_PACT_M4,live,PACT,M4,PASS,"Live experiment completed",2026-12-12T19:56:39,167
+run_20261212_195926_PACT_M5,live,PACT,M5,PASS,"Live experiment completed",2026-12-12T19:59:26,136
+run_20261212_200142_PACT_M6,live,PACT,M6,PASS,"Live experiment completed",2026-12-12T20:01:42,167
+run_20261212_200429_PACT_M7,live,PACT,M7,PASS,"Live experiment completed",2026-12-12T20:04:29,172
+run_20261212_200721_PACT_M8,live,PACT,M8,PASS,"Live experiment completed",2026-12-12T20:07:21,147
+run_20261212_201333_RR_M1,live,RR,M1,PASS,"Live experiment completed",2026-12-12T20:13:33,136
+run_20261212_201550_RR_M2,live,RR,M2,PASS,"Live experiment completed",2026-12-12T20:15:50,138
+run_20261212_201808_RR_M3,live,RR,M3,PASS,"Live experiment completed",2026-12-12T20:18:08,137
+run_20261212_202025_RR_M4,live,RR,M4,PASS,"Live experiment completed",2026-12-12T20:20:25,168
+run_20261212_202313_RR_M5,live,RR,M5,PASS,"Live experiment completed",2026-12-12T20:23:13,137
+run_20261212_202530_RR_M6,live,RR,M6,PASS,"Live experiment completed",2026-12-12T20:25:30,166
+run_20261212_202816_RR_M7,live,RR,M7,PASS,"Live experiment completed",2026-12-12T20:28:16,171
+run_20261212_203107_RR_M8,live,RR,M8,PASS,"Live experiment completed",2026-12-12T20:31:07,147
+run_20261212_204410_LC_M1,live,LC,M1,PASS,"Live experiment completed",2026-12-12T20:44:10,136
+run_20261212_204626_LC_M2,live,LC,M2,PASS,"Live experiment completed",2026-12-12T20:46:26,141
+run_20261212_204847_LC_M3,live,LC,M3,PASS,"Live experiment completed",2026-12-12T20:48:47,137
+run_20261212_205104_LC_M4,live,LC,M4,PASS,"Live experiment completed",2026-12-12T20:51:04,166
+run_20261212_205350_LC_M5,live,LC,M5,PASS,"Live experiment completed",2026-12-12T20:53:50,137
+run_20261212_205607_LC_M6,live,LC,M6,PASS,"Live experiment completed",2026-12-12T20:56:07,166
+run_20261212_205854_LC_M7,live,LC,M7,PASS,"Live experiment completed",2026-12-12T20:58:54,173
+run_20261212_210147_LC_M8,live,LC,M8,PASS,"Live experiment completed",2026-12-12T21:01:47,147
+run_20261212_214854_WRR_M1,live,WRR,M1,PASS,"Live experiment completed",2026-12-12T21:48:54,138
+run_20261212_215112_WRR_M2,live,WRR,M2,PASS,"Live experiment completed",2026-12-12T21:51:12,143
+run_20261212_215335_WRR_M3,live,WRR,M3,PASS,"Live experiment completed",2026-12-12T21:53:35,136
+run_20261212_215552_WRR_M4,live,WRR,M4,PASS,"Live experiment completed",2026-12-12T21:55:52,166
+run_20261212_215838_WRR_M5,live,WRR,M5,PASS,"Live experiment completed",2026-12-12T21:58:38,137
+run_20261212_220055_WRR_M6,live,WRR,M6,PASS,"Live experiment completed",2026-12-12T22:00:55,166
+run_20261212_220341_WRR_M7,live,WRR,M7,PASS,"Live experiment completed",2026-12-12T22:03:41,173
+run_20261212_220634_WRR_M8,live,WRR,M8,PASS,"Live experiment completed",2026-12-12T22:06:34,147

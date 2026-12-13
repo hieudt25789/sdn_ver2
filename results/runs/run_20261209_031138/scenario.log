@@ -1,0 +1,12 @@
+Scenario: basic_flood_test
+Duration: 120
+Mode: DRY-RUN
+Events file: /home/sdn/sdn_ver2/results/runs/run_20261209_031138/events.csv
+[SIMULATED] planned=0s actual=0.000s deviation=+0.000s | start_load | vip
+[SIMULATED] planned=30s actual=30.028s deviation=+0.028s | flood_start | h3
+[SIMULATED] planned=60s actual=60.028s deviation=+0.028s | server_stop | h4
+[SIMULATED] planned=80s actual=80.020s deviation=+0.020s | server_start | h4
+[SIMULATED] planned=90s actual=90.008s deviation=+0.008s | flood_stop | h3
+[SIMULATED] planned=120s actual=120.028s deviation=+0.028s | stop_load | vip
+Scenario completed.
+Events saved to: /home/sdn/sdn_ver2/results/runs/run_20261209_031138/events.csv

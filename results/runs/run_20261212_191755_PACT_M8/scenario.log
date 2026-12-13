@@ -1,0 +1,10 @@
+Scenario: M8
+Duration: 130
+Mode: DRY-RUN
+Events file: /home/sdn/sdn_ver2/results/runs/run_20261212_191755_PACT_M8/events.csv
+[SIMULATED] planned=0s actual=0.000s deviation=+0.000s | start_load | vip | SIMULATED
+[SIMULATED] planned=60s actual=60.023s deviation=+0.023s | server_stop | h4 | SIMULATED
+[SIMULATED] planned=100s actual=100.021s deviation=+0.021s | server_start | h4 | SIMULATED
+[SIMULATED] planned=130s actual=130.013s deviation=+0.013s | stop_load | vip | SIMULATED
+Scenario completed.
+Events saved to: /home/sdn/sdn_ver2/results/runs/run_20261212_191755_PACT_M8/events.csv

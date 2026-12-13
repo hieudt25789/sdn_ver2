@@ -1,0 +1,12 @@
+Scenario: M6
+Duration: 150
+Mode: DRY-RUN
+Events file: /home/sdn/sdn_ver2/results/runs/run_20261212_191254_PACT_M6/events.csv
+[SIMULATED] planned=0s actual=0.000s deviation=+0.000s | start_load | vip | SIMULATED
+[SIMULATED] planned=30s actual=30.030s deviation=+0.030s | flood_start | h3 | SIMULATED
+[SIMULATED] planned=70s actual=70.030s deviation=+0.030s | flood_stop | h3 | SIMULATED
+[SIMULATED] planned=70s actual=70.030s deviation=+0.030s | flood_start | h4 | SIMULATED
+[SIMULATED] planned=110s actual=110.040s deviation=+0.040s | flood_stop | h4 | SIMULATED
+[SIMULATED] planned=150s actual=150.025s deviation=+0.025s | stop_load | vip | SIMULATED
+Scenario completed.
+Events saved to: /home/sdn/sdn_ver2/results/runs/run_20261212_191254_PACT_M6/events.csv

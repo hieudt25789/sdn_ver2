@@ -1,0 +1,5 @@
+timestamp,planned_time_s,actual_time_s,event_type,target,details,status
+2026-12-13T03:08:24.219940+00:00,0,0.0,start_load,vip,Tai thuong,SIMULATED
+2026-12-13T03:08:54.250162+00:00,30,30.03,flood_start,h3,Flood h3 medium,SIMULATED
+2026-12-13T03:09:54.233408+00:00,90,90.013,flood_stop,h3,Ngung flood h3,SIMULATED
+2026-12-13T03:10:54.231633+00:00,150,150.012,stop_load,vip,Dung tai,SIMULATED

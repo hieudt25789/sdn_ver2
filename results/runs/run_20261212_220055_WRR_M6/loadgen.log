@@ -1,0 +1,21 @@
+========== PACT-LB MAIL GENERATOR ==========
+Total emails: 759 | small: 759 | attachment: 0
+Seed: 42 | Rate profile: [(0.0, 5.0)]
+Plan hash: 7cb4780c117a2c0f4e836ed8ca83035ee768fbe78b1741097b6f41500b88515b
+  ID=1 t=0.00s type=small size=13425
+  ID=2 t=0.00s type=small size=19504
+  ID=3 t=0.00s type=small size=16085
+  ID=4 t=0.00s type=small size=14190
+  ID=5 t=0.00s type=small size=4307
+
+Target: 10.0.0.100:25 | clients=10 | algo=WRR | scenario=M6 | run_id=run_20261212_220055_WRR_M6
+Flood windows (s): [(30.0, 70.0), (70.0, 110.0)]
+
+========== SMTP RESULT ==========
+Planned: 759 | Submitted: 759 | Stopped early: False
+delivered: 726
+rejected: 0
+refused: 0
+timeout: 33
+Elapsed: 149.83 s | Throughput: 5.07 mail/s
+CSV: /home/sdn/sdn_ver2/results/runs/run_20261212_220055_WRR_M6/results.csv

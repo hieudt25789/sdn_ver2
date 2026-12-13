@@ -1,0 +1,8 @@
+Scenario: M3
+Duration: 120
+Mode: LIVE
+Events file: /home/sdn/sdn_ver2/results/runs/run_20261212_201808_RR_M3/events.csv
+[EXECUTED] planned=0s actual=0.000s deviation=+0.000s | start_load | vip | EXECUTED
+[EXECUTED] planned=120s actual=120.097s deviation=+0.097s | stop_load | vip | EXECUTED
+Scenario completed.
+Events saved to: /home/sdn/sdn_ver2/results/runs/run_20261212_201808_RR_M3/events.csv

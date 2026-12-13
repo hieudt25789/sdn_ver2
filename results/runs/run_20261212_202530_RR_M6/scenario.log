@@ -1,0 +1,12 @@
+Scenario: M6
+Duration: 150
+Mode: LIVE
+Events file: /home/sdn/sdn_ver2/results/runs/run_20261212_202530_RR_M6/events.csv
+[EXECUTED] planned=0s actual=0.000s deviation=+0.000s | start_load | vip | EXECUTED
+[EXECUTED] planned=30s actual=30.013s deviation=+0.013s | flood_start | h3 | EXECUTED
+[EXECUTED] planned=70s actual=70.038s deviation=+0.038s | flood_stop | h3 | EXECUTED
+[EXECUTED] planned=70s actual=70.039s deviation=+0.039s | flood_start | h4 | EXECUTED
+[EXECUTED] planned=110s actual=110.037s deviation=+0.037s | flood_stop | h4 | EXECUTED
+[EXECUTED] planned=150s actual=150.038s deviation=+0.038s | stop_load | vip | EXECUTED
+Scenario completed.
+Events saved to: /home/sdn/sdn_ver2/results/runs/run_20261212_202530_RR_M6/events.csv

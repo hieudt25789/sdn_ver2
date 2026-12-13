@@ -1,0 +1,78 @@
+{
+  "run_id": "run_20261212_084611_PACT_basic_flood_test",
+  "mode": "dry",
+  "algo": "PACT",
+  "scenario": {
+    "name": "basic_flood_test",
+    "duration_seconds": 120
+  },
+  "timeline_file": "/home/sdn/sdn_ver2/scenario/timeline.yaml",
+  "events": [
+    {
+      "time": 0,
+      "type": "start_load",
+      "target": "vip",
+      "details": "Start mail load generator"
+    },
+    {
+      "time": 30,
+      "type": "flood_start",
+      "target": "h3",
+      "details": "Start controlled flood against backend h3"
+    },
+    {
+      "time": 60,
+      "type": "server_stop",
+      "target": "h4",
+      "details": "Stop backend h4"
+    },
+    {
+      "time": 80,
+      "type": "server_start",
+      "target": "h4",
+      "details": "Restart backend h4"
+    },
+    {
+      "time": 90,
+      "type": "flood_stop",
+      "target": "h3",
+      "details": "Stop flood against backend h3"
+    },
+    {
+      "time": 120,
+      "type": "stop_load",
+      "target": "vip",
+      "details": "Stop mail load generator"
+    }
+  ],
+  "start_epoch": 1797093971.757157,
+  "load_generator": {
+    "clients": 10,
+    "rate_per_second": 5,
+    "burst_size": 10,
+    "total_requests": 100,
+    "random_seed": 42,
+    "timeout_seconds": 10,
+    "message": {
+      "small": {
+        "percentage": 80,
+        "min_size_bytes": 2048,
+        "max_size_bytes": 20480
+      },
+      "attachment": {
+        "percentage": 20,
+        "min_size_bytes": 524288,
+        "max_size_bytes": 5242880
+      }
+    }
+  },
+  "scenario_exec": {
+    "load_host": "h1",
+    "flood_host": "h2",
+    "flood_level": "medium",
+    "warmup_seconds": 12
+  },
+  "git_branch": "integration",
+  "git_commit": "9a454b5bd9cea480d84f1fef321740df85ee036f",
+  "git_dirty": true
+}

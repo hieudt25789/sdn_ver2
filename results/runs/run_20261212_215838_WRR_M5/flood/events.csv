@@ -1,0 +1,7 @@
+ts,event_type,target,level
+1797141546.93954,flood_start,10.0.0.3,low
+1797141576.958738,flood_start,10.0.0.3,medium
+1797141576.9912398,flood_end,10.0.0.3,low
+1797141606.9308717,flood_end,10.0.0.3,medium
+1797141606.9376075,flood_start,10.0.0.3,high
+1797141636.987272,flood_end,10.0.0.3,high

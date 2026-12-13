@@ -1,0 +1,79 @@
+{
+  "run_id": "run_20261212_210147_LC_M8",
+  "mode": "live",
+  "algo": "LC",
+  "topology": {
+    "MODE": "EQUAL",
+    "QUEUE_SIZE": "50"
+  },
+  "flood_levels": {
+    "low": "u100:1400",
+    "medium": "flood:700",
+    "high": "flood:1400"
+  },
+  "scenario": {
+    "name": "M8",
+    "duration_seconds": 130,
+    "load": {
+      "rate": 5,
+      "attachment_pct": 0
+    }
+  },
+  "timeline_file": "/home/sdn/sdn_ver2/scenario/timelines/M8.yaml",
+  "events": [
+    {
+      "time": 0,
+      "type": "start_load",
+      "target": "vip",
+      "details": "Tai thuong"
+    },
+    {
+      "time": 60,
+      "type": "server_stop",
+      "target": "h4",
+      "details": "Tat SMTP h4"
+    },
+    {
+      "time": 100,
+      "type": "server_start",
+      "target": "h4",
+      "details": "Bat lai SMTP h4"
+    },
+    {
+      "time": 130,
+      "type": "stop_load",
+      "target": "vip",
+      "details": "Dung tai"
+    }
+  ],
+  "start_epoch": 1797138107.6338027,
+  "load_generator": {
+    "clients": 10,
+    "rate_per_second": 5,
+    "burst_size": 10,
+    "total_requests": 100,
+    "random_seed": 42,
+    "timeout_seconds": 10,
+    "message": {
+      "small": {
+        "percentage": 80,
+        "min_size_bytes": 2048,
+        "max_size_bytes": 20480
+      },
+      "attachment": {
+        "percentage": 20,
+        "min_size_bytes": 524288,
+        "max_size_bytes": 5242880
+      }
+    }
+  },
+  "scenario_exec": {
+    "load_host": "h1",
+    "flood_host": "h2",
+    "flood_level": "medium",
+    "warmup_seconds": 12
+  },
+  "git_branch": "integrate",
+  "git_commit": "43b9bc17c867ed6922d0910955aeb4a491bd09aa",
+  "git_dirty": true
+}

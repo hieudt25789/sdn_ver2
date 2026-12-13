@@ -1,0 +1,10 @@
+Scenario: M7
+Duration: 150
+Mode: LIVE
+Events file: /home/sdn/sdn_ver2/results/runs/run_20261212_205854_LC_M7/events.csv
+[EXECUTED] planned=0s actual=0.000s deviation=+0.000s | start_load | vip | EXECUTED
+[EXECUTED] planned=30s actual=30.028s deviation=+0.028s | flood_start | h3 | EXECUTED
+[EXECUTED] planned=90s actual=90.060s deviation=+0.060s | flood_stop | h3 | EXECUTED
+[EXECUTED] planned=150s actual=150.060s deviation=+0.060s | stop_load | vip | EXECUTED
+Scenario completed.
+Events saved to: /home/sdn/sdn_ver2/results/runs/run_20261212_205854_LC_M7/events.csv

@@ -1,0 +1,5 @@
+timestamp,planned_time_s,actual_time_s,event_type,target,details,status
+2026-12-13T04:07:35.213437+00:00,0,0.0,start_load,vip,Tai thuong,EXECUTED
+2026-12-13T04:08:35.731323+00:00,60,60.01,server_stop,h4,Tat SMTP h4,EXECUTED
+2026-12-13T04:09:16.311429+00:00,100,100.038,server_start,h4,Bat lai SMTP h4,EXECUTED
+2026-12-13T04:09:45.221544+00:00,130,130.019,stop_load,vip,Dung tai,EXECUTED

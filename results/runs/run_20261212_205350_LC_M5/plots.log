@@ -1,0 +1,12 @@
+Created: /home/sdn/sdn_ver2/results/runs/run_20261212_205350_LC_M5/plots/backend_distribution.png
+Created: /home/sdn/sdn_ver2/results/runs/run_20261212_205350_LC_M5/plots/backend_phase_distribution.png
+Created: /home/sdn/sdn_ver2/results/runs/run_20261212_205350_LC_M5/plots/phase_distribution.png
+Flood event markers added from events CSV.
+Created: /home/sdn/sdn_ver2/results/runs/run_20261212_205350_LC_M5/plots/response_time.png
+Note: verify that request timestamps overlap the flood event timestamps.
+
+Plots generated successfully.
+/home/sdn/sdn_ver2/results/runs/run_20261212_205350_LC_M5/plots/backend_distribution.png
+/home/sdn/sdn_ver2/results/runs/run_20261212_205350_LC_M5/plots/backend_phase_distribution.png
+/home/sdn/sdn_ver2/results/runs/run_20261212_205350_LC_M5/plots/phase_distribution.png
+/home/sdn/sdn_ver2/results/runs/run_20261212_205350_LC_M5/plots/response_time.png

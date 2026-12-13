@@ -1,0 +1,70 @@
+
+========== PACT-LB STATISTICS ==========
+Total requests: 759
+Delivered: 758
+Failed: 1
+Success rate: 99.87%
+Failure rate: 0.13%
+
+--- Failure rate by type ---
+delivered: 758 (99.87%)
+rejected: 0 (0.00%)
+refused: 0 (0.00%)
+timeout: 1 (0.13%)
+
+--- Response time ---
+Valid samples: 759
+Average: 26.790 ms
+P95: 18.653 ms
+P99: 37.416 ms
+
+--- Session metrics ---
+Experiment session duration: 149.801 seconds
+(tu request dau den request cuoi, cot timestamp cua results.csv)
+
+--- Throughput ---
+Duration (timestamp CSV): 149.801 seconds
+Throughput: 5.067 requests/second
+
+--- Requests by backend ---
+server_id
+h4         351
+h5         312
+h3          95
+unknown      1
+Known backend requests: 758
+
+--- Requests by phase ---
+phase
+after     300
+during    300
+before    159
+
+--- Backend x phase distribution ---
+phase      after  before  during
+server_id                       
+h3            42      53       0
+h4           127      64     160
+h5           131      42     139
+unknown        0       0       1
+
+--- Jain fairness index ---
+Jain index: 0.8343
+Range: 0 to 1; closer to 1 means more balanced.
+
+--- Detection and recovery metrics ---
+State changes per backend:
+  10.0.0.3: 7 lan doi trang thai
+  backend 10.0.0.3 [medium]: detection=2.832 s, recovery=8.850 s
+Detection time trung binh: 2.832 s
+Recovery time trung binh: 8.850 s
+(Detection tinh tu dau DOT flood; cac buoc lien tiep nhu M5 duoc gop thanh 1 dot.)
+
+--- Per flood step ---
+target     level    dur_s  state_dau bat_thuong_sau phien_vao_target
+10.0.0.3   medium    60.0    healthy          2.8 s     0/300 (0.0%)
+
+--- New sessions to flooded server ---
+0 / 300 phien bat dau trong luc flood vao server bi flood: 0.00%
+
+========== END OF STATISTICS ==========

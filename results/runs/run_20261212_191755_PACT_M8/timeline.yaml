@@ -1,0 +1,10 @@
+# M8 - Tat server h4 luc 60 s, bat lai luc 100 s (failover).
+scenario:
+  name: M8
+  duration_seconds: 130
+  load: {rate: 5, attachment_pct: 0}
+events:
+  - {time: 0,   type: start_load,   target: vip, details: "Tai thuong"}
+  - {time: 60,  type: server_stop,  target: h4,  details: "Tat SMTP h4"}
+  - {time: 100, type: server_start, target: h4,  details: "Bat lai SMTP h4"}
+  - {time: 130, type: stop_load,    target: vip, details: "Dung tai"}

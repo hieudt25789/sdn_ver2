@@ -1,0 +1,3 @@
+timestamp,planned_time_s,actual_time_s,event_type,target,details,status
+2026-12-13T03:54:36.319290+00:00,0,0.0,start_load,vip,"Tai thuong, x5 tai 30-60 s",EXECUTED
+2026-12-13T03:56:36.401918+00:00,120,120.093,stop_load,vip,Dung tai,EXECUTED

@@ -1,0 +1,8 @@
+Scenario: M2
+Duration: 120
+Mode: DRY-RUN
+Events file: /home/sdn/sdn_ver2/results/runs/run_20261212_190423_PACT_M2/events.csv
+[SIMULATED] planned=0s actual=0.000s deviation=+0.000s | start_load | vip | SIMULATED
+[SIMULATED] planned=120s actual=120.080s deviation=+0.080s | stop_load | vip | SIMULATED
+Scenario completed.
+Events saved to: /home/sdn/sdn_ver2/results/runs/run_20261212_190423_PACT_M2/events.csv

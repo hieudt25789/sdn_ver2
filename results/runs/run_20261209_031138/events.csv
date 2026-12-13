@@ -1,0 +1,7 @@
+timestamp,planned_time_s,actual_time_s,event_type,target,details,status
+2026-12-09T11:11:38.880253+00:00,0,0.0,start_load,vip,Start mail load generator,SIMULATED
+2026-12-09T11:12:08.907689+00:00,30,30.028,flood_start,h3,Start controlled flood against backend h3,SIMULATED
+2026-12-09T11:12:38.907773+00:00,60,60.028,server_stop,h4,Stop backend h4,SIMULATED
+2026-12-09T11:12:58.899865+00:00,80,80.02,server_start,h4,Restart backend h4,SIMULATED
+2026-12-09T11:13:08.887807+00:00,90,90.008,flood_stop,h3,Stop flood against backend h3,SIMULATED
+2026-12-09T11:13:38.908043+00:00,120,120.028,stop_load,vip,Stop mail load generator,SIMULATED

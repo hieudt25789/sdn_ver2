@@ -1,0 +1,9 @@
+timestamp,planned_time_s,actual_time_s,event_type,target,details,status
+2026-12-13T03:59:39.499746+00:00,0,0.0,start_load,vip,Tai thuong,EXECUTED
+2026-12-13T03:59:54.519231+00:00,15,15.013,flood_start,h3,Bac low,EXECUTED
+2026-12-13T04:00:24.518354+00:00,45,45.03,flood_stop,h3,Het bac low,EXECUTED
+2026-12-13T04:00:24.529864+00:00,45,45.03,flood_start,h3,Bac medium,EXECUTED
+2026-12-13T04:00:54.512616+00:00,75,75.024,flood_stop,h3,Het bac medium,EXECUTED
+2026-12-13T04:00:54.524562+00:00,75,75.025,flood_start,h3,Bac high,EXECUTED
+2026-12-13T04:01:24.518139+00:00,105,105.03,flood_stop,h3,Het bac high,EXECUTED
+2026-12-13T04:01:39.503676+00:00,120,120.015,stop_load,vip,Dung tai,EXECUTED

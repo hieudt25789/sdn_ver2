@@ -1,0 +1,7 @@
+timestamp,planned_time_s,actual_time_s,event_type,target,details,status
+2026-12-13T04:56:20.739172+00:00,0,0.0,start_load,vip,Tai thuong,EXECUTED
+2026-12-13T04:56:50.768148+00:00,30,30.027,flood_start,h3,Flood h3,EXECUTED
+2026-12-13T04:57:30.764902+00:00,70,70.039,flood_stop,h3,Ngung flood h3,EXECUTED
+2026-12-13T04:57:30.777775+00:00,70,70.039,flood_start,h4,Flood h4,EXECUTED
+2026-12-13T04:58:10.764398+00:00,110,110.038,flood_stop,h4,Ngung flood h4,EXECUTED
+2026-12-13T04:58:50.755054+00:00,150,150.029,stop_load,vip,Dung tai,EXECUTED

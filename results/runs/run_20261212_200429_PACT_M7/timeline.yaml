@@ -1,0 +1,10 @@
+# M7 - Truong hop xau nhat: M2 (thu lon 20%) ket hop M4 (flood h3 medium).
+scenario:
+  name: M7
+  duration_seconds: 150
+  load: {rate: 5, attachment_pct: 20}
+events:
+  - {time: 0,   type: start_load,  target: vip, details: "Tai hon hop 80/20"}
+  - {time: 30,  type: flood_start, target: h3, level: medium, details: "Flood h3 medium"}
+  - {time: 90,  type: flood_stop,  target: h3, details: "Ngung flood h3"}
+  - {time: 150, type: stop_load,   target: vip, details: "Dung tai"}

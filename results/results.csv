@@ -1,0 +1,9 @@
+timestamp,algo,scenario,run_id,request_id,server_id,status,rt_ms,smtp_stage,msg_size_bytes,phase
+2026-12-09T09:00:00+00:00,PACT,flood,run1,1,10.0.0.3,delivered,12,send_message,1000,before
+2026-12-09T09:00:01+00:00,PACT,flood,run1,2,10.0.0.4,delivered,13,send_message,1000,before
+2026-12-09T09:00:02+00:00,PACT,flood,run1,3,10.0.0.3,delivered,14,send_message,1000,during
+2026-12-09T09:00:03+00:00,PACT,flood,run1,4,10.0.0.3,timeout,100,connect_or_send,1000,during
+2026-12-09T09:00:04+00:00,PACT,flood,run1,5,10.0.0.3,timeout,100,connect_or_send,1000,during
+2026-12-09T09:00:05+00:00,PACT,flood,run1,6,10.0.0.4,delivered,15,send_message,1000,during
+2026-12-09T09:00:06+00:00,PACT,flood,run1,7,10.0.0.3,delivered,16,send_message,1000,after
+2026-12-09T09:00:07+00:00,PACT,flood,run1,8,10.0.0.4,delivered,17,send_message,1000,after

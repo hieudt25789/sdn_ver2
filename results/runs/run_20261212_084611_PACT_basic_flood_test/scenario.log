@@ -1,0 +1,12 @@
+Scenario: basic_flood_test
+Duration: 120
+Mode: DRY-RUN
+Events file: /home/sdn/sdn_ver2/results/runs/run_20261212_084611_PACT_basic_flood_test/events.csv
+[SIMULATED] planned=0s actual=0.000s deviation=+0.000s | start_load | vip | SIMULATED
+[SIMULATED] planned=30s actual=30.025s deviation=+0.025s | flood_start | h3 | SIMULATED
+[SIMULATED] planned=60s actual=60.018s deviation=+0.018s | server_stop | h4 | SIMULATED
+[SIMULATED] planned=80s actual=80.020s deviation=+0.020s | server_start | h4 | SIMULATED
+[SIMULATED] planned=90s actual=90.010s deviation=+0.010s | flood_stop | h3 | SIMULATED
+[SIMULATED] planned=120s actual=120.030s deviation=+0.030s | stop_load | vip | SIMULATED
+Scenario completed.
+Events saved to: /home/sdn/sdn_ver2/results/runs/run_20261212_084611_PACT_basic_flood_test/events.csv

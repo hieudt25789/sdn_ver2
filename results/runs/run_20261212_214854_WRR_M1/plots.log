@@ -1,0 +1,11 @@
+Created: /home/sdn/sdn_ver2/results/runs/run_20261212_214854_WRR_M1/plots/backend_distribution.png
+Created: /home/sdn/sdn_ver2/results/runs/run_20261212_214854_WRR_M1/plots/backend_phase_distribution.png
+Created: /home/sdn/sdn_ver2/results/runs/run_20261212_214854_WRR_M1/plots/phase_distribution.png
+Created: /home/sdn/sdn_ver2/results/runs/run_20261212_214854_WRR_M1/plots/response_time.png
+Note: verify that request timestamps overlap the flood event timestamps.
+
+Plots generated successfully.
+/home/sdn/sdn_ver2/results/runs/run_20261212_214854_WRR_M1/plots/backend_distribution.png
+/home/sdn/sdn_ver2/results/runs/run_20261212_214854_WRR_M1/plots/backend_phase_distribution.png
+/home/sdn/sdn_ver2/results/runs/run_20261212_214854_WRR_M1/plots/phase_distribution.png
+/home/sdn/sdn_ver2/results/runs/run_20261212_214854_WRR_M1/plots/response_time.png

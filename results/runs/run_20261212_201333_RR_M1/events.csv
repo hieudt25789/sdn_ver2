@@ -1,0 +1,3 @@
+timestamp,planned_time_s,actual_time_s,event_type,target,details,status
+2026-12-13T04:13:46.772663+00:00,0,0.0,start_load,vip,Tai on dinh,EXECUTED
+2026-12-13T04:15:46.856666+00:00,120,120.097,stop_load,vip,Dung tai,EXECUTED

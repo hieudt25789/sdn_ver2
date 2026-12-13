@@ -1,0 +1,8 @@
+# M2 - 80% thu nho + 20% thu dinh kem 0.5-5 MB. Hop le khi co thu lon gui xong.
+scenario:
+  name: M2
+  duration_seconds: 120
+  load: {rate: 5, attachment_pct: 20}
+events:
+  - {time: 0,   type: start_load, target: vip, details: "Tai hon hop 80/20"}
+  - {time: 120, type: stop_load,  target: vip, details: "Dung tai"}

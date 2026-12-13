@@ -1,0 +1,1635 @@
+loading app controller/load_balancer_wrr.py
+loading app ryu.controller.ofp_handler
+instantiating app controller/load_balancer_wrr.py of LoadBalancer
+SDN Load Balancer initialized
+VIP: 10.0.0.100
+WRR schedule: ['Server 1', 'Server 1', 'Server 1', 'Server 2', 'Server 2', 'Server 3']
+instantiating app ryu.controller.ofp_handler of OFPHandler
+[SWITCH CONNECTED] DPID=1
+[LOAD BALANCER READY] VIP=10.0.0.100
+[METRICS] PacketIn=39 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms
+[PROXY ARP] 10.0.0.1 is at 00:00:00:00:00:01
+[PROXY ARP] 10.0.0.1 is at 00:00:00:00:00:01
+[PROXY ARP] 10.0.0.1 is at 00:00:00:00:00:01
+[METRICS] PacketIn=59 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms
+[METRICS] PacketIn=72 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms
+[METRICS] PacketIn=88 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms
+[PROXY ARP] 10.0.0.1 is at 00:00:00:00:00:01
+[METRICS] PacketIn=107 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms
+[PROXY ARP] 10.0.0.1 is at 00:00:00:00:00:01
+[PROXY ARP] 10.0.0.1 is at 00:00:00:00:00:01
+[METRICS] PacketIn=118 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms
+[METRICS] PacketIn=131 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms
+[METRICS] PacketIn=163 | VIP_PacketIn=0 | FlowMod=1 | NewConnections=0 | FlowInstallCount=0 | FlowInstallAvg=0.000 ms | FlowInstallMax=0.000 ms
+[PROXY ARP] 10.0.0.1 is at 00:00:00:00:00:01
+[HEALTH CHECK] Server 1 (10.0.0.3) RECOVERED
+[HEALTH CHECK] Server 2 (10.0.0.4) RECOVERED
+[HEALTH CHECK] Server 3 (10.0.0.5) RECOVERED
+[PROXY ARP] 10.0.0.100 is at 02:00:00:00:00:64
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40248 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40262 -> 10.0.0.100:25 via 10.0.0.3
+[REVERSE NAT] 10.0.0.3:25 -> 10.0.0.1:40248 (goi chieu ve lot len Controller)
+[REVERSE NAT] 10.0.0.3:25 -> 10.0.0.1:40262 (goi chieu ve lot len Controller)
+[REVERSE NAT] 10.0.0.3:25 -> 10.0.0.1:40248 (goi chieu ve lot len Controller)
+[REVERSE NAT] 10.0.0.3:25 -> 10.0.0.1:40262 (goi chieu ve lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40264 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40264 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40276 -> 10.0.0.100:25 via 10.0.0.4
+[REVERSE NAT] 10.0.0.4:25 -> 10.0.0.1:40276 (goi chieu ve lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40290 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:40290 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:40306 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40316 -> 10.0.0.100:25 via 10.0.0.3
+[REVERSE NAT] 10.0.0.5:25 -> 10.0.0.1:40306 (goi chieu ve lot len Controller)
+[FORWARD NAT] 10.0.0.1:40316 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40324 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40328 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40340 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40354 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:40354 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:40368 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:40368 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40384 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40384 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40390 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40404 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40420 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40428 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:40440 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40448 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40454 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40454 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40464 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40464 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40478 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:40478 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40488 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:40488 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:40498 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:40498 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40500 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40500 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40502 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40502 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40508 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40508 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40514 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:40514 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40524 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:40538 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:40538 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[METRICS] PacketIn=266 | VIP_PacketIn=30 | FlowMod=61 | NewConnections=30 | FlowInstallCount=30 | FlowInstallAvg=0.430 ms | FlowInstallMax=0.747 ms
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40548 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40548 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40550 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40550 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40560 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40560 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40574 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:40574 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40582 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:40582 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:40596 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:40596 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40600 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40612 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40612 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40626 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40626 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40638 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:40646 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:40646 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:40656 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:40656 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40668 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40670 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40670 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:40674 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:40674 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47278 -> 10.0.0.100:25 via 10.0.0.4
+[REVERSE NAT] 10.0.0.4:25 -> 10.0.0.1:47278 (goi chieu ve lot len Controller)
+[REVERSE NAT] 10.0.0.4:25 -> 10.0.0.1:47278 (goi chieu ve lot len Controller)
+[REVERSE NAT] 10.0.0.4:25 -> 10.0.0.1:47278 (goi chieu ve lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47284 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47284 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47294 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:47294 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47310 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47318 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47330 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47330 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47334 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47334 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47338 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47338 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47350 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47362 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47364 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47372 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47372 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47388 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47388 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47400 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47400 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47410 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47422 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47432 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47432 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47448 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47462 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47472 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47472 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47474 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47482 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47488 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47488 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47490 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47500 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47514 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47514 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47518 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:47518 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47520 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47520 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47528 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47540 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47544 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47550 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47550 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47552 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47568 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47568 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47580 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47580 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[METRICS] PacketIn=396 | VIP_PacketIn=80 | FlowMod=161 | NewConnections=80 | FlowInstallCount=80 | FlowInstallAvg=0.429 ms | FlowInstallMax=0.747 ms
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47584 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47596 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47600 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47612 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:47612 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47614 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47622 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47632 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47648 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47648 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47660 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47668 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47676 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47690 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47694 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47704 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47714 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43792 -> 10.0.0.100:25 via 10.0.0.5
+[REVERSE NAT] 10.0.0.5:25 -> 10.0.0.1:43792 (goi chieu ve lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43808 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43808 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43812 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43812 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43818 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43818 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43830 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43830 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43838 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43838 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43852 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43862 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43862 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43876 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43876 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43882 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43896 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43898 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43898 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43912 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:43912 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43926 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43926 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43938 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43938 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43952 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43952 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43958 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43958 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43968 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43968 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43972 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:43972 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43984 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43984 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43996 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43996 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44008 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:44008 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44020 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:44020 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44028 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:44028 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:44032 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44036 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44040 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44048 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44056 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44062 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:44062 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:44066 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44076 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44088 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:44088 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44090 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44102 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:44102 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[METRICS] PacketIn=520 | VIP_PacketIn=130 | FlowMod=261 | NewConnections=130 | FlowInstallCount=130 | FlowInstallAvg=0.434 ms | FlowInstallMax=0.747 ms
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44116 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:44130 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44138 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44154 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:44154 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44168 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:44168 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44176 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:44176 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44182 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:44182 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:44196 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44210 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:44210 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44226 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:44226 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44234 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44238 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:44248 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:44248 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:44252 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:44252 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:44262 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:44262 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48356 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48356 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48370 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48370 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48376 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48376 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48380 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48380 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:48388 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:48388 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48392 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48392 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48406 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48406 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48414 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48414 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48418 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48424 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48424 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:48436 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:48436 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48452 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48452 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48454 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48454 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48466 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48466 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48474 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48474 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48478 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48478 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:48492 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:48492 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48508 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48508 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48518 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48518 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48522 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48522 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48528 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48528 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48544 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48544 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:48546 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:48546 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48548 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48548 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48550 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48550 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48566 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48566 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48568 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48578 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48578 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:48582 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48596 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48596 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48608 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48608 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48612 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48620 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48624 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:48630 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48644 -> 10.0.0.100:25 via 10.0.0.3
+[METRICS] PacketIn=658 | VIP_PacketIn=181 | FlowMod=363 | NewConnections=181 | FlowInstallCount=181 | FlowInstallAvg=0.431 ms | FlowInstallMax=0.747 ms
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48658 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48662 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48662 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48672 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48672 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48686 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48686 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:48702 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:48702 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48716 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48716 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48726 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48726 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48734 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48734 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48748 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48748 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:48750 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:48750 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:48762 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:48762 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48772 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48772 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48778 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:48778 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:48782 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45810 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45810 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45818 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45818 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:45828 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45830 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45830 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45838 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45854 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45854 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45866 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45866 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45878 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45878 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:45892 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:45892 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45896 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45896 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45912 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45912 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45918 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45918 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45928 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45928 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45930 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45930 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:45942 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45952 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45958 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45958 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45960 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45964 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45972 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45972 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:45976 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:45976 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45990 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45990 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45994 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45994 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45996 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45996 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46006 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:46006 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46018 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:46030 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46046 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:46046 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46062 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:46062 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46064 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46068 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46080 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:46080 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:46086 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:46086 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46098 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46108 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:46108 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[METRICS] PacketIn=793 | VIP_PacketIn=230 | FlowMod=461 | NewConnections=230 | FlowInstallCount=230 | FlowInstallAvg=0.433 ms | FlowInstallMax=0.747 ms
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46112 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46114 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:46114 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46124 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:46124 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:46130 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:46130 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46138 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:46138 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46144 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:46144 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46150 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46162 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:46162 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46166 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:46166 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:46170 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:46170 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46172 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46178 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:46178 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:46182 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46190 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:46190 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:46200 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:46200 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47040 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:47040 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47044 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47044 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47048 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47048 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47050 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47056 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47056 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47060 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47060 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47062 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47078 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47082 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47082 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47088 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47088 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47094 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47094 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47096 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47104 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47120 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47136 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47150 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47150 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47156 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47172 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47172 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47182 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:47182 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47196 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47196 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47212 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47212 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47216 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47226 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47234 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47234 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47246 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:47246 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47248 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47254 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47254 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47262 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47262 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47270 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47270 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47276 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47276 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47288 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:47288 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47296 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47296 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47298 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47298 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47306 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47306 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47316 -> 10.0.0.100:25 via 10.0.0.4
+[METRICS] PacketIn=927 | VIP_PacketIn=280 | FlowMod=561 | NewConnections=280 | FlowInstallCount=280 | FlowInstallAvg=0.434 ms | FlowInstallMax=0.747 ms
+[FORWARD NAT] 10.0.0.1:47316 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47332 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47332 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47340 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:47340 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47342 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47342 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47346 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47354 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:47354 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47356 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47356 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:47366 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:47366 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:47368 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47370 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47382 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:47394 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:50916 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:50916 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:50928 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:50928 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:50930 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:50942 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:50942 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:50950 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:50956 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:50970 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:50970 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:50972 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:50986 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:50986 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:50990 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:50990 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:50992 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:50992 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51004 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51004 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51008 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51016 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51032 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51048 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51060 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51072 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51072 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51074 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51074 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51084 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51098 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51100 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51100 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51114 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51114 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51126 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51126 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51136 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51136 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51142 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51152 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51166 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51174 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51174 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51184 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51184 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51194 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51194 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51202 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51202 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51216 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51222 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51232 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51232 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[METRICS] PacketIn=1048 | VIP_PacketIn=326 | FlowMod=653 | NewConnections=326 | FlowInstallCount=326 | FlowInstallAvg=0.433 ms | FlowInstallMax=0.747 ms
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51248 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51248 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51254 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51254 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51258 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51258 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51260 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51260 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51266 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51266 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51270 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51270 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51278 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51278 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51284 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51290 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51294 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51294 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51308 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51310 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51320 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51326 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51326 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51338 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:38534 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:38534 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38536 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38542 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38546 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38562 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:38562 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38578 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:38578 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:38590 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38606 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38612 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38612 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38624 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38624 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38630 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:38630 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38640 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:38644 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38654 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38654 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38662 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38664 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38680 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:38680 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38694 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:38694 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:38706 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38722 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38722 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38726 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38742 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38758 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38768 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:38774 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38786 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38786 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38800 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38800 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38806 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38814 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38826 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:38834 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38846 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38846 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38850 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38854 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38854 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38870 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38886 -> 10.0.0.100:25 via 10.0.0.4
+[METRICS] PacketIn=1170 | VIP_PacketIn=377 | FlowMod=755 | NewConnections=377 | FlowInstallCount=377 | FlowInstallAvg=0.437 ms | FlowInstallMax=1.522 ms
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:38896 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:38896 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38906 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38906 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38910 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38914 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38918 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38926 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:38926 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:38934 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:38934 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38946 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38946 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38948 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38948 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:38962 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:38962 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38972 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:38972 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:38986 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:39000 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:39000 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:39008 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:39008 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34414 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34414 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34424 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34424 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34436 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34436 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34442 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34442 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:34444 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34446 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34446 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34462 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34462 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34466 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34466 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34478 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34478 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34494 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34494 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:34506 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:34506 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34510 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34510 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34514 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34514 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34526 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34526 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34532 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34532 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34546 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:34552 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:34552 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34558 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34558 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34574 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34576 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34586 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34600 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:34606 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:34606 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34622 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34622 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34632 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34632 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34640 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34640 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34652 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34652 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34664 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34664 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:34680 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:34680 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34696 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34696 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34704 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34704 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34710 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34710 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34726 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34726 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34740 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34740 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:34748 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34758 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34758 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[METRICS] PacketIn=1309 | VIP_PacketIn=427 | FlowMod=855 | NewConnections=427 | FlowInstallCount=427 | FlowInstallAvg=0.434 ms | FlowInstallMax=1.522 ms
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34774 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34774 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34790 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34790 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34798 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34798 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34802 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34802 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:34810 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:34810 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34822 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34822 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34838 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34838 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34846 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34846 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34856 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34856 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:34872 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:34872 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:34876 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:34876 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34886 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34886 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34894 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34894 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:34906 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:34906 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56158 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56158 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56160 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:56176 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:56176 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56184 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56184 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56196 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56196 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56206 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56218 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56218 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56224 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56224 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:56226 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:56226 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56238 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56238 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56252 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56252 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56258 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56274 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56274 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56276 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56276 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:56290 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:56290 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56300 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56300 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56304 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56304 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56310 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56310 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56322 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56322 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56328 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56328 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:56340 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:56340 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56344 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56358 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56358 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56370 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56370 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56384 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56384 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56388 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56388 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:56394 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:56394 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56396 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56396 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56404 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56404 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56406 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56406 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56422 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56422 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56424 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:56430 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56434 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56440 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56454 -> 10.0.0.100:25 via 10.0.0.3
+[METRICS] PacketIn=1448 | VIP_PacketIn=477 | FlowMod=955 | NewConnections=477 | FlowInstallCount=477 | FlowInstallAvg=0.439 ms | FlowInstallMax=1.784 ms
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56460 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56464 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56464 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:56480 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:56480 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56486 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56486 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56490 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56490 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56500 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56500 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56514 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56514 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56520 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56520 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:56522 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:56522 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56530 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56530 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56542 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:56542 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:56554 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56568 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:56584 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:56584 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51230 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51230 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51246 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51246 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51250 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51250 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51264 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51264 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51276 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51286 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51286 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51296 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51296 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51312 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51318 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51330 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51330 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51340 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51340 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51346 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51346 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51352 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51352 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51354 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51354 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51368 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51368 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51376 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51390 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51398 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51398 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51412 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51412 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51422 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51422 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51438 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51438 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51448 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51448 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51452 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51452 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51464 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51464 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51476 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51476 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51488 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51488 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51494 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51494 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51504 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51504 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51510 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51510 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51524 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51524 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51530 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51530 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51538 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51538 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[METRICS] PacketIn=1581 | VIP_PacketIn=523 | FlowMod=1047 | NewConnections=523 | FlowInstallCount=523 | FlowInstallAvg=0.438 ms | FlowInstallMax=1.784 ms
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51550 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51550 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51556 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51556 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51572 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51572 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51586 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:51586 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51588 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51588 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51600 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51610 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51618 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51628 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:51636 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:51640 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:51640 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51652 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51652 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51668 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51668 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:51684 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:51684 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43148 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43148 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43162 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43176 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43178 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43194 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43194 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43206 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43206 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43208 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43208 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43220 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43220 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43232 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:43232 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43240 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43240 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43248 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43248 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43258 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43258 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43260 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43260 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43268 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43268 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43282 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:43282 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43294 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43306 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43306 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43318 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43328 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43336 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43352 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43358 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43358 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43366 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43366 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43370 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43370 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43372 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43372 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43378 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43378 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43392 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:43392 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43396 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43396 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43400 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43410 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43412 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43422 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43432 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:43432 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43440 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43448 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43460 -> 10.0.0.100:25 via 10.0.0.3
+[METRICS] PacketIn=1709 | VIP_PacketIn=573 | FlowMod=1147 | NewConnections=573 | FlowInstallCount=573 | FlowInstallAvg=0.437 ms | FlowInstallMax=1.784 ms
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43462 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43474 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43480 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43486 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43502 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43508 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43512 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43524 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:43526 -> 10.0.0.100:25 via 10.0.0.5
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43532 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43536 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:43546 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:43546 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43562 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:43572 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:43572 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:45142 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:45142 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45156 -> 10.0.0.100:25 via 10.0.0.3
+[FORWARD NAT] 10.0.0.1:45156 -> 10.0.0.3:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45160 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45170 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45176 -> 10.0.0.100:25 via 10.0.0.4
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45192 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45192 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:45198 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:45198 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45208 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45218 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45226 -> 10.0.0.100:25 via 10.0.0.3
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45238 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45238 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 2 (10.0.0.4), weight=2
+[NEW CONNECTION] 10.0.0.1:45240 -> 10.0.0.100:25 via 10.0.0.4
+[FORWARD NAT] 10.0.0.1:45240 -> 10.0.0.4:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 3 (10.0.0.5), weight=1
+[NEW CONNECTION] 10.0.0.1:45242 -> 10.0.0.100:25 via 10.0.0.5
+[FORWARD NAT] 10.0.0.1:45242 -> 10.0.0.5:25 flags=16 (goi chieu di lot len Controller)
+[WEIGHTED ROUND ROBIN] Selected Server 1 (10.0.0.3), weight=3
+[NEW CONNECTION] 10.0.0.1:45254 -> 10.0.0.100:25 via 10.0.0.3
