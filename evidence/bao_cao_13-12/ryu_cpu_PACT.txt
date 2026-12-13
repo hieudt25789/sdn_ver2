@@ -1,0 +1,2719 @@
+Linux 5.15.0-139-generic (Ubuntu) 	13/12/2569 	_x86_64_	(3 CPU)
+
+16:26:10      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:11        0     27019    1.00    2.00    0.00    0.00    3.00     0  ryu-manager
+
+16:26:10      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:11        0     27019   3367.00      0.00   58568   47268   0.58  ryu-manager
+
+16:26:11      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:12        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:26:11      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:12        0     27019   3363.00      0.00   58568   47268   0.58  ryu-manager
+
+16:26:12      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:13        0     27019    2.97    1.98    0.00    1.98    4.95     0  ryu-manager
+
+16:26:12      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:13        0     27019   7705.94      0.00   58568   47268   0.58  ryu-manager
+
+16:26:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:14        0     27019    0.00    2.00    0.00    1.00    2.00     0  ryu-manager
+
+16:26:13      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:14        0     27019   3419.00      0.00   58568   47268   0.58  ryu-manager
+
+16:26:14      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:15        0     27019    0.00    1.00    0.00    0.00    1.00     2  ryu-manager
+
+16:26:14      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:15        0     27019   3363.00      0.00   58568   47272   0.58  ryu-manager
+
+16:26:15      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:16        0     27019    1.00    1.00    0.00    0.00    2.00     0  ryu-manager
+
+16:26:15      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:16        0     27019   3388.00      0.00   58568   47272   0.58  ryu-manager
+
+16:26:16      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:17        0     27019    0.00    2.00    0.00    0.00    2.00     2  ryu-manager
+
+16:26:16      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:17        0     27019   3352.00      0.00   58568   47272   0.58  ryu-manager
+
+16:26:17      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:18        0     27019    1.00    2.00    0.00    2.00    3.00     1  ryu-manager
+
+16:26:17      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:18        0     27019   5399.00      0.00   58568   47272   0.58  ryu-manager
+
+16:26:18      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:19        0     27019    1.00    3.00    0.00    3.00    4.00     0  ryu-manager
+
+16:26:18      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:19        0     27019   5880.00      0.00   58568   47276   0.58  ryu-manager
+
+16:26:19      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:20        0     27019    1.00    2.00    0.00    3.00    3.00     2  ryu-manager
+
+16:26:19      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:20        0     27019   3322.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:20      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:21        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:26:20      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:21        0     27019   3370.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:21      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:22        0     27019    2.00    1.00    0.00    4.00    3.00     1  ryu-manager
+
+16:26:21      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:22        0     27019   3844.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:22      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:23        0     27019    1.00    1.00    0.00    0.00    2.00     1  ryu-manager
+
+16:26:22      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:23        0     27019   3334.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:23      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:24        0     27019    1.00    4.00    0.00    4.00    5.00     2  ryu-manager
+
+16:26:23      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:24        0     27019   7575.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:24      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:25        0     27019    0.99    1.98    0.00    1.98    2.97     2  ryu-manager
+
+16:26:24      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:25        0     27019   3878.22      0.00   58568   47280   0.58  ryu-manager
+
+16:26:25      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:26        0     27019    0.00    2.00    0.00    0.00    2.00     2  ryu-manager
+
+16:26:25      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:26        0     27019   3320.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:26      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:27        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:26:26      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:27        0     27019   3368.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:27      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:28        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:26:27      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:28        0     27019   3332.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:28      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:29        0     27019    0.99    0.99    0.00    0.99    1.98     1  ryu-manager
+
+16:26:28      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:29        0     27019   3809.90      0.00   58568   47280   0.58  ryu-manager
+
+16:26:29      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:30        0     27019    1.00    4.00    0.00    3.00    5.00     1  ryu-manager
+
+16:26:29      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:30        0     27019   8657.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:30      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:31        0     27019    1.00    1.00    0.00    0.00    2.00     0  ryu-manager
+
+16:26:30      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:31        0     27019   3426.00      0.00   58568   47280   0.58  ryu-manager
+
+16:26:31      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:32        0     27019    0.00    1.00    0.00    0.00    1.00     2  ryu-manager
+
+16:26:31      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:32        0     27019   3363.00      0.00   58568   47284   0.58  ryu-manager
+
+16:26:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:33        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:26:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:33        0     27019   3356.00      0.00   58568   47284   0.58  ryu-manager
+
+16:26:33      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:34        0     27019    1.00    2.00    0.00    0.00    3.00     2  ryu-manager
+
+16:26:33      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:34        0     27019   3359.00      0.00   58568   47284   0.58  ryu-manager
+
+16:26:34      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:35        0     27019    2.00    4.00    0.00    2.00    6.00     1  ryu-manager
+
+16:26:34      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:35        0     27019   8583.00      0.00   58568   47284   0.58  ryu-manager
+
+16:26:35      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:36        0     27019    0.00    2.00    0.00    0.00    2.00     0  ryu-manager
+
+16:26:35      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:36        0     27019   3399.00      0.00   58568   47284   0.58  ryu-manager
+
+16:26:36      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:37        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:26:36      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:37        0     27019   3776.00      0.00   58568   47284   0.58  ryu-manager
+
+16:26:37      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:38        0     27019    0.00    2.00    0.00    1.00    2.00     2  ryu-manager
+
+16:26:37      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:38        0     27019   3418.00      0.00   58568   47288   0.58  ryu-manager
+
+16:26:38      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:39        0     27019    1.00    1.00    0.00    0.00    2.00     0  ryu-manager
+
+16:26:38      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:39        0     27019   3886.00      0.00   58568   47288   0.58  ryu-manager
+
+16:26:39      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:40        0     27019    1.98    2.97    0.00    1.98    4.95     2  ryu-manager
+
+16:26:39      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:40        0     27019   7894.06      0.00   58568   47288   0.58  ryu-manager
+
+16:26:40      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:41        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:26:40      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:41        0     27019   3396.00      0.00   58568   47288   0.58  ryu-manager
+
+16:26:41      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:42        0     27019    1.00    2.00    0.00    0.00    3.00     0  ryu-manager
+
+16:26:41      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:42        0     27019   3352.00      0.00   58568   47288   0.58  ryu-manager
+
+16:26:42      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:43        0     27019    0.00    2.00    0.00    2.00    2.00     2  ryu-manager
+
+16:26:42      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:43        0     27019   3382.00      0.00   58568   47292   0.58  ryu-manager
+
+16:26:43      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:44        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:26:43      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:44        0     27019   3404.00      0.00   58568   47292   0.58  ryu-manager
+
+16:26:44      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:45        0     27019    0.00    3.92    0.00    0.98    3.92     0  ryu-manager
+
+16:26:44      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:45        0     27019   5722.55      0.00   58568   47292   0.58  ryu-manager
+
+16:26:45      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:46        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:26:45      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:46        0     27019   5414.00      0.00   58568   47292   0.58  ryu-manager
+
+16:26:46      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:47        0     27019    4.00    3.00    0.00    2.00    7.00     0  ryu-manager
+
+16:26:46      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:47        0     27019   6869.00      0.00   58568   47296   0.58  ryu-manager
+
+16:26:47      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:48        0     27019    3.00    0.00    0.00    0.00    3.00     2  ryu-manager
+
+16:26:47      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:48        0     27019   4009.00      0.00   58568   47296   0.58  ryu-manager
+
+16:26:48      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:49        0     27019    1.00    3.00    0.00    1.00    4.00     2  ryu-manager
+
+16:26:48      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:49        0     27019   3982.00      0.00   58568   47296   0.58  ryu-manager
+
+16:26:49      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:50        0     27019    1.98    1.98    0.00    0.00    3.96     0  ryu-manager
+
+16:26:49      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:50        0     27019   3963.37      0.00   58568   47304   0.58  ryu-manager
+
+16:26:50      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:51        0     27019    4.00    2.00    0.00    2.00    6.00     1  ryu-manager
+
+16:26:50      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:51        0     27019   9317.00      0.00   58568   47316   0.58  ryu-manager
+
+16:26:51      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:52        0     27019    2.00    3.00    0.00    1.00    5.00     2  ryu-manager
+
+16:26:51      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:52        0     27019   4058.00      0.00   58568   47316   0.58  ryu-manager
+
+16:26:52      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:53        0     27019    3.00    0.00    0.00    0.00    3.00     1  ryu-manager
+
+16:26:52      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:53        0     27019   4036.00      0.00   58568   47316   0.58  ryu-manager
+
+16:26:53      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:54        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:26:53      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:54        0     27019   4007.00      0.00   58568   47320   0.58  ryu-manager
+
+16:26:54      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:55        0     27019    0.99    2.97    0.00    0.99    3.96     2  ryu-manager
+
+16:26:54      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:55        0     27019   3971.29      0.00   58568   47324   0.58  ryu-manager
+
+16:26:55      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:56        0     27019    3.00    3.00    0.00    1.00    6.00     0  ryu-manager
+
+16:26:55      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:56        0     27019   8459.00      0.00   58568   47328   0.58  ryu-manager
+
+16:26:56      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:57        0     27019    2.00    1.00    0.00    1.00    3.00     2  ryu-manager
+
+16:26:56      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:57        0     27019   4050.00      0.00   58568   47336   0.58  ryu-manager
+
+16:26:57      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:58        0     27019    2.00    2.00    0.00    1.00    4.00     0  ryu-manager
+
+16:26:57      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:58        0     27019   4017.00      0.00   58568   47344   0.58  ryu-manager
+
+16:26:58      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:26:59        0     27019    2.00    1.00    0.00    1.00    3.00     2  ryu-manager
+
+16:26:58      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:26:59        0     27019   4004.00      0.00   58568   47344   0.58  ryu-manager
+
+16:26:59      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:00        0     27019    1.00    2.00    0.00    0.00    3.00     1  ryu-manager
+
+16:26:59      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:00        0     27019   4027.00      0.00   58568   47348   0.58  ryu-manager
+
+16:27:00      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:01        0     27019    3.00    4.00    0.00    3.00    7.00     2  ryu-manager
+
+16:27:00      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:01        0     27019   8606.00      0.00   58568   47356   0.58  ryu-manager
+
+16:27:01      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:02        0     27019    2.00    2.00    0.00    2.00    4.00     2  ryu-manager
+
+16:27:01      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:02        0     27019   4123.00      0.00   58568   47368   0.58  ryu-manager
+
+16:27:02      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:03        0     27019    3.00    1.00    0.00    1.00    4.00     1  ryu-manager
+
+16:27:02      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:03        0     27019   4055.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:03      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:04        0     27019    3.00    1.00    0.00    1.00    4.00     0  ryu-manager
+
+16:27:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:04        0     27019   4053.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:04      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:05        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:27:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:05        0     27019   4053.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:05      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:06        0     27019    2.97    4.95    0.00    2.97    7.92     1  ryu-manager
+
+16:27:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:06        0     27019   8587.13      0.00   58568   47436   0.58  ryu-manager
+
+16:27:06      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:07        0     27019    3.00    1.00    0.00    2.00    4.00     2  ryu-manager
+
+16:27:06      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:07        0     27019   4105.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:07      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:08        0     27019    3.00    1.00    0.00    1.00    4.00     2  ryu-manager
+
+16:27:07      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:08        0     27019   4112.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:08      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:09        0     27019    1.00    2.00    0.00    1.00    3.00     0  ryu-manager
+
+16:27:08      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:09        0     27019   4065.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:09      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:10        0     27019    2.00    3.00    0.00    1.00    5.00     2  ryu-manager
+
+16:27:09      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:10        0     27019   4034.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:10      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:11        0     27019    5.00    3.00    0.00    5.00    8.00     1  ryu-manager
+
+16:27:10      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:11        0     27019   9109.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:11      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:12        0     27019    2.00    2.00    0.00    2.00    4.00     1  ryu-manager
+
+16:27:11      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:12        0     27019   4356.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:12      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:13        0     27019    1.00    4.00    0.00    3.00    5.00     0  ryu-manager
+
+16:27:12      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:13        0     27019   4730.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:14        0     27019    2.00    2.00    0.00    2.00    4.00     2  ryu-manager
+
+16:27:13      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:14        0     27019   4101.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:14      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:15        0     27019    1.00    3.00    0.00    3.00    4.00     0  ryu-manager
+
+16:27:14      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:15        0     27019   4704.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:15      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:16        0     27019    2.00    3.00    0.00    1.00    5.00     1  ryu-manager
+
+16:27:15      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:16        0     27019   4285.00      0.00   58568   47436   0.58  ryu-manager
+
+16:27:16      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:17        0     27019    6.00    5.00    0.00    8.00   11.00     0  ryu-manager
+
+16:27:16      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:17        0     27019  10754.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:17      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:18        0     27019    1.98    1.98    0.00    1.98    3.96     2  ryu-manager
+
+16:27:17      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:18        0     27019   3987.13      0.00   58824   47464   0.58  ryu-manager
+
+16:27:18      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:19        0     27019    2.00    3.00    0.00    4.00    5.00     1  ryu-manager
+
+16:27:18      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:19        0     27019   4677.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:19      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:20        0     27019    2.00    4.00    0.00    2.00    6.00     0  ryu-manager
+
+16:27:19      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:20        0     27019   4065.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:20      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:21        0     27019    2.00    1.00    0.00    2.00    3.00     1  ryu-manager
+
+16:27:20      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:21        0     27019   4638.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:21      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:22        0     27019    2.00    4.00    0.00    6.00    6.00     2  ryu-manager
+
+16:27:21      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:22        0     27019   6743.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:22      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:23        0     27019    3.00    5.00    0.00    4.00    8.00     0  ryu-manager
+
+16:27:22      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:23        0     27019   9235.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:23      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:24        0     27019    3.00    2.00    0.00    1.00    5.00     0  ryu-manager
+
+16:27:23      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:24        0     27019   5255.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:24      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:25        0     27019    4.00    1.00    0.00    1.00    5.00     1  ryu-manager
+
+16:27:24      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:25        0     27019   4962.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:25      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:26        0     27019    4.00    0.00    0.00    1.00    4.00     0  ryu-manager
+
+16:27:25      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:26        0     27019   4750.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:26      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:27        0     27019    2.00    2.00    0.00    1.00    4.00     1  ryu-manager
+
+16:27:26      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:27        0     27019   4738.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:27      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:28        0     27019    3.00    2.00    0.00    2.00    5.00     0  ryu-manager
+
+16:27:27      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:28        0     27019   6871.00      0.00   58824   47464   0.58  ryu-manager
+
+16:27:28      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:29        0     27019    4.95    4.95    0.00    4.95    9.90     1  ryu-manager
+
+16:27:28      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:29        0     27019   8998.02      0.00   58824   47472   0.58  ryu-manager
+
+16:27:29      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:30        0     27019    3.00    1.00    0.00    2.00    4.00     0  ryu-manager
+
+16:27:29      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:30        0     27019   4834.00      0.00   58824   47472   0.58  ryu-manager
+
+16:27:30      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:31        0     27019    3.00    2.00    0.00    3.00    5.00     2  ryu-manager
+
+16:27:30      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:31        0     27019   5001.00      0.00   58824   47476   0.58  ryu-manager
+
+16:27:31      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:32        0     27019    2.00    2.00    0.00    1.00    4.00     2  ryu-manager
+
+16:27:31      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:32        0     27019   5027.00      0.00   58824   47476   0.58  ryu-manager
+
+16:27:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:33        0     27019    2.00    2.00    0.00    1.00    4.00     2  ryu-manager
+
+16:27:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:33        0     27019   5281.00      0.00   58824   47480   0.58  ryu-manager
+
+16:27:33      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:34        0     27019    3.00    2.00    0.00    1.00    5.00     0  ryu-manager
+
+16:27:33      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:34        0     27019   7881.00      0.00   58824   47492   0.58  ryu-manager
+
+16:27:34      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:35        0     27019    3.00    4.00    0.00    3.00    7.00     2  ryu-manager
+
+16:27:34      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:35        0     27019   8326.00      0.00   58824   47492   0.58  ryu-manager
+
+16:27:35      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:36        0     27019    1.00    3.00    0.00    1.00    4.00     1  ryu-manager
+
+16:27:35      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:36        0     27019   5336.00      0.00   58824   47492   0.58  ryu-manager
+
+16:27:36      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:37        0     27019    3.00    1.00    0.00    1.00    4.00     0  ryu-manager
+
+16:27:36      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:37        0     27019   5323.00      0.00   58824   47492   0.58  ryu-manager
+
+16:27:37      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:38        0     27019    2.97    0.99    0.00    1.98    3.96     1  ryu-manager
+
+16:27:37      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:38        0     27019   5299.01      0.00   58824   47496   0.58  ryu-manager
+
+16:27:38      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:39        0     27019    2.00    2.00    0.00    1.00    4.00     2  ryu-manager
+
+16:27:38      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:39        0     27019   4919.00      0.00   58824   47496   0.58  ryu-manager
+
+16:27:39      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:40        0     27019    3.00    4.00    0.00    3.00    7.00     1  ryu-manager
+
+16:27:39      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:40        0     27019   6917.00      0.00   58824   47504   0.58  ryu-manager
+
+16:27:40      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:41        0     27019    4.00    2.00    0.00    2.00    6.00     2  ryu-manager
+
+16:27:40      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:41        0     27019   8210.00      0.00   58824   47520   0.58  ryu-manager
+
+16:27:41      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:42        0     27019    1.00    3.00    0.00    3.00    4.00     1  ryu-manager
+
+16:27:41      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:42        0     27019   5401.00      0.00   58824   47520   0.58  ryu-manager
+
+16:27:42      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:43        0     27019    1.00    3.00    0.00    1.00    4.00     2  ryu-manager
+
+16:27:42      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:43        0     27019   5394.00      0.00   58824   47520   0.58  ryu-manager
+
+16:27:43      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:44        0     27019    3.00    1.00    0.00    1.00    4.00     2  ryu-manager
+
+16:27:43      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:44        0     27019   5436.00      0.00   58824   47520   0.58  ryu-manager
+
+16:27:44      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:45        0     27019    1.00    4.00    0.00    4.00    5.00     2  ryu-manager
+
+16:27:44      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:45        0     27019   5604.00      0.00   58824   47520   0.58  ryu-manager
+
+16:27:45      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:46        0     27019    3.00    5.00    0.00    6.00    8.00     0  ryu-manager
+
+16:27:45      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:46        0     27019   9803.00      0.00   58824   47524   0.58  ryu-manager
+
+16:27:46      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:47        0     27019    3.00    2.00    0.00    1.00    5.00     2  ryu-manager
+
+16:27:46      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:47        0     27019   5993.00      0.00   58824   47532   0.58  ryu-manager
+
+16:27:47      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:48        0     27019    2.00    3.00    0.00    4.00    5.00     1  ryu-manager
+
+16:27:47      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:48        0     27019   5952.00      0.00   58824   47532   0.58  ryu-manager
+
+16:27:48      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:49        0     27019    1.00    3.00    0.00    1.00    4.00     1  ryu-manager
+
+16:27:48      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:49        0     27019   5767.00      0.00   58824   47536   0.58  ryu-manager
+
+16:27:49      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:50        0     27019    1.98    0.99    0.00    0.99    2.97     1  ryu-manager
+
+16:27:49      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:50        0     27019   5558.42      0.00   58824   47540   0.58  ryu-manager
+
+16:27:50      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:51        0     27019    2.00    5.00    0.00    3.00    7.00     0  ryu-manager
+
+16:27:50      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:51        0     27019   6386.00      0.00   58824   47540   0.58  ryu-manager
+
+16:27:51      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:52        0     27019    3.00    4.00    0.00    4.00    7.00     2  ryu-manager
+
+16:27:51      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:52        0     27019   9338.00      0.00   58824   47548   0.58  ryu-manager
+
+16:27:52      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:53        0     27019    2.00    3.00    0.00    1.00    5.00     0  ryu-manager
+
+16:27:52      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:53        0     27019   5614.00      0.00   58824   47552   0.59  ryu-manager
+
+16:27:53      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:54        0     27019    2.00    3.00    0.00    3.00    5.00     2  ryu-manager
+
+16:27:53      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:54        0     27019   5358.00      0.00   58824   47564   0.59  ryu-manager
+
+16:27:54      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:55        0     27019    1.00    3.00    0.00    2.00    4.00     0  ryu-manager
+
+16:27:54      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:55        0     27019   6184.00      0.00   58824   47564   0.59  ryu-manager
+
+16:27:55      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:56        0     27019    2.00    3.00    0.00    4.00    5.00     0  ryu-manager
+
+16:27:55      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:56        0     27019   6012.00      0.00   58824   47564   0.59  ryu-manager
+
+16:27:56      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:57        0     27019    3.00    2.00    0.00    3.00    5.00     1  ryu-manager
+
+16:27:56      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:57        0     27019   6294.00      0.00   58824   47572   0.59  ryu-manager
+
+16:27:57      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:58        0     27019    2.00    4.00    0.00    3.00    6.00     0  ryu-manager
+
+16:27:57      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:58        0     27019   6254.00      0.00   58824   47576   0.59  ryu-manager
+
+16:27:58      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:27:59        0     27019    2.97    4.95    0.00    8.91    7.92     1  ryu-manager
+
+16:27:58      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:27:59        0     27019   8192.08      0.00   58824   47584   0.59  ryu-manager
+
+16:27:59      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:00        0     27019    4.00    1.00    0.00    2.00    5.00     0  ryu-manager
+
+16:27:59      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:00        0     27019   5453.00      0.00   58824   47584   0.59  ryu-manager
+
+16:28:00      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:01        0     27019    3.00    2.00    0.00    2.00    5.00     0  ryu-manager
+
+16:28:00      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:01        0     27019   5420.00      0.00   58824   47584   0.59  ryu-manager
+
+16:28:01      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:02        0     27019    2.00    3.00    0.00    4.00    5.00     0  ryu-manager
+
+16:28:01      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:02        0     27019   5412.00      0.00   58824   47592   0.59  ryu-manager
+
+16:28:02      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:03        0     27019    2.00    3.00    0.00    4.00    5.00     0  ryu-manager
+
+16:28:02      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:03        0     27019   5404.00      0.00   58824   47592   0.59  ryu-manager
+
+16:28:03      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:04        0     27019    5.00    5.00    0.00   10.00   10.00     1  ryu-manager
+
+16:28:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:04        0     27019  10658.00      0.00   58824   47604   0.59  ryu-manager
+
+16:28:04      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:05        0     27019    2.00    1.00    0.00    2.00    3.00     2  ryu-manager
+
+16:28:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:05        0     27019   5048.00      0.00   58824   47604   0.59  ryu-manager
+
+16:28:05      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:06        0     27019    3.00    2.00    0.00    2.00    5.00     1  ryu-manager
+
+16:28:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:06        0     27019   5094.00      0.00   58824   47604   0.59  ryu-manager
+
+16:28:06      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:07        0     27019    3.00    2.00    0.00    2.00    5.00     0  ryu-manager
+
+16:28:06      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:07        0     27019   4414.00      0.00   58824   47604   0.59  ryu-manager
+
+16:28:07      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:08        0     27019    2.00    3.00    0.00    2.00    5.00     1  ryu-manager
+
+16:28:07      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:08        0     27019   5354.00      0.00   58824   47608   0.59  ryu-manager
+
+16:28:08      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:09        0     27019    4.00    3.00    0.00    2.00    7.00     1  ryu-manager
+
+16:28:08      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:09        0     27019   9035.00      0.00   58824   47612   0.59  ryu-manager
+
+16:28:09      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:10        0     27019    4.00    3.00    0.00    3.00    7.00     1  ryu-manager
+
+16:28:09      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:10        0     27019   7367.00      0.00   58824   47624   0.59  ryu-manager
+
+16:28:10      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:11        0     27019    2.00    4.00    0.00    3.00    6.00     2  ryu-manager
+
+16:28:10      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:11        0     27019   5376.00      0.00   58824   47624   0.59  ryu-manager
+
+16:28:11      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:12        0     27019    1.98    2.97    0.00    2.97    4.95     2  ryu-manager
+
+16:28:11      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:12        0     27019   5319.80      0.00   58824   47624   0.59  ryu-manager
+
+16:28:12      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:13        0     27019    4.00    0.00    0.00    1.00    4.00     0  ryu-manager
+
+16:28:12      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:13        0     27019   4765.00      0.00   58824   47624   0.59  ryu-manager
+
+16:28:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:14        0     27019    2.00    2.00    0.00    2.00    4.00     1  ryu-manager
+
+16:28:13      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:14        0     27019   4794.00      0.00   58824   47624   0.59  ryu-manager
+
+16:28:14      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:15        0     27019    3.00    5.00    0.00    3.00    8.00     1  ryu-manager
+
+16:28:14      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:15        0     27019   9975.00      0.00   58824   47644   0.59  ryu-manager
+
+16:28:15      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:16        0     27019    1.00    3.00    0.00    1.00    4.00     2  ryu-manager
+
+16:28:15      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:16        0     27019   4877.00      0.00   58824   47644   0.59  ryu-manager
+
+16:28:16      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:17        0     27019    2.00    1.00    0.00    1.00    3.00     2  ryu-manager
+
+16:28:16      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:17        0     27019   4804.00      0.00   58824   47644   0.59  ryu-manager
+
+16:28:17      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:18        0     27019    2.00    3.00    0.00    0.00    5.00     2  ryu-manager
+
+16:28:17      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:18        0     27019   4874.00      0.00   58824   47644   0.59  ryu-manager
+
+16:28:18      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:19        0     27019    4.00    0.00    0.00    1.00    4.00     1  ryu-manager
+
+16:28:18      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:19        0     27019   4896.00      0.00   58824   47644   0.59  ryu-manager
+
+16:28:19      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:20        0     27019    3.00    3.00    0.00    1.00    6.00     0  ryu-manager
+
+16:28:19      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:20        0     27019   9514.00      0.00   58824   47648   0.59  ryu-manager
+
+16:28:20      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:21        0     27019    2.00    2.00    0.00    1.00    4.00     1  ryu-manager
+
+16:28:20      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:21        0     27019   4853.00      0.00   58824   47648   0.59  ryu-manager
+
+16:28:21      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:22        0     27019    1.00    2.00    0.00    5.00    3.00     1  ryu-manager
+
+16:28:21      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:22        0     27019   4800.00      0.00   58824   47648   0.59  ryu-manager
+
+16:28:22      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:23        0     27019    1.98    2.97    0.00    0.99    4.95     2  ryu-manager
+
+16:28:22      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:23        0     27019   4813.86      0.00   58824   47652   0.59  ryu-manager
+
+16:28:23      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:24        0     27019    3.00    2.00    0.00    1.00    5.00     1  ryu-manager
+
+16:28:23      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:24        0     27019   4828.00      0.00   58824   47660   0.59  ryu-manager
+
+16:28:24      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:25        0     27019    3.00    3.00    0.00    2.00    6.00     1  ryu-manager
+
+16:28:24      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:25        0     27019   9621.00      0.00   58824   47668   0.59  ryu-manager
+
+16:28:25      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:26        0     27019    2.00    2.00    0.00    1.00    4.00     2  ryu-manager
+
+16:28:25      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:26        0     27019   4854.00      0.00   58824   47668   0.59  ryu-manager
+
+16:28:26      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:27        0     27019    1.00    4.00    0.00    1.00    5.00     2  ryu-manager
+
+16:28:26      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:27        0     27019   4845.00      0.00   58824   47668   0.59  ryu-manager
+
+16:28:27      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:28        0     27019    1.00    3.00    0.00    1.00    4.00     0  ryu-manager
+
+16:28:27      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:28        0     27019   4836.00      0.00   58824   47672   0.59  ryu-manager
+
+16:28:28      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:29        0     27019    3.00    1.00    0.00    1.00    4.00     2  ryu-manager
+
+16:28:28      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:29        0     27019   4811.00      0.00   58824   47676   0.59  ryu-manager
+
+16:28:29      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:30        0     27019    3.00    4.00    0.00    2.00    7.00     2  ryu-manager
+
+16:28:29      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:30        0     27019   9540.00      0.00   58824   47680   0.59  ryu-manager
+
+16:28:30      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:31        0     27019    4.00    2.00    0.00    1.00    6.00     1  ryu-manager
+
+16:28:30      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:31        0     27019   4884.00      0.00   58824   47684   0.59  ryu-manager
+
+16:28:31      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:32        0     27019    0.00    3.00    0.00    2.00    3.00     2  ryu-manager
+
+16:28:31      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:32        0     27019   4849.00      0.00   58824   47688   0.59  ryu-manager
+
+16:28:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:33        0     27019    1.98    2.97    0.00    5.94    4.95     2  ryu-manager
+
+16:28:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:33        0     27019   4817.82      0.00   58824   47688   0.59  ryu-manager
+
+16:28:33      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:34        0     27019    3.00    2.00    0.00    1.00    5.00     1  ryu-manager
+
+16:28:33      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:34        0     27019   4825.00      0.00   58824   47688   0.59  ryu-manager
+
+16:28:34      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:35        0     27019    2.00    5.00    0.00    4.00    7.00     0  ryu-manager
+
+16:28:34      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:35        0     27019   8847.00      0.00   58824   47692   0.59  ryu-manager
+
+16:28:35      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:36        0     27019    2.00    3.00    0.00    2.00    5.00     1  ryu-manager
+
+16:28:35      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:36        0     27019   6522.00      0.00   59080   47692   0.59  ryu-manager
+
+16:28:36      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:37        0     27019    2.00    3.00    0.00    5.00    5.00     1  ryu-manager
+
+16:28:36      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:37        0     27019   4860.00      0.00   59080   47692   0.59  ryu-manager
+
+16:28:37      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:38        0     27019    1.00    4.00    0.00    1.00    5.00     2  ryu-manager
+
+16:28:37      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:38        0     27019   4886.00      0.00   59080   47700   0.59  ryu-manager
+
+16:28:38      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:39        0     27019    2.00    2.00    0.00    4.00    4.00     2  ryu-manager
+
+16:28:38      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:39        0     27019   4866.00      0.00   59080   47704   0.59  ryu-manager
+
+16:28:39      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:40        0     27019    2.00    3.00    0.00    1.00    5.00     0  ryu-manager
+
+16:28:39      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:40        0     27019   4831.00      0.00   59080   47704   0.59  ryu-manager
+
+16:28:40      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:41        0     27019    3.00    4.00    0.00    2.00    7.00     2  ryu-manager
+
+16:28:40      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:41        0     27019   9290.00      0.00   59080   47712   0.59  ryu-manager
+
+16:28:41      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:42        0     27019    2.00    2.00    0.00    2.00    4.00     0  ryu-manager
+
+16:28:41      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:42        0     27019   4808.00      0.00   59080   47712   0.59  ryu-manager
+
+16:28:42      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:43        0     27019    1.00    3.00    0.00    1.00    4.00     2  ryu-manager
+
+16:28:42      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:43        0     27019   4792.00      0.00   59080   47716   0.59  ryu-manager
+
+16:28:43      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:44        0     27019    3.96    0.00    0.00    0.99    3.96     0  ryu-manager
+
+16:28:43      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:44        0     27019   4760.40      0.00   59080   47724   0.59  ryu-manager
+
+16:28:44      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:45        0     27019    3.00    2.00    0.00    1.00    5.00     0  ryu-manager
+
+16:28:44      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:45        0     27019   4813.00      0.00   59080   47728   0.59  ryu-manager
+
+16:28:45      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:46        0     27019    2.00    6.00    0.00    7.00    8.00     0  ryu-manager
+
+16:28:45      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:46        0     27019  10178.00      0.00   59080   47736   0.59  ryu-manager
+
+16:28:46      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:47        0     27019    2.00    3.00    0.00    1.00    5.00     2  ryu-manager
+
+16:28:46      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:47        0     27019   4890.00      0.00   59080   47736   0.59  ryu-manager
+
+16:28:47      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:48        0     27019    2.00    1.00    0.00    1.00    3.00     1  ryu-manager
+
+16:28:47      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:48        0     27019   4816.00      0.00   59080   47736   0.59  ryu-manager
+
+16:28:48      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:49        0     27019    3.00    1.00    0.00    2.00    4.00     2  ryu-manager
+
+16:28:48      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:49        0     27019   4817.00      0.00   59080   47736   0.59  ryu-manager
+
+16:28:49      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:50        0     27019    1.00    3.00    0.00    2.00    4.00     0  ryu-manager
+
+16:28:49      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:50        0     27019   4824.00      0.00   59080   47740   0.59  ryu-manager
+
+16:28:50      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:51        0     27019    2.00    6.00    0.00    2.00    8.00     0  ryu-manager
+
+16:28:50      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:51        0     27019   9154.00      0.00   59080   47744   0.59  ryu-manager
+
+16:28:51      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:52        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:28:51      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:52        0     27019   4861.00      0.00   59080   47752   0.59  ryu-manager
+
+16:28:52      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:53        0     27019    2.00    2.00    0.00    2.00    4.00     2  ryu-manager
+
+16:28:52      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:53        0     27019   4827.00      0.00   59080   47752   0.59  ryu-manager
+
+16:28:53      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:54        0     27019    1.98    1.98    0.00    0.99    3.96     1  ryu-manager
+
+16:28:53      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:54        0     27019   4767.33      0.00   59080   47756   0.59  ryu-manager
+
+16:28:54      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:55        0     27019    3.00    2.00    0.00    7.00    5.00     1  ryu-manager
+
+16:28:54      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:55        0     27019   4791.00      0.00   59080   47760   0.59  ryu-manager
+
+16:28:55      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:56        0     27019    4.95    3.96    0.00    5.94    8.91     1  ryu-manager
+
+16:28:55      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:56        0     27019  10306.93      0.00   59080   47768   0.59  ryu-manager
+
+16:28:56      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:57        0     27019    3.00    1.00    0.00    1.00    4.00     1  ryu-manager
+
+16:28:56      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:57        0     27019   4945.00      0.00   59080   47772   0.59  ryu-manager
+
+16:28:57      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:58        0     27019    2.00    2.00    0.00    1.00    4.00     0  ryu-manager
+
+16:28:57      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:58        0     27019   4874.00      0.00   59080   47772   0.59  ryu-manager
+
+16:28:58      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:28:59        0     27019    3.00    1.00    0.00    1.00    4.00     2  ryu-manager
+
+16:28:58      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:28:59        0     27019   4850.00      0.00   59080   47776   0.59  ryu-manager
+
+16:28:59      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:00        0     27019    2.00    2.00    0.00    1.00    4.00     1  ryu-manager
+
+16:28:59      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:00        0     27019   4874.00      0.00   59080   47776   0.59  ryu-manager
+
+16:29:00      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:01        0     27019    3.00    4.00    0.00    3.00    7.00     0  ryu-manager
+
+16:29:00      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:01        0     27019   9096.00      0.00   59080   47784   0.59  ryu-manager
+
+16:29:01      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:02        0     27019    1.00    3.00    0.00    2.00    4.00     2  ryu-manager
+
+16:29:01      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:02        0     27019   5811.00      0.00   59080   47792   0.59  ryu-manager
+
+16:29:02      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:03        0     27019    2.00    3.00    0.00    2.00    5.00     0  ryu-manager
+
+16:29:02      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:03        0     27019   4843.00      0.00   59080   47792   0.59  ryu-manager
+
+16:29:03      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:04        0     27019    3.00    1.00    0.00    1.00    4.00     0  ryu-manager
+
+16:29:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:04        0     27019   4878.00      0.00   59080   47792   0.59  ryu-manager
+
+16:29:04      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:05        0     27019    1.00    3.00    0.00    2.00    4.00     2  ryu-manager
+
+16:29:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:05        0     27019   4831.00      0.00   59080   47792   0.59  ryu-manager
+
+16:29:05      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:06        0     27019    2.00    2.00    0.00    1.00    4.00     2  ryu-manager
+
+16:29:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:06        0     27019   4813.00      0.00   59080   47796   0.59  ryu-manager
+
+16:29:06      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:07        0     27019    4.00    3.00    0.00    4.00    7.00     0  ryu-manager
+
+16:29:06      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:07        0     27019   9372.00      0.00   59080   47800   0.59  ryu-manager
+
+16:29:07      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:08        0     27019    2.00    3.00    0.00    4.00    5.00     0  ryu-manager
+
+16:29:07      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:08        0     27019   5268.00      0.00   59080   47804   0.59  ryu-manager
+
+16:29:08      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:09        0     27019    2.00    2.00    0.00    1.00    4.00     0  ryu-manager
+
+16:29:08      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:09        0     27019   4216.00      0.00   59080   47804   0.59  ryu-manager
+
+16:29:09      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:10        0     27019    1.98    0.99    0.00    1.98    2.97     2  ryu-manager
+
+16:29:09      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:10        0     27019   4205.94      0.00   59080   47812   0.59  ryu-manager
+
+16:29:10      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:11        0     27019    3.00    1.00    0.00    2.00    4.00     2  ryu-manager
+
+16:29:10      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:11        0     27019   4150.00      0.00   59080   47812   0.59  ryu-manager
+
+16:29:11      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:12        0     27019    5.00    3.00    0.00    3.00    8.00     1  ryu-manager
+
+16:29:11      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:12        0     27019   8974.00      0.00   59080   47816   0.59  ryu-manager
+
+16:29:12      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:13        0     27019    4.00    1.00    0.00    1.00    5.00     2  ryu-manager
+
+16:29:12      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:13        0     27019   4400.00      0.00   59080   47828   0.59  ryu-manager
+
+16:29:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:14        0     27019    1.00    4.00    0.00    4.00    5.00     2  ryu-manager
+
+16:29:13      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:14        0     27019   4847.00      0.00   59080   47828   0.59  ryu-manager
+
+16:29:14      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:15        0     27019    1.00    2.00    0.00    2.00    3.00     2  ryu-manager
+
+16:29:14      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:15        0     27019   4861.00      0.00   59080   47828   0.59  ryu-manager
+
+16:29:15      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:16        0     27019    3.96    0.99    0.00    1.98    4.95     0  ryu-manager
+
+16:29:15      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:16        0     27019   4833.66      0.00   59080   47828   0.59  ryu-manager
+
+16:29:16      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:17        0     27019    2.00    3.00    0.00    1.00    5.00     2  ryu-manager
+
+16:29:16      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:17        0     27019   8692.00      0.00   59080   47836   0.59  ryu-manager
+
+16:29:17      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:18        0     27019    0.94    0.94    0.00    1.89    1.89     0  ryu-manager
+
+16:29:17      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:18        0     27019   4194.34      0.00   59080   47836   0.59  ryu-manager
+
+16:29:18      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:19        0     27019    1.00    2.00    0.00    2.00    3.00     1  ryu-manager
+
+16:29:18      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:19        0     27019   4336.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:19      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:20        0     27019    0.99    0.99    0.00    0.99    1.98     0  ryu-manager
+
+16:29:19      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:20        0     27019   4390.10      0.00   59080   47840   0.59  ryu-manager
+
+16:29:20      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:21        0     27019    0.00    2.00    0.00    1.00    2.00     1  ryu-manager
+
+16:29:20      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:21        0     27019   4061.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:21      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:22        0     27019    2.00    3.00    0.00    0.00    5.00     1  ryu-manager
+
+16:29:21      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:22        0     27019   7264.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:22      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:23        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:29:22      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:23        0     27019   5654.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:23      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:24        0     27019    0.00    2.00    0.00    0.00    2.00     1  ryu-manager
+
+16:29:23      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:24        0     27019   3998.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:24      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:25        0     27019    0.99    1.98    0.00    0.00    2.97     1  ryu-manager
+
+16:29:24      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:25        0     27019   4023.76      0.00   59080   47840   0.59  ryu-manager
+
+16:29:25      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:26        0     27019    2.00    0.00    0.00    1.00    2.00     2  ryu-manager
+
+16:29:25      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:26        0     27019   4164.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:26      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:27        0     27019    0.00    2.00    0.00    0.00    2.00     2  ryu-manager
+
+16:29:26      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:27        0     27019   4024.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:27      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:28        0     27019    3.00    3.00    0.00    5.00    6.00     2  ryu-manager
+
+16:29:27      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:28        0     27019   8443.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:28      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:29        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:29:28      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:29        0     27019   4109.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:29      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:30        0     27019    2.00    2.00    0.00    0.00    4.00     0  ryu-manager
+
+16:29:29      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:30        0     27019   4067.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:30      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:31        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:29:30      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:31        0     27019   4013.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:31      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:32        0     27019    0.00    3.00    0.00    1.00    3.00     0  ryu-manager
+
+16:29:31      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:32        0     27019   3637.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:33        0     27019    0.99    0.99    0.00    0.00    1.98     2  ryu-manager
+
+16:29:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:33        0     27019   5214.85      0.00   59080   47840   0.59  ryu-manager
+
+16:29:33      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:34        0     27019    1.00    4.00    0.00    3.00    5.00     0  ryu-manager
+
+16:29:33      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:34        0     27019   7244.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:34      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:35        0     27019    1.00    1.00    0.00    0.00    2.00     1  ryu-manager
+
+16:29:34      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:35        0     27019   3620.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:35      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:36        0     27019    0.00    1.00    0.00    1.00    1.00     1  ryu-manager
+
+16:29:35      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:36        0     27019   3627.00      0.00   59080   47840   0.59  ryu-manager
+
+16:29:36      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:37        0     27019    0.00    2.00    0.00    0.00    2.00     1  ryu-manager
+
+16:29:36      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:37        0     27019   3653.00      0.00   59080   47844   0.59  ryu-manager
+
+16:29:37      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:38        0     27019    1.98    0.99    0.00    0.00    2.97     0  ryu-manager
+
+16:29:37      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:38        0     27019   3713.86      0.00   59080   47844   0.59  ryu-manager
+
+16:29:38      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:39        0     27019    0.00    4.00    0.00    2.00    4.00     2  ryu-manager
+
+16:29:38      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:39        0     27019   8236.00      0.00   59080   47848   0.59  ryu-manager
+
+16:29:39      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:40        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:29:39      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:40        0     27019   3681.00      0.00   59080   47848   0.59  ryu-manager
+
+16:29:40      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:41        0     27019    0.00    2.00    0.00    0.00    2.00     1  ryu-manager
+
+16:29:40      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:41        0     27019   3596.00      0.00   59080   47848   0.59  ryu-manager
+
+16:29:41      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:42        0     27019    1.00    1.00    0.00    0.00    2.00     1  ryu-manager
+
+16:29:41      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:42        0     27019   3604.00      0.00   59080   47848   0.59  ryu-manager
+
+16:29:42      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:43        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:29:42      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:43        0     27019   3642.00      0.00   59080   47848   0.59  ryu-manager
+
+16:29:43      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:44        0     27019    1.90    1.90    0.00    0.00    3.81     1  ryu-manager
+
+16:29:43      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:44        0     27019   6485.71      0.00   59080   47848   0.59  ryu-manager
+
+16:29:44      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:45        0     27019    2.00    1.00    0.00    1.00    3.00     1  ryu-manager
+
+16:29:44      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:45        0     27019   5195.00      0.00   59080   47848   0.59  ryu-manager
+
+16:29:45      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:46        0     27019    1.00    2.00    0.00    0.00    3.00     0  ryu-manager
+
+16:29:45      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:46        0     27019   3601.00      0.00   59080   47848   0.59  ryu-manager
+
+16:29:46      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:47        0     27019    2.00    0.00    0.00    0.00    2.00     0  ryu-manager
+
+16:29:46      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:47        0     27019   4002.00      0.00   59080   47848   0.59  ryu-manager
+
+16:29:47      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:48        0     27019    0.99    1.98    0.00    1.98    2.97     2  ryu-manager
+
+16:29:47      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:48        0     27019   3723.76      0.00   59080   47848   0.59  ryu-manager
+
+16:29:48      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:49        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:29:48      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:49        0     27019   3612.00      0.00   59080   47852   0.59  ryu-manager
+
+16:29:49      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:50        0     27019    3.00    3.00    0.00    4.00    6.00     0  ryu-manager
+
+16:29:49      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:50        0     27019   8162.00      0.00   59080   47852   0.59  ryu-manager
+
+16:29:50      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:51        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:29:50      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:51        0     27019   4185.00      0.00   59080   47852   0.59  ryu-manager
+
+16:29:51      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:52        0     27019    0.00    2.00    0.00    2.00    2.00     2  ryu-manager
+
+16:29:51      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:52        0     27019   3600.00      0.00   59080   47852   0.59  ryu-manager
+
+16:29:52      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:53        0     27019    0.00    2.00    0.00    1.00    2.00     0  ryu-manager
+
+16:29:52      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:53        0     27019   3627.00      0.00   59080   47852   0.59  ryu-manager
+
+16:29:53      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:54        0     27019    0.99    1.98    0.00    0.99    2.97     1  ryu-manager
+
+16:29:53      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:54        0     27019   3583.17      0.00   59080   47852   0.59  ryu-manager
+
+16:29:54      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:55        0     27019    1.00    2.00    0.00    2.00    3.00     1  ryu-manager
+
+16:29:54      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:55        0     27019   5575.00      0.00   59080   47856   0.59  ryu-manager
+
+16:29:55      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:56        0     27019    1.00    3.00    0.00    2.00    4.00     0  ryu-manager
+
+16:29:55      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:56        0     27019   6173.00      0.00   59080   47856   0.59  ryu-manager
+
+16:29:56      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:57        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:29:56      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:57        0     27019   4058.00      0.00   59080   47856   0.59  ryu-manager
+
+16:29:57      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:58        0     27019    0.00    2.00    0.00    0.00    2.00     1  ryu-manager
+
+16:29:57      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:58        0     27019   3659.00      0.00   59080   47856   0.59  ryu-manager
+
+16:29:58      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:29:59        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:29:58      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:29:59        0     27019   3572.00      0.00   59080   47856   0.59  ryu-manager
+
+16:29:59      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:00        0     27019    0.99    1.98    0.00    0.99    2.97     2  ryu-manager
+
+16:29:59      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:00        0     27019   3979.21      0.00   59080   47856   0.59  ryu-manager
+
+16:30:00      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:01        0     27019    0.00    5.00    0.00    7.00    5.00     1  ryu-manager
+
+16:30:00      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:01        0     27019   8208.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:01      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:02        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:30:01      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:02        0     27019   3685.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:02      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:03        0     27019    1.00    2.00    0.00    0.00    3.00     2  ryu-manager
+
+16:30:02      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:03        0     27019   3614.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:03      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:04        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:30:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:04        0     27019   3635.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:04      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:05        0     27019    1.00    2.00    0.00    0.00    3.00     1  ryu-manager
+
+16:30:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:05        0     27019   4016.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:05      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:06        0     27019    2.00    1.00    0.00    0.00    3.00     1  ryu-manager
+
+16:30:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:06        0     27019   4541.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:06      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:07        0     27019    4.00    2.00    0.00    5.00    6.00     2  ryu-manager
+
+16:30:06      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:07        0     27019   7362.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:07      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:08        0     27019    0.00    2.00    0.00    0.00    2.00     2  ryu-manager
+
+16:30:07      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:08        0     27019   3773.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:08      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:09        0     27019    0.99    0.99    0.00    0.00    1.98     0  ryu-manager
+
+16:30:08      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:09        0     27019   3584.16      0.00   59080   47864   0.59  ryu-manager
+
+16:30:09      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:10        0     27019    1.00    2.00    0.00    2.00    3.00     1  ryu-manager
+
+16:30:09      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:10        0     27019   3635.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:10      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:11        0     27019    0.00    2.00    0.00    1.00    2.00     2  ryu-manager
+
+16:30:10      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:11        0     27019   3636.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:11      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:12        0     27019    3.00    2.00    0.00    1.00    5.00     1  ryu-manager
+
+16:30:11      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:12        0     27019   6112.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:12      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:13        0     27019    2.00    1.00    0.00    4.00    3.00     1  ryu-manager
+
+16:30:12      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:13        0     27019   5787.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:14        0     27019    2.00    1.00    0.00    1.00    3.00     0  ryu-manager
+
+16:30:13      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:14        0     27019   3602.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:14      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:15        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:30:14      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:15        0     27019   3623.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:15      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:16        0     27019    0.00    2.00    0.00    0.00    2.00     0  ryu-manager
+
+16:30:15      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:16        0     27019   3633.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:16      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:17        0     27019    2.00    0.00    0.00    1.00    2.00     1  ryu-manager
+
+16:30:16      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:17        0     27019   3591.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:17      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:18        0     27019    3.00    3.00    0.00    2.00    6.00     0  ryu-manager
+
+16:30:17      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:18        0     27019   8368.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:18      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:19        0     27019    0.00    2.00    0.00    0.00    2.00     0  ryu-manager
+
+16:30:18      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:19        0     27019   3648.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:19      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:20        0     27019    2.00    1.00    0.00    1.00    3.00     0  ryu-manager
+
+16:30:19      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:20        0     27019   3577.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:20      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:21        0     27019    1.00    1.00    0.00    0.00    2.00     0  ryu-manager
+
+16:30:20      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:21        0     27019   4073.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:21      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:22        0     27019    1.00    1.00    0.00    0.00    2.00     0  ryu-manager
+
+16:30:21      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:22        0     27019   3574.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:22      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:23        0     27019    0.00    2.00    0.00    2.00    2.00     0  ryu-manager
+
+16:30:22      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:23        0     27019   4057.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:23      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:24        0     27019    2.00    3.00    0.00    1.00    5.00     0  ryu-manager
+
+16:30:23      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:24        0     27019   8020.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:24      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:25        0     27019    0.99    1.98    0.00    1.98    2.97     2  ryu-manager
+
+16:30:24      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:25        0     27019   4026.73      0.00   59080   47864   0.59  ryu-manager
+
+16:30:25      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:26        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:30:25      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:26        0     27019   3638.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:26      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:27        0     27019    1.00    1.00    0.00    3.00    2.00     2  ryu-manager
+
+16:30:26      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:27        0     27019   3632.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:27      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:28        0     27019    1.00    1.00    0.00    0.00    2.00     1  ryu-manager
+
+16:30:27      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:28        0     27019   3682.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:28      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:29        0     27019    4.00    1.00    0.00    2.00    5.00     1  ryu-manager
+
+16:30:28      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:29        0     27019   8154.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:29      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:30        0     27019    1.00    1.00    0.00    0.00    2.00     1  ryu-manager
+
+16:30:29      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:30        0     27019   3670.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:30      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:31        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:30:30      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:31        0     27019   3600.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:31      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:32        0     27019    1.00    1.00    0.00    0.00    2.00     0  ryu-manager
+
+16:30:31      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:32        0     27019   3596.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:33        0     27019    1.00    2.00    0.00    0.00    3.00     1  ryu-manager
+
+16:30:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:33        0     27019   3592.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:33      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:34        0     27019    2.00    0.00    0.00    1.00    2.00     0  ryu-manager
+
+16:30:33      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:34        0     27019   5231.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:34      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:35        0     27019    0.99    2.97    0.00    1.98    3.96     2  ryu-manager
+
+16:30:34      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:35        0     27019   6681.19      0.00   59080   47864   0.59  ryu-manager
+
+16:30:35      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:36        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:30:35      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:36        0     27019   3607.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:36      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:37        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:30:36      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:37        0     27019   4086.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:37      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:38        0     27019    0.00    2.00    0.00    0.00    2.00     2  ryu-manager
+
+16:30:37      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:38        0     27019   3682.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:38      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:39        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:30:38      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:39        0     27019   3584.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:39      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:40        0     27019    2.00    3.00    0.00    4.00    5.00     1  ryu-manager
+
+16:30:39      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:40        0     27019   8115.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:40      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:41        0     27019    1.00    2.00    0.00    0.00    3.00     0  ryu-manager
+
+16:30:40      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:41        0     27019   3646.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:41      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:42        0     27019    0.00    1.00    0.00    0.00    1.00     0  ryu-manager
+
+16:30:41      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:42        0     27019   3598.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:42      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:43        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:30:42      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:43        0     27019   3589.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:43      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:44        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:30:43      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:44        0     27019   4066.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:44      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:45        0     27019    0.00    2.00    0.00    0.00    2.00     0  ryu-manager
+
+16:30:44      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:45        0     27019   4081.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:45      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:46        0     27019    1.00    4.00    0.00    3.00    5.00     1  ryu-manager
+
+16:30:45      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:46        0     27019   7737.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:46      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:47        0     27019    1.00    2.00    0.00    3.00    3.00     1  ryu-manager
+
+16:30:46      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:47        0     27019   3663.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:47      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:48        0     27019    0.00    2.00    0.00    0.00    2.00     1  ryu-manager
+
+16:30:47      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:48        0     27019   3708.00      0.00   59080   47864   0.59  ryu-manager
+
+16:30:48      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:49        0     27019    0.99    0.99    0.00    0.99    1.98     2  ryu-manager
+
+16:30:48      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:49        0     27019   3536.63      0.00   59080   47864   0.59  ryu-manager
+
+16:30:49      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:50        0     27019    2.00    1.00    0.00    1.00    3.00     2  ryu-manager
+
+16:30:49      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:50        0     27019   3989.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:50      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:51        0     27019    1.00    3.00    0.00    3.00    4.00     1  ryu-manager
+
+16:30:50      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:51        0     27019   6611.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:51      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:52        0     27019    2.00    3.00    0.00    4.00    5.00     2  ryu-manager
+
+16:30:51      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:52        0     27019   5175.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:52      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:53        0     27019    0.00    2.00    0.00    1.00    2.00     0  ryu-manager
+
+16:30:52      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:53        0     27019   3573.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:53      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:54        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:30:53      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:54        0     27019   3975.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:54      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:55        0     27019    2.00    1.00    0.00    2.00    3.00     1  ryu-manager
+
+16:30:54      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:55        0     27019   3569.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:55      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:56        0     27019    1.00    2.00    0.00    3.00    3.00     2  ryu-manager
+
+16:30:55      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:56        0     27019   3566.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:56      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:57        0     27019    1.00    4.00    0.00    4.00    5.00     1  ryu-manager
+
+16:30:56      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:57        0     27019   8164.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:57      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:58        0     27019    1.00    2.00    0.00    2.00    3.00     2  ryu-manager
+
+16:30:57      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:58        0     27019   3810.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:58      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:30:59        0     27019    0.00    2.00    0.00    1.00    2.00     0  ryu-manager
+
+16:30:58      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:30:59        0     27019   3594.00      0.00   59080   47868   0.59  ryu-manager
+
+16:30:59      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:00        0     27019    0.99    0.99    0.00    0.00    1.98     1  ryu-manager
+
+16:30:59      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:00        0     27019   4054.46      0.00   59080   47868   0.59  ryu-manager
+
+16:31:00      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:01        0     27019    0.00    2.00    0.00    2.00    2.00     2  ryu-manager
+
+16:31:00      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:01        0     27019   3604.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:01      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:02        0     27019    0.00    3.00    0.00    0.00    3.00     2  ryu-manager
+
+16:31:01      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:02        0     27019   3576.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:02      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:03        0     27019    2.00    3.00    0.00    7.00    5.00     1  ryu-manager
+
+16:31:02      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:03        0     27019   8147.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:03      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:04        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:31:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:04        0     27019   3600.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:04      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:05        0     27019    1.00    2.00    0.00    2.00    3.00     1  ryu-manager
+
+16:31:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:05        0     27019   3577.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:05      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:06        0     27019    0.00    3.00    0.00    1.00    3.00     0  ryu-manager
+
+16:31:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:06        0     27019   3589.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:06      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:07        0     27019    0.99    0.99    0.00    0.99    1.98     2  ryu-manager
+
+16:31:06      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:07        0     27019   3553.47      0.00   59080   47868   0.59  ryu-manager
+
+16:31:07      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:08        0     27019    2.00    2.00    0.00    3.00    4.00     0  ryu-manager
+
+16:31:07      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:08        0     27019   5832.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:08      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:09        0     27019    0.00    4.00    0.00    3.00    4.00     2  ryu-manager
+
+16:31:08      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:09        0     27019   6547.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:09      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:10        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:31:09      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:10        0     27019   3615.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:10      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:11        0     27019    0.00    2.00    0.00    0.00    2.00     0  ryu-manager
+
+16:31:10      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:11        0     27019   3584.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:11      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:12        0     27019    0.00    1.00    0.00    1.00    1.00     0  ryu-manager
+
+16:31:11      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:12        0     27019   3602.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:12      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:13        0     27019    1.00    2.00    0.00    1.00    3.00     0  ryu-manager
+
+16:31:12      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:13        0     27019   3591.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:14        0     27019    2.00    3.00    0.00    1.00    5.00     2  ryu-manager
+
+16:31:13      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:14        0     27019   8347.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:14      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:15        0     27019    1.00    0.00    0.00    0.00    1.00     2  ryu-manager
+
+16:31:14      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:15        0     27019   3615.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:15      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:16        0     27019    0.99    1.98    0.00    2.97    2.97     2  ryu-manager
+
+16:31:15      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:16        0     27019   3551.49      0.00   59080   47868   0.59  ryu-manager
+
+16:31:16      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:17        0     27019    1.00    2.00    0.00    0.00    3.00     2  ryu-manager
+
+16:31:16      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:17        0     27019   3574.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:17      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:18        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:31:17      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:18        0     27019   4069.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:18      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:19        0     27019    1.00    2.00    0.00    2.00    3.00     1  ryu-manager
+
+16:31:18      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:19        0     27019   5595.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:19      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:20        0     27019    2.00    3.00    0.00    2.00    5.00     2  ryu-manager
+
+16:31:19      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:20        0     27019   6171.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:20      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:21        0     27019    0.00    1.00    0.00    0.00    1.00     0  ryu-manager
+
+16:31:20      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:21        0     27019   3578.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:21      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:22        0     27019    1.00    2.00    0.00    1.00    3.00     0  ryu-manager
+
+16:31:21      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:22        0     27019   3593.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:22      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:23        0     27019    2.00    0.00    0.00    1.00    2.00     1  ryu-manager
+
+16:31:22      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:23        0     27019   3600.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:23      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:24        0     27019    0.00    2.00    0.00    0.00    2.00     1  ryu-manager
+
+16:31:23      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:24        0     27019   3595.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:24      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:25        0     27019    1.98    2.97    0.00    1.98    4.95     2  ryu-manager
+
+16:31:24      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:25        0     27019   8243.56      0.00   59080   47868   0.59  ryu-manager
+
+16:31:25      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:26        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:31:25      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:26        0     27019   3675.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:26      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:27        0     27019    1.00    1.00    0.00    2.00    2.00     1  ryu-manager
+
+16:31:26      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:27        0     27019   3603.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:27      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:28        0     27019    1.00    2.00    0.00    2.00    3.00     0  ryu-manager
+
+16:31:27      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:28        0     27019   3687.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:28      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:29        0     27019    2.00    2.00    0.00    1.00    4.00     1  ryu-manager
+
+16:31:28      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:29        0     27019   3578.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:29      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:30        0     27019    2.00    1.00    0.00    1.00    3.00     1  ryu-manager
+
+16:31:29      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:30        0     27019   5435.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:30      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:31        0     27019    1.00    3.00    0.00    2.00    4.00     0  ryu-manager
+
+16:31:30      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:31        0     27019   6961.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:31      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:32        0     27019    0.00    2.00    0.00    0.00    2.00     2  ryu-manager
+
+16:31:31      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:32        0     27019   3557.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:33        0     27019    1.00    0.00    0.00    0.00    1.00     2  ryu-manager
+
+16:31:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:33        0     27019   3556.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:33      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:34        0     27019    1.00    2.00    0.00    0.00    3.00     0  ryu-manager
+
+16:31:33      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:34        0     27019   3533.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:34      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:35        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:31:34      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:35        0     27019   4171.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:35      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:36        0     27019    2.00    3.00    0.00    3.00    5.00     2  ryu-manager
+
+16:31:35      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:36        0     27019   8074.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:36      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:37        0     27019    0.00    2.00    0.00    1.00    2.00     1  ryu-manager
+
+16:31:36      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:37        0     27019   3638.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:37      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:38        0     27019    0.99    0.99    0.00    0.00    1.98     1  ryu-manager
+
+16:31:37      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:38        0     27019   3635.64      0.00   59080   47868   0.59  ryu-manager
+
+16:31:38      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:39        0     27019    0.00    3.00    0.00    0.00    3.00     1  ryu-manager
+
+16:31:38      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:39        0     27019   4381.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:39      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:40        0     27019    2.00    0.00    0.00    1.00    2.00     1  ryu-manager
+
+16:31:39      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:40        0     27019   3585.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:40      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:41        0     27019    1.00    2.00    0.00    2.00    3.00     2  ryu-manager
+
+16:31:40      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:41        0     27019   5096.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:41      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:42        0     27019    2.94    1.96    0.00    5.88    4.90     0  ryu-manager
+
+16:31:41      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:42        0     27019   6648.04      0.00   59080   47868   0.59  ryu-manager
+
+16:31:42      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:43        0     27019    1.00    2.00    0.00    2.00    3.00     0  ryu-manager
+
+16:31:42      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:43        0     27019   3975.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:43      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:44        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:31:43      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:44        0     27019   3620.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:44      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:45        0     27019    0.00    3.00    0.00    1.00    3.00     0  ryu-manager
+
+16:31:44      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:45        0     27019   3615.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:45      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:46        0     27019    0.00    2.00    0.00    1.00    2.00     1  ryu-manager
+
+16:31:45      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:46        0     27019   3576.00      0.00   59080   47868   0.59  ryu-manager
+
+16:31:46      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:47        0     27019    2.00    2.00    0.00    3.00    4.00     2  ryu-manager
+
+16:31:46      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:47        0     27019   7513.00      0.00   59080   47872   0.59  ryu-manager
+
+16:31:47      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:48        0     27019    1.98    0.99    0.00    2.97    2.97     1  ryu-manager
+
+16:31:47      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:48        0     27019   4335.64      0.00   59080   47872   0.59  ryu-manager
+
+16:31:48      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:49        0     27019    0.00    2.00    0.00    1.00    2.00     1  ryu-manager
+
+16:31:48      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:49        0     27019   3594.00      0.00   59080   47872   0.59  ryu-manager
+
+16:31:49      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:50        0     27019    2.00    1.00    0.00    1.00    3.00     0  ryu-manager
+
+16:31:49      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:50        0     27019   3572.00      0.00   59080   47872   0.59  ryu-manager
+
+16:31:50      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:51        0     27019    0.00    2.00    0.00    2.00    2.00     0  ryu-manager
+
+16:31:50      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:51        0     27019   3608.00      0.00   59080   47872   0.59  ryu-manager
+
+16:31:51      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:52        0     27019    1.00    2.00    0.00    2.00    3.00     2  ryu-manager
+
+16:31:51      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:52        0     27019   3605.00      0.00   59080   47872   0.59  ryu-manager
+
+16:31:52      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:53        0     27019    1.00    4.00    0.00    3.00    5.00     0  ryu-manager
+
+16:31:52      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:53        0     27019   8194.00      0.00   59080   47876   0.59  ryu-manager
+
+16:31:53      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:54        0     27019    1.00    2.00    0.00    0.00    3.00     0  ryu-manager
+
+16:31:53      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:54        0     27019   3566.00      0.00   59080   47876   0.59  ryu-manager
+
+16:31:54      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:55        0     27019    0.00    2.00    0.00    1.00    2.00     1  ryu-manager
+
+16:31:54      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:55        0     27019   4035.00      0.00   59080   47876   0.59  ryu-manager
+
+16:31:55      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:56        0     27019    0.00    2.00    0.00    2.00    2.00     1  ryu-manager
+
+16:31:55      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:56        0     27019   3576.00      0.00   59080   47876   0.59  ryu-manager
+
+16:31:56      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:57        0     27019    2.00    1.00    0.00    1.00    3.00     1  ryu-manager
+
+16:31:56      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:57        0     27019   3590.00      0.00   59080   47876   0.59  ryu-manager
+
+16:31:57      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:58        0     27019    0.99    1.98    0.00    0.99    2.97     1  ryu-manager
+
+16:31:57      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:58        0     27019   5117.82      0.00   59080   47876   0.59  ryu-manager
+
+16:31:58      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:31:59        0     27019    3.00    2.00    0.00    4.00    5.00     0  ryu-manager
+
+16:31:58      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:31:59        0     27019   7229.00      0.00   59080   47876   0.59  ryu-manager
+
+16:31:59      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:00        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:31:59      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:00        0     27019   3600.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:00      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:01        0     27019    1.00    2.00    0.00    0.00    3.00     1  ryu-manager
+
+16:32:00      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:01        0     27019   3601.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:01      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:02        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:32:01      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:02        0     27019   3619.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:02      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:03        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:32:02      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:03        0     27019   3596.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:03      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:04        0     27019    1.92    2.88    0.00    4.81    4.81     2  ryu-manager
+
+16:32:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:04        0     27019   7855.77      0.00   59080   47876   0.59  ryu-manager
+
+16:32:04      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:05        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:32:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:05        0     27019   3658.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:05      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:06        0     27019    0.00    1.00    0.00    1.00    1.00     1  ryu-manager
+
+16:32:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:06        0     27019   3580.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:06      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:07        0     27019    0.00    2.97    0.00    1.98    2.97     1  ryu-manager
+
+16:32:06      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:07        0     27019   3479.21      0.00   59080   47876   0.59  ryu-manager
+
+16:32:07      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:08        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:32:07      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:08        0     27019   3683.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:08      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:09        0     27019    2.00    1.00    0.00    1.00    3.00     2  ryu-manager
+
+16:32:08      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:09        0     27019   4111.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:09      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:10        0     27019    0.00    4.00    0.00    4.00    4.00     2  ryu-manager
+
+16:32:09      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:10        0     27019   8195.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:10      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:11        0     27019    2.00    1.00    0.00    0.00    3.00     2  ryu-manager
+
+16:32:10      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:11        0     27019   3578.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:11      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:12        0     27019    0.00    2.00    0.00    2.00    2.00     0  ryu-manager
+
+16:32:11      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:12        0     27019   3570.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:12      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:13        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:32:12      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:13        0     27019   3563.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:14        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:32:13      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:14        0     27019   3593.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:14      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:15        0     27019    1.00    4.00    0.00    5.00    5.00     2  ryu-manager
+
+16:32:14      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:15        0     27019   8340.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:15      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:16        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:32:15      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:16        0     27019   3683.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:16      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:17        0     27019    0.00    1.00    0.00    1.00    1.00     2  ryu-manager
+
+16:32:16      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:17        0     27019   4081.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:17      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:18        0     27019    0.99    1.98    0.00    0.99    2.97     0  ryu-manager
+
+16:32:17      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:18        0     27019   3664.36      0.00   59080   47876   0.59  ryu-manager
+
+16:32:18      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:19        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:32:18      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:19        0     27019   3602.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:19      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:20        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:32:19      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:20        0     27019   3570.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:20      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:21        0     27019    1.00    4.00    0.00    3.00    5.00     2  ryu-manager
+
+16:32:20      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:21        0     27019   8250.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:21      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:22        0     27019    0.98    1.96    0.00    0.98    2.94     2  ryu-manager
+
+16:32:21      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:22        0     27019   3529.41      0.00   59080   47876   0.59  ryu-manager
+
+16:32:22      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:23        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:32:22      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:23        0     27019   3596.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:23      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:24        0     27019    0.00    1.00    0.00    1.00    1.00     1  ryu-manager
+
+16:32:23      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:24        0     27019   3613.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:24      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:25        0     27019    0.00    2.00    0.00    1.00    2.00     2  ryu-manager
+
+16:32:24      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:25        0     27019   3561.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:25      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:26        0     27019    0.93    3.74    0.00    0.93    4.67     2  ryu-manager
+
+16:32:25      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:26        0     27019   6293.46      0.00   59080   47876   0.59  ryu-manager
+
+16:32:26      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:27        0     27019    0.00    3.03    0.00    3.03    3.03     0  ryu-manager
+
+16:32:26      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:27        0     27019   5235.35      0.00   59080   47876   0.59  ryu-manager
+
+16:32:27      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:28        0     27019    0.99    0.99    0.00    0.99    1.98     0  ryu-manager
+
+16:32:27      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:28        0     27019   4420.79      0.00   59080   47876   0.59  ryu-manager
+
+16:32:28      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:29        0     27019    1.00    2.00    0.00    0.00    3.00     2  ryu-manager
+
+16:32:28      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:29        0     27019   3593.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:29      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:30        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:32:29      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:30        0     27019   3563.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:30      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:31        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:32:30      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:31        0     27019   3607.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:31      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:32        0     27019    2.00    3.00    0.00    5.00    5.00     2  ryu-manager
+
+16:32:31      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:32        0     27019   8628.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:33        0     27019    2.00    0.00    0.00    1.00    2.00     0  ryu-manager
+
+16:32:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:33        0     27019   3664.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:33      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:34        0     27019    0.00    3.00    0.00    1.00    3.00     2  ryu-manager
+
+16:32:33      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:34        0     27019   3572.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:34      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:35        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:32:34      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:35        0     27019   3594.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:35      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:36        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:32:35      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:36        0     27019   3602.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:36      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:37        0     27019    0.00    3.00    0.00    1.00    3.00     2  ryu-manager
+
+16:32:36      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:37        0     27019   5239.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:37      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:38        0     27019    1.00    3.00    0.00    3.00    4.00     0  ryu-manager
+
+16:32:37      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:38        0     27019   6835.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:38      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:39        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:32:38      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:39        0     27019   3637.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:39      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:40        0     27019    0.00    1.00    0.00    0.00    1.00     1  ryu-manager
+
+16:32:39      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:40        0     27019   4084.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:40      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:41        0     27019    1.00    2.00    0.00    1.00    3.00     2  ryu-manager
+
+16:32:40      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:41        0     27019   3631.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:41      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:42        0     27019    0.00    1.98    0.00    0.00    1.98     1  ryu-manager
+
+16:32:41      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:42        0     27019   4036.63      0.00   59080   47876   0.59  ryu-manager
+
+16:32:42      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:43        0     27019    0.95    4.76    0.00    4.76    5.71     0  ryu-manager
+
+16:32:42      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:43        0     27019   7818.10      0.00   59080   47876   0.59  ryu-manager
+
+16:32:43      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:44        0     27019    1.00    2.00    0.00    1.00    3.00     0  ryu-manager
+
+16:32:43      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:44        0     27019   3709.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:44      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:45        0     27019    0.00    2.00    0.00    0.00    2.00     2  ryu-manager
+
+16:32:44      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:45        0     27019   3620.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:45      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:46        0     27019    0.99    0.99    0.00    0.99    1.98     2  ryu-manager
+
+16:32:45      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:46        0     27019   3538.61      0.00   59080   47876   0.59  ryu-manager
+
+16:32:46      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:47        0     27019    1.00    2.00    0.00    0.00    3.00     0  ryu-manager
+
+16:32:46      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:47        0     27019   3577.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:47      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:48        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:32:47      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:48        0     27019   4296.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:48      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:49        0     27019    1.00    3.00    0.00    2.00    4.00     2  ryu-manager
+
+16:32:48      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:49        0     27019   7786.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:49      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:50        0     27019    1.00    3.00    0.00    1.00    4.00     2  ryu-manager
+
+16:32:49      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:50        0     27019   3568.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:50      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:51        0     27019    1.00    3.00    0.00    2.00    4.00     1  ryu-manager
+
+16:32:50      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:51        0     27019   3569.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:51      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:53        0     27019    0.00    2.70    0.00    2.70    2.70     2  ryu-manager
+
+16:32:51      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:53        0     27019   3228.83      0.00   59080   47876   0.59  ryu-manager
+
+16:32:53      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:54        0     27019    1.00    2.00    0.00    3.00    3.00     0  ryu-manager
+
+16:32:53      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:54        0     27019   3669.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:54      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:55        0     27019    2.00    3.00    0.00    4.00    5.00     0  ryu-manager
+
+16:32:54      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:55        0     27019   8316.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:55      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:56        0     27019    0.00    2.00    0.00    1.00    2.00     1  ryu-manager
+
+16:32:55      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:56        0     27019   3644.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:56      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:57        0     27019    2.00    1.00    0.00    0.00    3.00     1  ryu-manager
+
+16:32:56      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:57        0     27019   3583.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:57      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:58        0     27019    0.00    1.00    0.00    0.00    1.00     1  ryu-manager
+
+16:32:57      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:58        0     27019   3579.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:58      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:32:59        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:32:58      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:32:59        0     27019   3677.00      0.00   59080   47876   0.59  ryu-manager
+
+16:32:59      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:00        0     27019    1.00    2.00    0.00    2.00    3.00     1  ryu-manager
+
+16:32:59      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:00        0     27019   4649.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:00      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:01        0     27019    0.99    2.97    0.00    4.95    3.96     1  ryu-manager
+
+16:33:00      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:01        0     27019   7216.83      0.00   59080   47876   0.59  ryu-manager
+
+16:33:01      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:02        0     27019    1.00    1.00    0.00    1.00    2.00     0  ryu-manager
+
+16:33:01      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:02        0     27019   3608.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:02      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:03        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:33:02      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:03        0     27019   4062.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:03      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:04        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:33:03      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:04        0     27019   3582.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:04      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:05        0     27019    1.00    2.00    0.00    1.00    3.00     0  ryu-manager
+
+16:33:04      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:05        0     27019   3603.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:05      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:06        0     27019    1.00    3.00    0.00    3.00    4.00     2  ryu-manager
+
+16:33:05      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:06        0     27019   8114.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:06      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:07        0     27019    1.00    2.00    0.00    0.00    3.00     0  ryu-manager
+
+16:33:06      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:07        0     27019   3704.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:07      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:08        0     27019    1.00    1.00    0.00    1.00    2.00     2  ryu-manager
+
+16:33:07      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:08        0     27019   3586.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:08      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:09        0     27019    0.99    0.99    0.00    1.98    1.98     2  ryu-manager
+
+16:33:08      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:09        0     27019   3642.57      0.00   59080   47876   0.59  ryu-manager
+
+16:33:09      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:10        0     27019    0.00    2.00    0.00    0.00    2.00     2  ryu-manager
+
+16:33:09      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:10        0     27019   3614.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:10      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:11        0     27019    1.00    1.00    0.00    1.00    2.00     1  ryu-manager
+
+16:33:10      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:11        0     27019   3799.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:11      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:12        0     27019    1.00    5.00    0.00    3.00    6.00     2  ryu-manager
+
+16:33:11      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:12        0     27019   8197.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:12      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:13        0     27019    0.00    2.00    0.00    1.00    2.00     1  ryu-manager
+
+16:33:12      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:13        0     27019   3575.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:13      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:14        0     27019    0.00    2.00    0.00    0.00    2.00     0  ryu-manager
+
+16:33:13      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:14        0     27019   3603.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:14      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:15        0     27019    0.00    2.00    0.00    1.00    2.00     1  ryu-manager
+
+16:33:14      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:15        0     27019   3598.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:15      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:16        0     27019    0.99    1.98    0.00    0.00    2.97     1  ryu-manager
+
+16:33:15      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:16        0     27019   3560.40      0.00   59080   47876   0.59  ryu-manager
+
+16:33:16      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:17        0     27019    0.93    1.87    0.00    2.80    2.80     1  ryu-manager
+
+16:33:16      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:17        0     27019   6385.05      0.00   59080   47876   0.59  ryu-manager
+
+16:33:17      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:18        0     27019    1.00    3.00    0.00    1.00    4.00     1  ryu-manager
+
+16:33:17      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:18        0     27019   5605.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:18      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:19        0     27019    1.00    1.00    0.00    0.00    2.00     1  ryu-manager
+
+16:33:18      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:19        0     27019   3586.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:19      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:20        0     27019    0.00    3.00    0.00    1.00    3.00     0  ryu-manager
+
+16:33:19      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:20        0     27019   3553.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:20      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:21        0     27019    0.99    0.99    0.00    0.00    1.98     0  ryu-manager
+
+16:33:20      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:21        0     27019   3563.37      0.00   59080   47876   0.59  ryu-manager
+
+16:33:21      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:22        0     27019    0.00    2.00    0.00    1.00    2.00     0  ryu-manager
+
+16:33:21      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:22        0     27019   4092.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:22      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:23        0     27019    3.00    3.00    0.00    4.00    6.00     1  ryu-manager
+
+16:33:22      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:23        0     27019   8205.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:23      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:24        0     27019    0.00    1.00    0.00    1.00    1.00     2  ryu-manager
+
+16:33:23      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:24        0     27019   3618.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:24      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:25        0     27019    1.00    2.00    0.00    0.00    3.00     1  ryu-manager
+
+16:33:24      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:25        0     27019   3645.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:25      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:26        0     27019    0.00    1.98    0.00    0.00    1.98     0  ryu-manager
+
+16:33:25      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:26        0     27019   4060.40      0.00   59080   47876   0.59  ryu-manager
+
+16:33:26      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:27        0     27019    0.00    1.00    0.00    0.00    1.00     0  ryu-manager
+
+16:33:26      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:27        0     27019   3633.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:27      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:28        0     27019    2.00    3.00    0.00    1.00    5.00     2  ryu-manager
+
+16:33:27      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:28        0     27019   6644.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:28      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:29        0     27019    2.00    2.00    0.00    3.00    4.00     2  ryu-manager
+
+16:33:28      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:29        0     27019   5314.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:29      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:30        0     27019    0.00    0.99    0.00    0.00    0.99     1  ryu-manager
+
+16:33:29      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:30        0     27019   3558.42      0.00   59080   47876   0.59  ryu-manager
+
+16:33:30      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:31        0     27019    1.00    1.00    0.00    0.00    2.00     1  ryu-manager
+
+16:33:30      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:31        0     27019   3671.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:31      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:32        0     27019    0.00    1.00    0.00    0.00    1.00     1  ryu-manager
+
+16:33:31      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:32        0     27019   3639.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:33        0     27019    2.00    1.00    0.00    1.00    3.00     0  ryu-manager
+
+16:33:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:33        0     27019   3642.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:33      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:34        0     27019    2.00    3.00    0.00    3.00    5.00     1  ryu-manager
+
+16:33:33      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:34        0     27019   8407.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:34      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:35        0     27019    0.00    1.00    0.00    1.00    1.00     0  ryu-manager
+
+16:33:34      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:35        0     27019   3710.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:35      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:36        0     27019    1.00    2.00    0.00    0.00    3.00     2  ryu-manager
+
+16:33:35      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:36        0     27019   3603.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:36      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:37        0     27019    0.99    0.99    0.00    0.99    1.98     1  ryu-manager
+
+16:33:36      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:37        0     27019   3618.81      0.00   59080   47876   0.59  ryu-manager
+
+16:33:37      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:38        0     27019    2.00    0.00    0.00    1.00    2.00     1  ryu-manager
+
+16:33:37      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:38        0     27019   3614.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:38      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:39        0     27019    2.00    3.00    0.00    2.00    5.00     0  ryu-manager
+
+16:33:38      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:39        0     27019   6868.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:39      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:40        0     27019    0.00    2.00    0.00    1.00    2.00     2  ryu-manager
+
+16:33:39      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:40        0     27019   5227.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:40      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:41        0     27019    1.00    2.00    0.00    1.00    3.00     1  ryu-manager
+
+16:33:40      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:41        0     27019   4037.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:41      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:42        0     27019    1.00    0.00    0.00    0.00    1.00     1  ryu-manager
+
+16:33:41      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:42        0     27019   3610.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:42      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:43        0     27019    1.00    1.00    0.00    0.00    2.00     2  ryu-manager
+
+16:33:42      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:43        0     27019   3594.00      0.00   59080   47876   0.59  ryu-manager
+
+16:33:43      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+16:33:44        0     27019    0.99    0.99    0.00    0.00    1.98     0  ryu-manager
+
+16:33:43      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+16:33:44        0     27019   3578.22      0.00   59080   47876   0.59  ryu-manager
