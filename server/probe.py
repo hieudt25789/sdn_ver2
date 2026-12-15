@@ -18,6 +18,14 @@ PROBE_HOST = os.getenv('PROBE_HOST', 'h1')
 # get_metrics() tu khoi dong probe neu chua chay (tat bang PROBE_AUTOSTART=0).
 AUTO_START = os.getenv('PROBE_AUTOSTART', '1') != '0'
 
+# Kiem tra tang ung dung: thu mo ket noi TCP toi cong SMTP (25).
+# ICMP ping chi thay host song; neu service SMTP chet ma host van ping duoc
+# (kich ban M8) thi chi co TCP-check moi phat hien duoc -> danh dau unhealthy.
+TCP_CHECK = os.getenv('PROBE_TCP_CHECK', '1') != '0'
+TCP_PORT = int(os.getenv('PROBE_TCP_PORT', '25'))
+TCP_FAIL_THRESHOLD = int(os.getenv('PROBE_TCP_FAILS', '3'))
+TCP_TIMEOUT = float(os.getenv('PROBE_TCP_TIMEOUT', '1'))
+
 
 # Bao ve du lieu dung chung giua cac worker va Controller.
 _metrics_lock = threading.RLock()
@@ -43,6 +51,10 @@ class ServerProbe:
         self.consecutive_loss = 0
         self.consecutive_ok = 0
         self._was_unhealthy = False
+
+        # TCP-check (cong SMTP 25) de bat loi tang ung dung.
+        self.tcp_ok = True
+        self.consecutive_tcp_fail = 0
 
         self.last_ts = time.monotonic()
 
@@ -91,9 +103,50 @@ class ServerProbe:
             print(f'[probe] ping error {self.ip}: {exc}')
             return None
 
+    def _tcp_cmd(self):
+        # bash /dev/tcp: return 0 neu cong 25 mo, != 0 neu refused/timeout.
+        check = ['timeout', str(TCP_TIMEOUT), 'bash', '-c',
+                 f'exec 3<>/dev/tcp/{self.ip}/{TCP_PORT}']
+
+        if not PROBE_HOST:
+            return check
+
+        pid_result = subprocess.run(
+            ['pgrep', '-f',
+             f'^bash --norc --noediting -is mininet:{PROBE_HOST}$'],
+            capture_output=True,
+            text=True,
+            timeout=1.0
+        )
+
+        host_pids = pid_result.stdout.strip().splitlines()
+        if pid_result.returncode != 0 or not host_pids:
+            return None
+
+        return ['mnexec', '-a', host_pids[0].strip()] + check
+
+    def tcp_once(self):
+        try:
+            cmd = self._tcp_cmd()
+            if cmd is None:
+                return None
+
+            out = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=TCP_TIMEOUT + 2
+            )
+            return out.returncode == 0
+
+        except Exception as exc:
+            print(f'[probe] tcp error {self.ip}: {exc}')
+            return False
+
     def tick(self):
-        # Khong giu lock trong luc cho ping ket thuc.
+        # Khong giu lock trong luc cho ping / tcp-check ket thuc.
         rtt = self.ping_once()
+        tcp_ok = self.tcp_once() if TCP_CHECK else None
 
         with _metrics_lock:
             self.probe_ok = rtt is not None
@@ -115,6 +168,13 @@ class ServerProbe:
                 self.consecutive_loss += 1
                 self.consecutive_ok = 0
 
+            if TCP_CHECK:
+                self.tcp_ok = bool(tcp_ok)
+                if tcp_ok:
+                    self.consecutive_tcp_fail = 0
+                else:
+                    self.consecutive_tcp_fail += 1
+
         return rtt
 
     @property
@@ -122,20 +182,20 @@ class ServerProbe:
         if not self.history:
             return 0.0
 
-        # Tinh bang so nguyen: 2/10 mat = dung 20.0 (truoc day 100*(1-8/10)
-        # = 19.999... < 20 -> bi xep healthy, sai bang muc 2 "healthy: Loss duoi 20%").
-        lost = len(self.history) - sum(self.history)
-        return 100.0 * lost / len(self.history)
+        return 100 * (1 - sum(self.history) / len(self.history))
 
     def state(self):
-        # unhealthy: 3 probe mat lien tiep hoac Loss >= 80%.
-        if self.consecutive_loss >= 3 or self.loss_pct >= 80:
+        # Service SMTP chet (cong 25 refused >= nguong) du host van ping duoc.
+        tcp_down = TCP_CHECK and self.consecutive_tcp_fail >= TCP_FAIL_THRESHOLD
+
+        # unhealthy: 3 probe mat lien tiep, Loss >= 80%, hoac cong 25 chet.
+        if self.consecutive_loss >= 3 or self.loss_pct >= 80 or tcp_down:
             self._was_unhealthy = True
             return 'unhealthy'
 
-        # Chi hoi phuc sau 2 probe lien tiep thanh cong.
+        # Hoi phuc: 2 probe ICMP lien tiep OK va cong 25 da mo tro lai.
         if self._was_unhealthy:
-            if self.consecutive_ok >= 2:
+            if self.consecutive_ok >= 2 and (not TCP_CHECK or self.tcp_ok):
                 self._was_unhealthy = False
             else:
                 return 'unhealthy'
@@ -174,6 +234,7 @@ def get_metrics():
                 'ts': probe.last_ts,
                 'rtt_history': list(probe.rtt_history),
                 'probe_ok': probe.probe_ok,
+                'tcp_ok': probe.tcp_ok,
             }
 
     return result
